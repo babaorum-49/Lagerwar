@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#120d0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: borne d'arcade moderne, joyeuse, lisible d'un coup d'œil
    IDEA: un diorama HD-2D posé face au Léman, verres contre verres
@@ -35,8 +35,8 @@
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);overscroll-behavior:none}
-body{font:16px/1.4 'Pixelify Sans',ui-monospace,monospace;color:var(--craft);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit;cursor:pointer;border-radius:0;touch-action:manipulation}
+body{font:600 16px/1.4 'Nunito',ui-rounded,'SF Pro Rounded',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--craft);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:14px;touch-action:manipulation}
 button:focus-visible,input:focus-visible{outline:3px solid var(--jaune);outline-offset:2px}
 svg{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -99,7 +99,7 @@ svg{display:block}
 <canvas id="fx" class="layer"></canvas>
 <div id="vig"></div>
 <div id="hud">
-  <button class="ib box" id="bPause" aria-label="Pause"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M2 1h1v6H2zM5 1h1v6H5z"/></svg></button>
+  <button class="ib box" id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="5" width="3.6" height="14" rx="1.8" fill="currentColor" stroke="none"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.8" fill="currentColor" stroke="none"/></svg></button>
   <button id="who" class="box" aria-label="Recentrer sur le perso actif"><b id="wTeam">-</b><small id="wSub"></small></button>
   <div id="mid">
     <div id="timer" class="box"></div>
@@ -110,9 +110,9 @@ svg{display:block}
     <div id="bossB" hidden><span>Zeppelin</span><i><b id="bossF"></b></i><em id="bossT"></em></div>
   </div>
   <div id="rbtn">
-    <button class="ib box" id="bMap" aria-label="Vue d'ensemble"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M0 1h3v1H0zM5 1h3v1H5zM0 1h1v2H0zM7 1h1v2H7zM0 5h1v2H0zM7 5h1v2H7zM0 6h3v1H0zM5 6h3v1H5zM3 3h2v2H3z"/></svg></button>
-    <button class="ib box" id="bMus" aria-label="Musique"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M3 1h4v1H3zM3 1h1v5H3zM6 1h1v4H6zM1 5h3v2H1zM5 4h2v2H5z"/></svg></button>
-    <button class="ib box" id="bSnd" aria-label="Bruitages"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M0 3h2v2H0zM2 2h1v4H2zM3 1h1v6H3z"/><path fill="currentColor" d="M5 3h1v2H5zM6 2h1v1H6zM6 5h1v1H6zM7 3h1v2H7z"/></svg></button>
+    <button class="ib box" id="bMap" aria-label="Vue d'ensemble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg></button>
+    <button class="ib box" id="bMus" aria-label="Musique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V6l10-2v11.5"/><circle cx="6.5" cy="17.5" r="2.6" fill="currentColor" stroke="none"/><circle cx="16.5" cy="15.5" r="2.6" fill="currentColor" stroke="none"/></svg></button>
+    <button class="ib box" id="bSnd" aria-label="Bruitages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/></svg></button>
   </div>
 </div>
 
@@ -149,9 +149,9 @@ svg{display:block}
     <div class="joy" id="joy" aria-label="Joystick de déplacement"><i id="knob"></i></div>
   </div>
   <div id="rpad">
-    <button class="cb" id="bShake" aria-label="Secouer la canette (passe le tour, ×2 au prochain)"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M3 1h2v1H3zM2 2h4v5H2zM0 3h1v1H0zM0 5h1v1H0zM7 3h1v1H7zM7 5h1v1H7z"/></svg><small>Secouer</small></button>
+    <button class="cb" id="bShake" aria-label="Secouer la canette (passe le tour, ×2 au prochain)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4.5" width="8" height="15" rx="2.5"/><path d="M10 4.5V3.5h4v1M4 9l-1.5 1.5M4 15l-1.5-1.5M20 9l1.5 1.5M20 15l1.5-1.5"/></svg><small>Secouer</small></button>
     <button id="wbtn" aria-label="Choisir la canette"><img id="wimg" alt=""><span><span id="wname">Swaf</span><span id="wcnt">∞</span></span></button>
-    <button class="cb" id="bJ" aria-label="Sauter"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M1 5h6v1H1zM2 4h4v1H2zM3 3h2v1H3zM3.5 2h1v1h-1z"/></svg><small>Saut</small></button>
+    <button class="cb" id="bJ" aria-label="Sauter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 14l6-6 6 6"/><path d="M8 18.5h8"/></svg><small>Saut</small></button>
   </div>
 </div>
 <div id="replayB" class="box" hidden>REPLAY DU TIR VICTORIEUX · toucher pour passer</div>
@@ -258,7 +258,7 @@ svg{display:block}
 #pause .card2{width:min(440px,100%)}
 @container (max-height:560px){#pause .card2{width:min(680px,100%);display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;padding:12px 16px}#pause .card2 h2{grid-column:1/-1;font-size:26px;margin:0}#pause .card2 .vols{grid-column:2;grid-row:2/5;margin:0;align-self:start}#pause .card2 .big,#pause .card2 .alt{min-height:42px}}
 .optc .vols{grid-column:1/-1}
-.helpc{width:min(660px,100%);max-height:100%;overflow:auto;text-align:left;gap:6px;padding:16px 18px}
+.helpc{width:min(780px,100%);max-height:100%;overflow:auto;text-align:left;gap:6px;padding:16px 18px}
 .helpc header{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-16px;background:var(--craft);padding:4px 0}
 .helpc h2{margin:0;font-size:26px}
 .helpc h3{margin:8px 0 2px;font-size:17px}
@@ -272,10 +272,26 @@ svg{display:block}
 .card.roi .trow .cyc{font-size:14px}
 .trow .role[hidden]{display:none}
 #holdRow[hidden],#perRow[hidden],#brRows[hidden],#teamRows[hidden],#teamH[hidden]{display:none}
-#helpTab{width:100%;border-collapse:collapse;font-size:14px}
-#helpTab td{padding:5px 6px;border-top:2px dashed rgba(18,13,10,.2);vertical-align:top}
-#helpTab td:first-child{width:24px}#helpTab img{width:15px;height:21px;image-rendering:pixelated;display:block}
-#helpTab .nm{font-weight:600;white-space:nowrap}#helpTab .dg{font-weight:600;width:8.5em}#helpTab th{text-align:left;font-size:13px;padding:2px 6px;opacity:.75}
+.helpc>*{flex-shrink:0}
+.htabs{position:sticky;top:34px;z-index:2;display:flex;gap:6px;overflow-x:auto;padding:6px 0 8px;background:var(--craft);scrollbar-width:none}
+.htabs::-webkit-scrollbar{display:none}
+.htabs button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:rgba(18,13,10,.1);color:var(--ink);font-weight:800;font-size:15px}
+.htabs button[aria-selected=true]{background:var(--ink);color:var(--jaune)}
+.hpan[hidden]{display:none}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:8px}
+.hcard{background:rgba(18,13,10,.07);border-radius:16px;padding:10px 12px;font-size:14px;line-height:1.35}
+.hcard b{display:block;font-size:16px;font-weight:800;margin-bottom:2px}
+.hcard p{margin:0}
+.hcard em{font-style:normal;font-weight:800}
+.hcard.hi{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start}
+.hcard.hi img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated}
+.hcard.hw{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 10px;align-items:start}
+.hcard.hw img{width:24px;height:34px;object-fit:contain;image-rendering:pixelated;grid-row:1/3}
+.hcard.hw .dg{grid-column:2/4;font-size:13px;font-weight:800;color:#9a4a10}
+.hcard.hw .ct{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--ink);color:var(--jaune);white-space:nowrap}
+.hcard.hw p{grid-column:2/4}
+.hnote{margin:0 0 8px;font-size:14px;opacity:.85}
+kbd{display:inline-block;min-width:22px;padding:0 6px;border-radius:7px;background:var(--ink);color:var(--craft);font:800 12px/20px inherit;font-family:inherit;text-align:center}
 </style>
 <div id="opts" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="optT">
   <div class="card2 helpc optc">
@@ -283,7 +299,7 @@ svg{display:block}
     <div class="orows">
     <div class="row"><span>Relief</span><button type="button" class="tog sz" id="relT" aria-label="Relief du terrain">Vallonné</button></div>
     <div class="row"><span>Moment</span><button type="button" class="tog sz" id="todT" aria-label="Moment de la journée">Soir</button></div>
-    <div class="row"><span>Vent et foehn</span><button type="button" class="tog" id="windT" aria-pressed="true">Oui</button></div>
+    <div class="row"><span>Vent</span><button type="button" class="tog" id="windT" aria-pressed="true">Oui</button></div>
     <div class="row"><span>Saisons</span><button type="button" class="tog" id="seasT" aria-pressed="true">Oui</button></div>
     <div class="row"><span>Mort subite</span><button type="button" class="tog" id="sudT" aria-pressed="true">Oui</button></div>
     <div class="row"><span>Choix du perso</span><button type="button" class="tog sz" id="pickT" aria-label="Choix du perso">À chaque tour</button></div>
@@ -295,38 +311,57 @@ svg{display:block}
 <div id="help" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="helpT">
   <div class="card2 helpc">
     <header><h2 id="helpT">Commandes et règles</h2><button class="alt" id="helpClose">Fermer</button></header>
-    <h3>Commandes</h3>
-    <ul>
-      <li>Viser : attraper son verre, tirer en arrière comme un lance-pierre, relâcher. Ramener le doigt au centre du verre (croix rouge) annule le tir. Les points blancs montrent le tir précédent.</li>
-      <li>Joystick : marcher. Saut : vertical, ou en diagonale si le joystick est penché.</li>
-      <li>Glisser ailleurs sur la carte : l'explorer. « Recentrer » ou le nom de l'équipe ramène la vue. Écarter ou pincer deux doigts (molette sur ordinateur) : zoomer ou dézoomer. Bouton carte : vue d'ensemble.</li>
-      <li>Secouer : passe le tour ; au tour suivant de l'équipe, la canette secouée a un rayon doublé.</li>
-      <li>Marche limitée à chaque tour (jauge sous le perso) ; un saut en consomme un peu.</li>
-      <li>Pichenette (illimitée) : choisir dans les canettes, viser vers le perso collé à soi et relâcher.</li>
-      <li>Clavier : flèches pour marcher, espace pour sauter, Tab pour les canettes, S pour secouer, C pour recentrer, Échap pour la pause.</li>
-    </ul>
-    <h3>Canettes</h3>
-    <table id="helpTab"></table>
-    <h3>Règles</h3>
-    <ul>
-      <li>2 à 4 équipes, 1 à 6 persos par équipe. PV par perso au choix, de 25 à 100. Tomber dans le lac = éliminé. Dernière équipe debout gagne.</li>
-      <li>1 canette de chaque par équipe au départ (2 sous-bocks), Swaf illimitée. Des caisses de bière tombent souvent en parachute : marcher dessus donne une canette au hasard. La maudite s'obtient en abattant le zeppelin : +1 canette de chaque et on rejoue.</li>
-      <li>Les renards lâchent des pommes : +10 PV, sans dépasser le maximum choisi.</li>
-      <li>Gilets jaunes : en ramasser un rend le perso insensible aux dégâts jusqu'au prochain tour de son équipe (il peut quand même être poussé dans le lac). D'autres tombent parfois en parachute.</li>
-      <li>Des fûts traînent sur la carte (plus le terrain est grand, plus il y en a) : marcher dessus pour les ramasser, puis les lancer depuis les canettes.</li>
-      <li>Taille du terrain : Prolétaire (petit), Manager (moyen), Actionnaires (grand).</li>
-      <li>Vent (girouette en haut) : il dévie les canettes et les sauts.</li>
-      <li>Décapsuleur : grappin, une fois par tour, ne termine pas le tour ; la traction consomme l'énergie de marche. Sous-bock : planeur à équiper qui évite les dégâts de chute. Tomber de haut fait perdre des PV.</li>
-      <li>Ivresse : chaque coup direct d'une canette (pas les explosions autour) rend le perso un peu plus ivre : sa visée oscille et sa marche zigzague.</li>
-      <li>Choix du perso (option) : au début de son tour, toucher un autre verre de son équipe pour le jouer, tant qu'on n'a pas bougé ni visé. « Premier tour » : seulement au premier tour de chaque équipe ; « Non » : ordre imposé.</li>
-      <li>Mort subite (option) : après 10 tours complets, le Léman monte à chaque tour.</li>
-      <li>Foehn (avec le vent) : annoncé un tour complet à l'avance avec sa force et sa direction, puis il souffle très fort pendant tout un tour.</li>
-      <li>Boss : zeppelin : un zeppelin noir géant plein de PV survole la carte. L'équipe qui l'abat en premier gagne ; on peut aussi gagner en éliminant les autres équipes. Les explosions proches l'abîment aussi.</li>
-      <li>Battle royale : chacun pour soi avec un seul perso, de 2 à 10 joueurs (humains et IA au choix), couleurs tirées au hasard parmi les bières et les canettes.</li>
-      <li>Roi de la brasserie : une ou deux équipes défendent la brasserie pendant 5 à 10 tours complets ; les attaquants sont deux fois plus nombreux, avec deux fois plus de canettes au départ, et deux fois plus de caisses de bière tombent. À l'intérieur, le bar redonne 10 PV une fois par tour (pas de renards ni de pommes dans ce mode). Entrées : portes au rez et à l'étage des deux côtés ; on monte sur l'escalier de secours en sautant depuis les sacs de malt. Les escaliers sont des marches-plateformes : on les monte en marchant depuis leur bas, on les traverse par en dessous ou en sautant, et on redescend à travers en tirant le joystick vers le bas (flèche ↓).</li>
-      <li>Fin de partie : ralenti quand un tir élimine un perso, replay du tir victorieux, puis bilan.</li>
-      <li>Saisons (option) : une saison tirée au hasard, de plus en plus marquée à chaque tour. Automne : la pluie rend le sol glissant. Hiver : la neige ralentit la marche. Été : la canicule retire des PV à chaque tour. Printemps : les lancers deviennent plus forts.</li>
-    </ul>
+    <nav class="htabs" role="tablist" aria-label="Rubriques">
+      <button role="tab" data-t="cmd" aria-selected="true">Commandes</button><button role="tab" data-t="arm" aria-selected="false">Canettes</button><button role="tab" data-t="mod" aria-selected="false">Modes</button><button role="tab" data-t="obj" aria-selected="false">Objets</button><button role="tab" data-t="reg" aria-selected="false">Règles</button>
+    </nav>
+    <section class="hpan" id="hp-cmd" role="tabpanel">
+      <div class="hgrid">
+        <div class="hcard"><b>Viser et tirer</b><p>Attraper son verre, le tirer en arrière comme un lance-pierre, relâcher. Plus on tire loin, plus c'est fort. Ramener le doigt au centre du verre (croix rouge) annule. Les points blancs montrent le tir précédent.</p></div>
+        <div class="hcard"><b>Marcher</b><p>Joystick gauche/droite. La marche est limitée à chaque tour (jauge sous le perso) ; le saut et le décapsuleur en consomment.</p></div>
+        <div class="hcard"><b>Sauter</b><p>Bouton Saut : tout droit, ou en diagonale si le joystick est penché. Le vent dévie les sauts.</p></div>
+        <div class="hcard"><b>Choisir sa canette</b><p>Bouton en bas à droite. <em>Secouer</em> passe le tour : au tour suivant de l'équipe, la canette secouée a un rayon doublé.</p></div>
+        <div class="hcard"><b>Caméra</b><p>Glisser sur la carte pour explorer. Pincer ou écarter deux doigts (molette sur ordinateur) pour zoomer. Bouton carte : vue d'ensemble. « Recentrer » ou le nom de l'équipe ramène la vue.</p></div>
+        <div class="hcard"><b>Escaliers (brasserie)</b><p>On les monte en marchant depuis leur bas, on les traverse par en dessous ou en sautant. Joystick vers le bas (↓) : passer sous l'escalier ou redescendre à travers une marche.</p></div>
+        <div class="hcard"><b>Choix du perso</b><p>Si l'option est active : au début du tour, toucher un autre verre de son équipe pour le jouer (avant de bouger ou de viser).</p></div>
+        <div class="hcard"><b>Clavier</b><p><kbd>←</kbd> <kbd>→</kbd> marcher · <kbd>↑</kbd> ou <kbd>Espace</kbd> sauter · <kbd>↓</kbd> descendre · <kbd>Tab</kbd> canettes · <kbd>S</kbd> secouer · <kbd>C</kbd> recentrer · <kbd>Échap</kbd> pause</p></div>
+      </div>
+    </section>
+    <section class="hpan" id="hp-arm" role="tabpanel" hidden>
+      <p class="hnote">Au départ : 1 canette de chaque par équipe, 2 sous-bocks, Swaf, Pichenette et Décapsuleur illimités. Les caisses de bière en donnent d'autres.</p>
+      <div class="hgrid" id="helpArm"></div>
+    </section>
+    <section class="hpan" id="hp-mod" role="tabpanel" hidden>
+      <div class="hgrid">
+        <div class="hcard"><b>Classique</b><p>2 à 4 équipes, 1 à 6 persos chacune. La dernière équipe debout gagne.</p></div>
+        <div class="hcard"><b>Roi de la brasserie</b><p>1 ou 2 équipes défendent la brasserie pendant 5 à 10 tours complets : si elles tiennent, elles gagnent. Les attaquants sont deux fois plus nombreux, avec deux fois plus de canettes, et deux fois plus de caisses tombent. Le bar redonne 10 PV une fois par tour. Entrées : portes au rez et à l'étage des deux côtés, escaliers de secours (sauter depuis les sacs de malt). Pas de renards.</p></div>
+        <div class="hcard"><b>Battle royale</b><p>Chacun pour soi avec un seul perso, de 2 à 10 joueurs : humains, IA Noob, IA Bon vivant, IA Beer Geek. Couleurs tirées au hasard parmi les bières et les canettes. Le dernier debout gagne.</p></div>
+        <div class="hcard"><b>Boss : zeppelin</b><p>Un zeppelin noir géant (40 PV + 20 par perso) survole la carte. La première équipe qui l'abat gagne ; on peut aussi gagner en éliminant les autres. Les tirs directs et les explosions proches l'abîment.</p></div>
+        <div class="hcard"><b>Niveaux d'IA</b><p><em>Noob</em> vise au petit bonheur. <em>Bon vivant</em> joue correctement. <em>Beer Geek</em> calcule ses tirs et vise juste.</p></div>
+      </div>
+    </section>
+    <section class="hpan" id="hp-obj" role="tabpanel" hidden>
+      <div class="hgrid">
+        <div class="hcard hi"><img data-spr="gift" alt=""><div><b>Caisse de bière</b><p>Tombe souvent en parachute. Marcher dessus donne une canette au hasard.</p></div></div>
+        <div class="hcard hi"><img data-spr="vest" alt=""><div><b>Gilet jaune</b><p>Rend le perso insensible aux dégâts jusqu'au prochain tour de son équipe (il peut quand même être poussé dans le lac).</p></div></div>
+        <div class="hcard hi"><img data-spr="keg" alt=""><div><b>Fût</b><p>Traîne sur la carte : marcher dessus pour le ramasser, puis le lancer depuis les canettes.</p></div></div>
+        <div class="hcard hi"><img data-spr="apple" alt=""><div><b>Pomme</b><p>Lâchée par les renards : +10 PV, sans dépasser le maximum.</p></div></div>
+        <div class="hcard hi"><img data-spr="zep" alt=""><div><b>Zeppelin</b><p>Passe parfois. L'abattre donne +1 canette de chaque (La maudite comprise) et on rejoue.</p></div></div>
+        <div class="hcard hi"><img data-spr="coaster" alt=""><div><b>Bar (brasserie)</b><p>Dans le mode Roi de la brasserie : s'y arrêter redonne 10 PV, une fois par tour.</p></div></div>
+      </div>
+    </section>
+    <section class="hpan" id="hp-reg" role="tabpanel" hidden>
+      <div class="hgrid">
+        <div class="hcard"><b>Tours</b><p>Les équipes jouent chacune leur tour avec un perso. Un tir termine le tour (sauf décapsuleur et sous-bock). Temps par tour réglable.</p></div>
+        <div class="hcard"><b>PV et lac</b><p>PV par perso de 25 à 100. Tomber dans le lac élimine le perso.</p></div>
+        <div class="hcard"><b>Chutes</b><p>Tomber de haut fait perdre des PV. Le sous-bock équipé sert de planeur et évite ces dégâts.</p></div>
+        <div class="hcard"><b>Ivresse</b><p>Chaque coup direct d'une canette (pas les explosions autour) rend le perso un peu plus ivre : sa visée oscille et sa marche zigzague.</p></div>
+        <div class="hcard"><b>Vent</b><p>La girouette indique le vent, qui dévie canettes et sauts. Le foehn est annoncé un tour complet à l'avance (force et direction), puis souffle très fort pendant un tour.</p></div>
+        <div class="hcard"><b>Saisons (option)</b><p>Une saison au hasard, de plus en plus marquée. Automne : sol glissant. Hiver : marche ralentie. Été : la canicule retire des PV. Printemps : lancers plus forts.</p></div>
+        <div class="hcard"><b>Mort subite (option)</b><p>Après 10 tours complets, le Léman monte à chaque tour.</p></div>
+        <div class="hcard"><b>Terrain</b><p>Taille : Prolétaire (petit), Manager (moyen), Actionnaires (grand). Relief : Plat, Vallonné ou Montagneux.</p></div>
+        <div class="hcard"><b>Fin de partie</b><p>Ralenti quand un tir élimine un perso, replay du tir victorieux, puis bilan : dégâts, KO, meilleur tir et le plus maladroit.</p></div>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -2443,7 +2478,11 @@ $('bSnd').addEventListener('click',()=>{SFX.on=!SFX.on;$('bSnd').classList.toggl
 $('bMus').addEventListener('click',()=>{SFX.init();SFX.music=!SFX.music;syncMus();savePrefs();});
 function setPause(v){if(!G||G.demo)return;G.paused=v;$('pause').hidden=!v;input.left=input.right=false;endJoy();if(v){G.aim.drag=null;ptr.mode=null;}}
 $('bPause').addEventListener('click',()=>setPause(true));
-$('helpTab').innerHTML='<tr><th></th><th>Canette</th><th>Dégâts</th><th>Effet</th></tr>'+WEAPONS.map(w=>`<tr><td><img src="${SPR.icon[w.k]}" alt=""></td><td class="nm">${w.name}</td><td class="dg">${w.dtxt}</td><td>${w.eff}</td></tr>`).join('');
+{const start=w=>w.bottle||w.melee||w.grapple?'illimitée':w.apoc?'zeppelin':w.fut?'à ramasser':w.equip?'2 au départ':'1 au départ';
+  $('helpArm').innerHTML=WEAPONS.map(w=>`<div class="hcard hw"><img src="${SPR.icon[w.k]}" alt=""><b>${w.name}</b><span class="ct">${start(w)}</span><span class="dg">Dégâts ${w.dtxt}</span><p>${w.eff}</p></div>`).join('');
+  const SRC={gift:SPR.gift,vest:SPR.vest,keg:SPR.keg,apple:SPR.apple,zep:SPR.zep,coaster:SPR.coaster};
+  document.querySelectorAll('#help img[data-spr]').forEach(im=>{const c=SRC[im.dataset.spr];if(c)im.src=iconURL(c);});
+  document.querySelectorAll('.htabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.htabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));document.querySelectorAll('.hpan').forEach(p=>p.hidden=p.id!=='hp-'+b.dataset.t);$('help').querySelector('.helpc').scrollTop=0;}));}
 function openHelp(){$('help').hidden=false;$('helpClose').focus();}
 function closeHelp(){$('help').hidden=true;}
 $('helpOpen').addEventListener('click',openHelp);$('pHelp').addEventListener('click',openHelp);$('helpClose').addEventListener('click',closeHelp);
@@ -2556,5 +2595,51 @@ window.__game={tops:d=>{const c=G.active,o=[];for(let i=0;i<=16;i+=2)o.push(topY
 window.__gabsOK=true;
 }
 </script>
+
+<style id="skin">
+/* ---- habillage « friendly » : coins arrondis, ombres douces, police arrondie (le monde du jeu reste en pixel art) ---- */
+.box{border:0;border-radius:14px;background:rgba(26,19,15,.72);box-shadow:0 4px 14px rgba(0,0,0,.28),inset 0 0 0 1.5px rgba(229,207,192,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ib{border-radius:14px}.ib svg{width:22px;height:22px}
+#who{border-left:6px solid var(--tc,#FFB511);border-radius:14px}
+#timer{border-radius:14px;font-weight:800}
+#wind{border:0;border-radius:999px;overflow:hidden;height:9px;box-shadow:inset 0 0 0 1.5px rgba(229,207,192,.25)}
+#bars i{border-radius:999px;overflow:hidden;height:8px}
+#seas,#info2,#bossB{border:0;border-radius:999px;padding:2px 10px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#bossB i{border:0;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(229,207,192,.5)}
+#replayB,#hint{border-radius:999px}
+#bCenter{border-radius:999px;border:2px solid var(--jaune)}
+.flash{border-left:0;border-radius:20px;padding:10px 24px 12px;box-shadow:0 10px 28px rgba(0,0,0,.4),inset 0 0 0 2.5px var(--tc,#FFB511)}
+.cb{box-shadow:0 6px 16px rgba(0,0,0,.35);border-width:1.5px}
+.cb svg{width:30px;height:30px}#bJ svg{width:34px;height:34px}#bShake svg{width:26px;height:26px}
+.joy{box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 0 18px rgba(0,0,0,.25)}
+#wbtn{border-radius:20px;border-width:1.5px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.ov{background:rgba(18,13,10,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.card,.card2{border:0;border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 2px rgba(18,13,10,.85)}
+.helpc header{border-radius:12px}
+.row,.vol{border-top:1.5px solid rgba(18,13,10,.12)}
+.step{gap:6px}
+.step button{width:42px;min-width:42px;padding:0;border:0;border-radius:50%;background:rgba(18,13,10,.1);font-weight:800}
+.step button:active,.tog:active,.cyc:active,.big:active,.alt:active,.helpb:active,#play:active{transform:translateY(1px) scale(.98)}
+.tog{border:0;border-radius:999px;background:rgba(18,13,10,.1);font-weight:700;padding:0 16px}
+.tog[aria-pressed=true],.tog.sz{background:var(--ink);color:var(--jaune)}
+.cyc{border:0;border-radius:999px;font-weight:700}
+.cyc.off{background:rgba(18,13,10,.08);color:#8a7a6d}
+.trow i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(18,13,10,.55)}
+.trow input{border:2px solid rgba(18,13,10,.2);border-radius:12px;font-weight:700}
+#play{border-radius:18px;font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.22)}
+.helpb{border:2px solid rgba(18,13,10,.2);border-radius:14px;font-weight:700}
+.big{border-radius:16px;font-weight:800}
+.alt{border-width:2px;border-radius:14px;font-weight:700}
+.wc{border-radius:16px;border-width:2px}
+#over .vbtn .big{box-shadow:0 8px 20px rgba(0,0,0,.4)}
+#over .vc,#over #oT,#over .slog{font-weight:900}
+#over .vc,#over .slog{text-shadow:0 3px 12px rgba(0,0,0,.55)}
+#oStats i{border-radius:50%}
+#intro{box-shadow:none}
+#intro::before{content:'';position:absolute;inset:min(1.6cqh,12px);border:2px solid rgba(229,207,192,.55);border-radius:28px;pointer-events:none}
+#intro h1,#intro .fw{font-weight:900;text-shadow:0 4px 14px rgba(0,0,0,.55)}
+#intro .ilink{border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.card h1{font-weight:900}
+</style>
 </body>
 </html>
