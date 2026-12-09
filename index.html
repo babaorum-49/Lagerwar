@@ -13,7 +13,7 @@
 <script>(function(){
   if(!('serviceWorker' in navigator))return;
   if(location.protocol!=='https:'&&location.hostname!=='localhost')return;
-  var BUILD='c87a1d59cb6d';
+  var BUILD='8fff858ccf14';
   // une partie est en cours tant que le jeu affiche l'écran de jeu : on ne recharge jamais pendant une partie
   function playing(){var a=document.getElementById('app');return !!(a&&a.classList.contains('play'));}
   // un seul rechargement par nouvelle version et par session : pas de boucle même si le serveur tarde à se mettre à jour
@@ -175,6 +175,7 @@ svg{display:block}
 #mcard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,88%);max-height:86%;overflow:auto}
 #mcard[hidden]{display:none}#mcard h2{margin:0;font-size:24px}#mcard p{margin:0;line-height:1.35}
 .mbtn{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#mcard .mrank{color:#9a6a00;font-weight:800;font-size:18px;margin-top:-4px}.mstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px}.mstats[hidden]{display:none}.mstats div{background:rgba(18,13,10,.08);border-radius:12px;padding:6px 4px}.mstats b{display:block;font-size:22px;line-height:1.1}.mstats small{display:block;font-size:12px;opacity:.75;line-height:1.15}.mrec{color:#c0392b}
 #bG[hidden],#bJ[hidden]{display:none}
 #app.play #hint{display:block}
 #hint{position:absolute;left:50%;bottom:calc(var(--pb) + 86px);transform:translateX(-50%);font-size:14px;padding:5px 12px;pointer-events:none;white-space:nowrap;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis}
@@ -293,7 +294,7 @@ svg{display:block}
 </div>
 
 <style>
-#help,#opts{z-index:5}
+#help,#opts,#stats,#minis{z-index:5}
 #tuto{position:absolute;z-index:6;left:50%;top:calc(var(--pt) + 108px);transform:translateX(-50%);width:min(440px,calc(100% - 24px));padding:12px 16px 12px;border-radius:20px;background:#fff8ee;color:#1d1410;box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 0 0 2.5px var(--jaune);animation:sayIn2 .25s ease-out}
 #tuto[hidden]{display:none}
 #app:has(#wp:not([hidden])) #tuto,#app:has(#pause:not([hidden])) #tuto,#app:has(#help:not([hidden])) #tuto,#app:has(#opts:not([hidden])) #tuto,#app:has(#over:not([hidden])) #tuto,#app.replay #tuto{display:none}
@@ -374,7 +375,6 @@ kbd{display:inline-block;min-width:22px;padding:0 6px;border-radius:7px;backgrou
     <div class="vols"><label class="vol"><span>Volume musique</span><input type="range" class="volM" min="0" max="100" step="5" value="100" aria-label="Volume de la musique"><output class="volMV">100 %</output></label><label class="vol"><span>Volume bruitages</span><input type="range" class="volS" min="0" max="100" step="5" value="100" aria-label="Volume des bruitages"><output class="volSV">100 %</output></label></div>
     <button type="button" class="helpb" id="tutoReset">Revoir le tuto à la prochaine partie</button>
     <button type="button" class="hidl" id="miniConcert">Tu verras bien</button>
-    <p class="optn">Décor : ignoré en modes Roi de la brasserie et Entraînement (stand de tir). Mort subite : après 10 tours complets, le Léman monte à chaque tour (sauf Horde et Entraînement).</p>
   </div>
 </div>
 <div id="help" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="helpT">
@@ -385,59 +385,59 @@ kbd{display:inline-block;min-width:22px;padding:0 6px;border-radius:7px;backgrou
     </nav>
     <section class="hpan" id="hp-cmd" role="tabpanel">
       <div class="hgrid">
-        <div class="hcard"><b>Viser et tirer</b><p>Attraper son verre, le tirer en arrière comme un lance-pierre, relâcher. Plus on tire loin, plus c'est fort. Ramener le doigt au centre du verre (croix rouge) annule. Les points blancs montrent le tir précédent.</p></div>
-        <div class="hcard"><b>Marcher</b><p>Joystick gauche/droite. La marche est limitée à chaque tour (jauge sous le client) ; le saut et le décapsuleur en consomment.</p></div>
-        <div class="hcard"><b>Sauter</b><p>Bouton Saut : tout droit, ou en diagonale si le joystick est penché. Le vent dévie les sauts.</p></div>
-        <div class="hcard"><b>Grappin</b><p>Bouton Grappin : équipe le décapsuleur (le toucher à nouveau le range), puis on vise et on lance comme une canette. Il hisse le client jusqu'au point touché. Deux fois par tour : le chiffre sur le bouton indique les lancers restants.</p></div>
-        <div class="hcard"><b>Choisir sa canette</b><p>Bouton en bas à droite. <em>Secouer</em> passe le tour : au tour suivant de l'équipe, la canette secouée a un rayon doublé.</p></div>
-        <div class="hcard"><b>Caméra</b><p>Glisser sur la carte pour explorer. Pincer ou écarter deux doigts (molette sur ordinateur) pour zoomer. Bouton carte : vue d'ensemble. « Recentrer » ou le nom de l'équipe ramène la vue.</p></div>
-        <div class="hcard"><b>Escaliers (brasserie)</b><p>On les monte en marchant depuis leur bas, on les traverse par en dessous ou en sautant. Joystick vers le bas (↓) : passer sous l'escalier ou redescendre à travers une marche.</p></div>
-        <div class="hcard"><b>Choix du client</b><p>Si l'option est active : au début du tour, toucher un autre verre de son équipe pour le jouer (avant de bouger ou de viser).</p></div>
+        <div class="hcard"><b>Viser et tirer</b><p>Tire ton verre en arrière comme un lance-pierre, puis relâche. Revenir au centre annule.</p></div>
+        <div class="hcard"><b>Marcher</b><p>Joystick gauche/droite. La marche est limitée par tour (jauge sous le client).</p></div>
+        <div class="hcard"><b>Sauter</b><p>Bouton Saut ; joystick penché pour sauter en diagonale.</p></div>
+        <div class="hcard"><b>Grappin</b><p>Équipe le décapsuleur, vise et lance : il hisse le client. Deux fois par tour.</p></div>
+        <div class="hcard"><b>Choisir sa canette</b><p>Bouton en bas à droite. <em>Secouer</em> passe le tour et double le rayon de la canette au tour suivant.</p></div>
+        <div class="hcard"><b>Caméra</b><p>Glisser pour explorer, pincer pour zoomer. Bouton carte : vue d'ensemble.</p></div>
+        <div class="hcard"><b>Escaliers (brasserie)</b><p>On monte en marchant ; ↓ pour passer dessous ou redescendre.</p></div>
+        <div class="hcard"><b>Choix du client</b><p>Option : en début de tour, touche un autre verre de ton équipe pour le jouer.</p></div>
         <div class="hcard"><b>Clavier</b><p><kbd>←</kbd> <kbd>→</kbd> marcher · <kbd>↑</kbd> ou <kbd>Espace</kbd> sauter · <kbd>↓</kbd> descendre · <kbd>G</kbd> grappin · <kbd>Tab</kbd> canettes · <kbd>S</kbd> secouer · <kbd>C</kbd> recentrer · <kbd>Échap</kbd> pause</p></div>
       </div>
     </section>
     <section class="hpan" id="hp-arm" role="tabpanel" hidden>
-      <p class="hnote">Au départ : 1 canette de chaque par équipe, 2 sous-bocks, Swaf, Pichenette et Décapsuleur illimités. Les caisses de bière en donnent d'autres : le livreur passe en parachute.</p>
+      <p class="hnote">Départ : 1 canette de chaque et 2 sous-bocks ; Swaf, Pichenette et Décapsuleur illimités. Les caisses en donnent d'autres.</p>
       <div class="hgrid" id="helpArm"></div>
       <button type="button" class="hidl" id="miniPinte">Peut-être quelque chose. Peut-être pas.</button>
     </section>
     <section class="hpan" id="hp-mod" role="tabpanel" hidden>
       <div class="hgrid">
-        <div class="hcard"><b>Classique</b><p>2 à 4 équipes, 1 à 6 clients chacune. La dernière équipe debout gagne. Debout, c'est déjà beaucoup.</p></div>
-        <div class="hcard"><b>Roi de la brasserie</b><p>La brasserie, c'est chez vous : 1 ou 2 équipes la défendent pendant 5 à 10 tours complets ; si elles tiennent, elles gagnent. En face, deux fois plus d'attaquants, deux fois plus de canettes et deux fois plus de caisses : c'est l'heure de pointe. Le bar redonne 10 PV une fois par tour. Entrées : portes au rez et à l'étage des deux côtés, escaliers de secours (sauter depuis les sacs de malt). Pas de renards : ils n'ont pas l'âge.</p></div>
-        <div class="hcard"><b>Battle royale</b><p>Chacun pour soi avec un seul client, de 2 à 10 joueurs : humains, IA Noob, IA Bon vivant, IA Beer Geek. Couleurs tirées au hasard parmi les bières et les canettes. Le dernier debout gagne, l'amitié attendra.</p></div>
-        <div class="hcard"><b>Boss : zeppelin</b><p>Un zeppelin noir géant (40 PV + 20 par client) survole la carte en vous narguant. La première équipe qui l'abat gagne ; on peut aussi gagner en éliminant les autres. Les tirs directs et les explosions proches l'abîment. Plus il est gros, plus il tombe.</p></div>
-        <div class="hcard"><b>Kill the Dr.</b><p>Chaque équipe a un Dr., désigné au hasard, reconnaissable à sa casquette et son cigare. Deux fois plus de PV, 20 % plus grand et deux fois moins éjecté : l'expérience, ça pèse. Quand il tombe, son équipe est hors jeu (plus personne ne connaît la recette). La dernière équipe dont le Dr. est debout gagne.</p></div>
-        <div class="hcard"><b>Horde</b><p>Toutes les équipes jouent ensemble contre des vagues de mini-zeppelins noirs qui arrivent par les bords de la carte : 3, puis 4, 6, 10, 15 et 21 (et ensuite toujours 21). La vague suivante n'arrive que quand la précédente est entièrement détruite. Ils ont oublié comment voler, mais pas comment courir : ils vont une fois et demie plus vite et plus loin que les clients, ricanent comme des diablotins et ne lancent que des bouteilles Swaf (ils ne ramassent rien). Entre deux vagues : +10 PV par client et 3 canettes au hasard par équipe. Zeppelin, caisses et fûts restent de la partie. But : tenir le plus de tours possible ; le record est gardé sur l'appareil, pour la postérité.</p></div>
-        <div class="hcard"><b>Entraînement</b><p>Au stand de tir : la première équipe humaine joue seule, avec un client et toutes les canettes à volonté. Le client reste planté derrière le comptoir : pas de marche, de saut ni de grappin, on ne travaille que la visée. Trois cibles attendent sur la piste et les estrades ; chaque cible touchée est remplacée, de plus en plus loin, jusqu'à la butte de tir. Les cibles ne ripostent pas, profitez-en. Menu pause : « Terminer l'entraînement » affiche le bilan (cibles, tirs, précision).</p></div>
+        <div class="hcard"><b>Classique</b><p>2 à 4 équipes. La dernière debout gagne.</p></div>
+        <div class="hcard"><b>Roi de la brasserie</b><p>La défense doit tenir la brasserie 5 à 10 tours. L'attaque est deux fois plus nombreuse et mieux armée. Le bar soigne.</p></div>
+        <div class="hcard"><b>Battle royale</b><p>Chacun pour soi avec un client, de 2 à 10 joueurs. Le dernier debout gagne.</p></div>
+        <div class="hcard"><b>Boss : zeppelin</b><p>Un zeppelin géant survole la carte : la première équipe qui l'abat gagne.</p></div>
+        <div class="hcard"><b>Kill the Dr.</b><p>Chaque équipe a un Dr. (casquette et cigare), plus costaud. S'il tombe, son équipe a perdu.</p></div>
+        <div class="hcard"><b>Horde</b><p>Tous ensemble contre des vagues de mini-zeppelins (3, 4, 6, 10, 15, puis 21). Entre deux vagues : +10 PV et 3 canettes. Tiens le plus de tours possible.</p></div>
+        <div class="hcard"><b>Entraînement</b><p>Seul au stand de tir, canettes à volonté, sans bouger : touche un maximum de cibles.</p></div>
         <div class="hcard"><b>Niveaux d'IA</b><p><em>Noob</em> : difficulté faible. <em>Bon vivant</em> : difficulté moyenne. <em>Beer Geek</em> : difficulté grande.</p></div>
       </div>
     </section>
     <section class="hpan" id="hp-obj" role="tabpanel" hidden>
       <div class="hgrid">
-        <div class="hcard hi"><img data-spr="gift" alt=""><div><b>Caisse de bière</b><p>Tombe souvent en parachute. Marcher dessus donne une canette au hasard. Livraison gratuite, consigne non remboursée.</p></div></div>
-        <div class="hcard hi"><img data-spr="vest" alt=""><div><b>Gilet jaune</b><p>Rend le client insensible aux dégâts jusqu'au prochain tour de son équipe (il peut quand même être poussé dans le lac). Visible et protégé, mais pas insubmersible.</p></div></div>
-        <div class="hcard hi"><img data-spr="keg" alt=""><div><b>Fût</b><p>Traîne sur la carte : marcher dessus pour le ramasser, puis le lancer depuis les canettes. Un fût plein ne reste jamais seul bien longtemps.</p></div></div>
-        <div class="hcard hi"><img data-spr="apple" alt=""><div><b>Pomme</b><p>Lâchée par les renards : +10 PV, sans dépasser le maximum. Une pomme par jour éloigne le médecin, mais pas le Dr.</p></div></div>
-        <div class="hcard hi"><img data-spr="zep" alt=""><div><b>Zeppelin</b><p>Passe parfois. L'abattre donne +1 canette de chaque (La maudite comprise) et on rejoue. Sur le marché de Noël, c'est le traîneau du Père Noël : ses cadeaux arrivent plus vite que prévu.</p></div></div>
-        <div class="hcard hi"><img data-spr="coaster" alt=""><div><b>Bar, buvette, comptoir</b><p>Brasserie du mode Roi, buvette du bord du lac, comptoir de la taverne, chalet du vin chaud : s'y arrêter redonne 10 PV, une fois par tour. Une seule tournée : on n'est pas des bêtes.</p></div></div>
+        <div class="hcard hi"><img data-spr="gift" alt=""><div><b>Caisse de bière</b><p>Tombe en parachute. Marcher dessus donne une canette au hasard.</p></div></div>
+        <div class="hcard hi"><img data-spr="vest" alt=""><div><b>Gilet jaune</b><p>Insensible aux dégâts jusqu'au prochain tour, mais pas au lac.</p></div></div>
+        <div class="hcard hi"><img data-spr="keg" alt=""><div><b>Fût</b><p>Marcher dessus pour le ramasser, puis le lancer.</p></div></div>
+        <div class="hcard hi"><img data-spr="apple" alt=""><div><b>Pomme</b><p>Lâchée par les renards : +10 PV.</p></div></div>
+        <div class="hcard hi"><img data-spr="zep" alt=""><div><b>Zeppelin</b><p>L'abattre donne +1 canette de chaque et on rejoue. À Noël, c'est le traîneau du Père Noël.</p></div></div>
+        <div class="hcard hi"><img data-spr="coaster" alt=""><div><b>Bar, buvette, comptoir</b><p>S'y arrêter redonne 10 PV, une fois par tour.</p></div></div>
       </div>
     </section>
     <section class="hpan" id="hp-reg" role="tabpanel" hidden>
       <div class="hgrid">
-        <div class="hcard"><b>Tours</b><p>Les équipes jouent chacune leur tour avec un client. Un tir termine le tour (sauf décapsuleur, deux fois par tour, et sous-bock). Temps par tour réglable : la patience a ses limites.</p></div>
-        <div class="hcard"><b>PV et lac</b><p>PV par client de 25 à 100. Tomber dans le lac élimine le client : l'eau, ce n'est vraiment pas son truc.</p></div>
-        <div class="hcard"><b>Home run</b><p>Éjecter un client hors de la carte par le côté l'élimine sur-le-champ : gerbe de couleurs sur le bord, bruit de batte et « HOME RUN ! ». La batte n'est pas fournie, la gloire si.</p></div>
-        <div class="hcard"><b>Chutes</b><p>Tomber de haut fait perdre des PV. Le sous-bock équipé sert de planeur et évite ces dégâts. Atterrir sur la tête n'a jamais réussi à personne.</p></div>
-        <div class="hcard"><b>Ivresse</b><p>Chaque coup direct d'une canette (pas les explosions autour) rend le client un peu plus ivre : sa visée oscille et sa marche zigzague. Comme un vendredi soir.</p></div>
-        <div class="hcard"><b>Vent</b><p>La girouette indique le vent, qui dévie canettes et sauts. Le foehn est annoncé un tour complet à l'avance (force et direction), puis souffle très fort pendant un tour. Tenez vos mousses.</p></div>
-        <div class="hcard"><b>Saisons (option)</b><p>Une saison au hasard, de plus en plus marquée. Automne : sol glissant. Hiver : marche ralentie. Été : la canicule retire des PV. Printemps : une brume matinale enchantée cache le terrain et les ennemis trop loin du client qui joue. Plus elle s'installe, moins on voit loin.</p></div>
-        <div class="hcard"><b>Mort subite (option)</b><p>Après 10 tours complets, le Léman monte à chaque tour. Il en a assez qu'on y jette des verres.</p></div>
-        <div class="hcard"><b>Terrain</b><p>Taille : Prolétaire (petit), Manager (moyen), Actionnaires (grand). Décor : Plat, Vallonné, Montagneux, Bord du lac (quai en fête avec scène de jazz, chapiteau, buvette et ponton : on vient pour la musique, on reste pour la bagarre), Taverne (maison à colombages sur trois niveaux avec escaliers et comptoir : la bagarre de bar, version deluxe) ou Marché de Noël (quai enneigé, chalets, grande roue, grand sapin ; le Père Noël passe en traîneau à la place du zeppelin, et oui, on peut lui tirer dessus).</p></div>
-        <div class="hcard"><b>Sauvegarde</b><p>La partie est enregistrée sur l'appareil à chaque tour. Si on quitte, « Reprendre » apparaît à côté de « Jouer » dans le menu. Elle s'efface à la fin de la partie.</p></div>
-        <div class="hcard"><b>Verres</b><p>Chaque équipe choisit sa forme dans le menu (bouton à côté du nom) : verre à pied, chope ou teku. En Battle royale, la forme est tirée au hasard.</p></div>
-        <div class="hcard"><b>Options pratiques</b><p>Vibrations quand un client est touché et phrases lancées au moment de tirer : activables ou non dans « Options de partie ». Le tuto peut y être revu.</p></div>
-        <div class="hcard"><b>Fin de partie</b><p>Ralenti quand un tir élimine un client, replay du tir victorieux, puis bilan : dégâts, KO, meilleur tir et le plus maladroit.</p></div>
+        <div class="hcard"><b>Tours</b><p>Un client par équipe et par tour. Un tir termine le tour (sauf décapsuleur et sous-bock).</p></div>
+        <div class="hcard"><b>PV et lac</b><p>25 à 100 PV par client. Tomber dans le lac élimine.</p></div>
+        <div class="hcard"><b>Home run</b><p>Éjecté hors de la carte par le côté : éliminé.</p></div>
+        <div class="hcard"><b>Chutes</b><p>Tomber de haut fait perdre des PV, sauf avec le sous-bock.</p></div>
+        <div class="hcard"><b>Ivresse</b><p>Chaque coup direct rend le client plus ivre : visée et marche vacillent.</p></div>
+        <div class="hcard"><b>Vent</b><p>Le vent dévie canettes et sauts. Le foehn, annoncé un tour avant, souffle très fort.</p></div>
+        <div class="hcard"><b>Saisons (option)</b><p>Automne : sol glissant. Hiver : marche ralentie. Été : la chaleur retire des PV. Printemps : une brume cache les ennemis lointains.</p></div>
+        <div class="hcard"><b>Mort subite (option)</b><p>Après 10 tours, le Léman monte à chaque tour.</p></div>
+        <div class="hcard"><b>Terrain</b><p>Petit, moyen ou grand. Décor : Plat, Vallonné, Montagneux, Bord du lac, Taverne ou Marché de Noël.</p></div>
+        <div class="hcard"><b>Sauvegarde</b><p>La partie en cours est gardée : « Reprendre » dans le menu.</p></div>
+        <div class="hcard"><b>Verres</b><p>Forme au choix dans le menu : verre à pied, chope ou teku.</p></div>
+        <div class="hcard"><b>Options pratiques</b><p>Vibrations, phrases et tuto : dans « Options de partie ».</p></div>
+        <div class="hcard"><b>Fin de partie</b><p>Replay du tir victorieux, puis le bilan.</p></div>
       </div>
       <button type="button" class="hidl" id="miniNinja">Qu'est-ce que tu risques à appuyer?</button>
     </section>
@@ -447,7 +447,21 @@ kbd{display:inline-block;min-width:22px;padding:0 6px;border-radius:7px;backgrou
 <div id="mini" hidden>
   <canvas id="mcv" width="320" height="180"></canvas>
   <div id="mhud"><span id="mL"></span><span id="mR"></span><button type="button" id="mX" aria-label="Quitter le mini-jeu">✕</button></div>
-  <div id="mcard" class="card2"><h2 id="mT"></h2><p id="mD"></p><div class="mbtn"><button type="button" class="big" id="mGo">Jouer</button><button type="button" class="alt" id="mQuit">Retour</button></div></div>
+  <div id="mcard" class="card2"><h2 id="mT"></h2><p id="mRank" class="mrank" hidden></p><div id="mS" class="mstats" hidden></div><p id="mD"></p><div class="mbtn"><button type="button" class="big" id="mGo">Jouer</button><button type="button" class="alt" id="mQuit">Retour</button></div></div>
+</div>
+<div id="stats" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="stT">
+  <div class="card2 helpc">
+    <header><h2 id="stT">Statistiques et trophées</h2><button class="alt" id="statsClose">Fermer</button></header>
+    <nav class="stabs" role="tablist" aria-label="Rubriques"><button type="button" role="tab" data-s="st" aria-selected="true">Statistiques</button><button type="button" role="tab" data-s="tr" aria-selected="false">Trophées <span id="trCount"></span></button></nav>
+    <section id="sp-st" role="tabpanel"><div id="statGrid"></div></section>
+    <section id="sp-tr" role="tabpanel" hidden><div class="tgrid" id="trGrid"></div></section>
+  </div>
+</div>
+<div id="minis" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="miT">
+  <div class="card2 helpc">
+    <header><h2 id="miT">Mini-jeux</h2><button class="alt" id="minisClose">Fermer</button></header>
+    <div class="mgrid" id="miniGrid"></div>
+  </div>
 </div>
 <div id="over" class="ov" hidden>
   <canvas id="fwC" aria-hidden="true"></canvas>
@@ -508,7 +522,7 @@ kbd{display:inline-block;min-width:22px;padding:0 6px;border-radius:7px;backgrou
       <div class="row"><span>Temps par tour</span><div class="step"><button type="button" data-k="time" data-d="-5" aria-label="Moins">−</button><output id="timeV">10 s</output><button type="button" data-k="time" data-d="5" aria-label="Plus">+</button></div></div>
       <div class="row"><span>PV par client</span><div class="step"><button type="button" data-k="hp" data-d="-5" aria-label="Moins de PV">−</button><output id="hpV">25</output><button type="button" data-k="hp" data-d="5" aria-label="Plus de PV">+</button></div></div>
       <div class="row"><span>Terrain</span><button type="button" class="tog sz" id="sizeT" aria-label="Taille du terrain">Manager · moyen</button></div>
-      <button type="button" class="helpb" id="optOpen">Options de partie</button>
+      <div class="hbrow"><button type="button" class="helpb" id="optOpen">Options de partie</button><button type="button" class="helpb" id="minisOpen" hidden>Mini-jeux</button></div>
       <div class="playrow"><button type="button" id="resumeB" hidden>Reprendre</button><button id="play" type="submit">Jouer</button></div>
       <p id="err" role="status"></p>
     </div>
@@ -525,12 +539,38 @@ kbd{display:inline-block;min-width:22px;padding:0 6px;border-radius:7px;backgrou
         <div class="row"><span>IA Beer Geek</span><div class="step"><button type="button" data-k="br_geek" data-d="-1" aria-label="Moins : IA Beer Geek">−</button><output id="brV_geek">0</output><button type="button" data-k="br_geek" data-d="1" aria-label="Plus : IA Beer Geek">+</button></div></div>
       </div>
       <div class="row"><span>Musique</span><button type="button" class="tog sz" id="musT" aria-label="Choix de la musique">Elec-tron-nic</button></div>
-      <button type="button" class="helpb" id="helpOpen">Commandes et règles</button>
+      <div class="hbrow"><button type="button" class="helpb" id="helpOpen">Commandes et règles</button><button type="button" class="helpb" id="statsOpen">Stats et trophées</button></div>
     </div>
   </form>
 </section>
 
 <div id="hintBan" role="status"><b id="hbT"></b><small id="hbS"></small></div>
+<div id="trToast" role="status" aria-live="polite"><span class="tico" aria-hidden="true"></span><span><small>Trophée débloqué</small><b id="trN"></b></span></div>
+<style>
+.hbrow{display:flex;gap:8px}.hbrow .helpb{flex:1 1 0;min-width:0}.hbrow .helpb[hidden]{display:none}
+#trToast{position:absolute;left:50%;top:calc(var(--pt) + 10px);z-index:95;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 10px;border-radius:16px;background:#1d1410;border:2px solid #FFD34A;color:#fff3c4;box-shadow:0 8px 24px rgba(0,0,0,.5);transform:translate(-50%,calc(-100% - var(--pt) - 24px));transition:transform .45s cubic-bezier(.2,1.4,.4,1);pointer-events:none;white-space:nowrap}
+#trToast.on{transform:translate(-50%,0)}#trToast small{display:block;font-size:12px;color:#FFD34A;text-transform:uppercase;letter-spacing:.06em;font-weight:800}#trToast b{display:block;font-size:18px}
+.tico{width:36px;height:36px;flex:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 6H5v2a5 5 0 0 0 5 5M23 6h4v2a5 5 0 0 1-5 5' fill='none' stroke='%23120d0a' stroke-width='2'/%3E%3Cpath d='M9 4h14v6a7 7 0 0 1-14 0z' fill='%23FFD34A' stroke='%23120d0a' stroke-width='2'/%3E%3Cpath d='M14 17h4v5h-4z' fill='%23FFD34A' stroke='%23120d0a' stroke-width='2'/%3E%3Cpath d='M9 22h14v5H9z' fill='%23c8902a' stroke='%23120d0a' stroke-width='2'/%3E%3Cpath d='M12 6v4' stroke='%23fff6d0' stroke-width='2'/%3E%3C/svg%3E")}
+.tico.off{filter:grayscale(1);opacity:.35}
+.stabs{display:flex;gap:6px;padding:6px 0 8px;position:sticky;top:34px;z-index:2;background:var(--craft)}
+.stabs button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:rgba(18,13,10,.1);color:var(--ink);font-weight:800;font-size:15px}
+.stabs button[aria-selected=true]{background:var(--ink);color:var(--jaune)}
+#statGrid h3{margin:10px 0 6px;font-size:16px;text-align:left}#statGrid h3:first-child{margin-top:2px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.stile{background:rgba(18,13,10,.07);border-radius:14px;padding:8px 6px;display:flex;flex-direction:column;gap:2px}
+.stile b{font-size:22px;line-height:1.1;overflow-wrap:anywhere}.stile small{font-size:12.5px;opacity:.78;line-height:1.2}
+.snote{margin:0;opacity:.75;font-style:italic}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:6px;text-align:left}
+.troph{display:flex;gap:10px;align-items:center;background:rgba(255,211,74,.16);border:2px solid rgba(176,122,0,.35);border-radius:14px;padding:8px 10px}
+.troph.off{background:rgba(18,13,10,.05);border-color:transparent;opacity:.45}
+.troph.offm{background:#2b2623;border-color:#2b2623;color:#a39a92}.troph.offm small{font-style:italic}
+.troph b{display:block;font-size:15px}.troph small{display:block;font-size:12.5px;opacity:.8;line-height:1.25}.troph em{display:block;font-size:11.5px;opacity:.6;font-style:normal;margin-top:2px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:10px;text-align:left}
+.mtile{display:flex;flex-direction:column;gap:6px;background:rgba(18,13,10,.07);border-radius:16px;padding:8px}
+.mtile canvas{width:100%;aspect-ratio:16/9;border-radius:10px;image-rendering:pixelated;display:block}
+.mtile b{display:block;font-size:17px}.mtile small{display:block;font-size:13px;opacity:.8}.mtile em{display:block;font-size:12.5px;font-style:normal;font-weight:700;color:#8a5a00;margin-top:2px}
+.mtile .big{min-height:40px}
+</style>
 <style>
 #hintBan{position:absolute;left:50%;top:calc(var(--pt) + 10px);z-index:45;transform:translate(-50%,calc(-100% - var(--pt) - 20px));transition:transform .4s cubic-bezier(.2,1.3,.4,1);background:var(--ink);color:var(--jaune);border:3px solid var(--jaune);box-shadow:5px 5px 0 #000;padding:8px 18px 10px;width:max-content;max-width:min(520px,92%);text-align:center;cursor:pointer;pointer-events:none}
 #hintBan.on{transform:translate(-50%,0);pointer-events:auto}
@@ -583,21 +623,21 @@ const TEAM_NAME=TEAM_DEF.map(d=>d.name);
 const TYPE_LABEL={human:'Humain',noob:'IA Noob',bon:'IA Bon vivant',geek:'IA Beer Geek',off:'Absente'};
 const TYPES=['human','noob','bon','geek','off'];
 const WEAPONS=[
- {k:'bouteille',name:'Swaf',col:C.bouteille,dtxt:'4, +1 par éclat de verre',eff:'Munitions infinies. Rebondit, n’éclate qu’au contact d’un client et projette 8 éclats de verre qui blessent les clients voisins. Le recyclage, version contact.',r:16,dmg:4,bottle:true,shards:8},
- {k:'placebo',name:'Placebo',col:C.violet,dtxt:'10, mais −3 PV au lanceur',eff:'Très grosse explosion, pluie de gélules. Souffle faible. Efficacité non prouvée, sauf sur les PV.',r:52,dmg:10,self:3,kb:.32},
- {k:'houleuse',name:'Houleuse',col:C.bleu,dtxt:'5',eff:'Explosion moyenne en vague. Laisse une bulle d’eau qui explose à nouveau (5) quand une autre canette la traverse. Le mal de mer, livré à domicile.',r:35,dmg:5,zone:true},
- {k:'delorean',name:'DeLorean',col:C.rose,dtxt:'4',eff:'Petite explosion électrique, puis le lanceur revient à sa position du début du tour. Retour vers le comptoir.',r:21,dmg:4,warp:true},
- {k:'tempete',name:'Tempête',col:C.jaune,dtxt:'8',eff:'La foudre tombe sur une large zone : les clients touchés deviennent très imprécis et ne voient plus leur dernier tir (2 tours). Ils voient surtout des étoiles.',r:32,dmg:8,status:'imprecis'},
- {k:'tenebreuse',name:'Ténébreuse',col:C.rouge,dtxt:'6',eff:'Grande zone : laisse une large flaque noire collante qui ralentit fortement. Comme le sol d’un bar à 3 h du matin.',r:48,dmg:6,goo:true},
- {k:'ipanema',name:'Ipanema',col:C.orange,dtxt:'6',eff:'Coup de soleil : les clients touchés sont ralentis et marchent deux fois moins loin (3 tours). Crème solaire non fournie.',r:26,dmg:6,status:'lent'},
- {k:'pepite',name:'Pépite',col:C.vert,dtxt:'5',eff:'Nuage toxique : ensuite −5 PV au début de chaque tour de l’équipe touchée, jusqu’à la mort. La gueule de bois qui ne passe jamais.',r:22,dmg:5,status:'poison'},
- {k:'chameau',name:'Chameau',col:C.camel,dtxt:'7 par mini-canette',eff:'Se divise en 7 mini-canettes au sommet de sa course. Sept bosses, zéro pitié.',r:14,dmg:7},
- {k:'craft',name:'Sans étiquette',col:C.craft,dtxt:'4 aux clients soufflés',eff:'Téléporte le lanceur au point d’impact et souffle les clients autour. Personne ne sait ce qu’il y a dedans, pas même le brasseur.',r:36,dmg:4,tele:true},
- {k:'pichenette',name:'Pichenette',col:'#f3d9c2',dtxt:'0',eff:'Corps à corps illimité : envoie très loin le client juste devant soi. Plus on tire, plus ça pousse. L’argument ultime en fin de soirée.',r:0,dmg:0,melee:true},
- {k:'decap',name:'Décapsuleur',col:'#c8ccd0',dtxt:'0',eff:'Bouton Grappin, à côté de Saut : équipe le décapsuleur (le toucher à nouveau le range). On vise et on lance comme une canette : il part au bout d’une corde et hisse le client jusqu’au point touché (et sur le rebord s’il y en a un). Plus on tire, plus la corde va loin. Consomme l’énergie de marche pendant la traction. Deux fois par tour (charges restantes sur le bouton), ne termine pas le tour. Ouvre les bouteilles et de nouveaux horizons.',r:0,dmg:0,grapple:true,util:true},
- {k:'sousbock',name:'Sous-bock',col:'#f2e8c0',dtxt:'0',eff:'Planeur à équiper (ne termine pas le tour) : à la prochaine chute, le client plane doucement, se dirige au joystick et ne prend pas de dégâts de chute. Il protège enfin autre chose que la table.',r:0,dmg:0,equip:true,util:true},
- {k:'fut',name:'Fût',col:'#b4bcc3',dtxt:'20 (une fois par client), repousse fort',eff:'À ramasser sur la carte. Fût inox géant qui rebondit partout, écrase et repousse ce qu’il touche, puis éclate en mousse. Le service à la pression, au sens propre.',r:40,dmg:20,fut:true},
- {k:'noire',name:'La maudite',col:C.noire,dtxt:'40',eff:'Destruction apocalyptique. S’obtient en abattant le zeppelin. À consommer avec une extrême modération.',r:114,dmg:40,apoc:true,kb:1},
+ {k:'bouteille',name:'Swaf',col:C.bouteille,dtxt:'4, +1 par éclat de verre',eff:'Infinie. Rebondit, puis éclate au contact d’un client en éclats de verre.',r:16,dmg:4,bottle:true,shards:8},
+ {k:'placebo',name:'Placebo',col:C.violet,dtxt:'10, mais −3 PV au lanceur',eff:'Très grosse explosion, souffle faible.',r:52,dmg:10,self:3,kb:.32},
+ {k:'houleuse',name:'Houleuse',col:C.bleu,dtxt:'5',eff:'Explosion en vague ; laisse une bulle qui explose quand une canette la traverse.',r:35,dmg:5,zone:true},
+ {k:'delorean',name:'DeLorean',col:C.rose,dtxt:'4',eff:'Petite explosion, puis le lanceur revient où il était en début de tour.',r:21,dmg:4,warp:true},
+ {k:'tempete',name:'Tempête',col:C.jaune,dtxt:'8',eff:'La foudre rend les clients touchés imprécis pendant 2 tours.',r:32,dmg:8,status:'imprecis'},
+ {k:'tenebreuse',name:'Ténébreuse',col:C.rouge,dtxt:'6',eff:'Laisse une flaque noire collante qui ralentit.',r:48,dmg:6,goo:true},
+ {k:'ipanema',name:'Ipanema',col:C.orange,dtxt:'6',eff:'Coup de soleil : les clients touchés marchent deux fois moins loin (3 tours).',r:26,dmg:6,status:'lent'},
+ {k:'pepite',name:'Pépite',col:C.vert,dtxt:'5',eff:'Nuage toxique : −5 PV par tour à l’équipe touchée, jusqu’à la mort.',r:22,dmg:5,status:'poison'},
+ {k:'chameau',name:'Chameau',col:C.camel,dtxt:'7 par mini-canette',eff:'Se divise en 7 mini-canettes en haut de sa course.',r:14,dmg:7},
+ {k:'craft',name:'Sans étiquette',col:C.craft,dtxt:'4 aux clients soufflés',eff:'Téléporte le lanceur à l’impact et souffle les clients autour.',r:36,dmg:4,tele:true},
+ {k:'pichenette',name:'Pichenette',col:'#f3d9c2',dtxt:'0',eff:'Corps à corps illimité : envoie loin le client juste devant.',r:0,dmg:0,melee:true},
+ {k:'decap',name:'Décapsuleur',col:'#c8ccd0',dtxt:'0',eff:'Bouton Grappin : on le lance pour se hisser au point touché. Deux fois par tour, ne termine pas le tour.',r:0,dmg:0,grapple:true,util:true},
+ {k:'sousbock',name:'Sous-bock',col:'#f2e8c0',dtxt:'0',eff:'Planeur à équiper : la prochaine chute se fait en douceur, sans dégâts.',r:0,dmg:0,equip:true,util:true},
+ {k:'fut',name:'Fût',col:'#b4bcc3',dtxt:'20 (une fois par client), repousse fort',eff:'À ramasser. Rebondit, écrase ce qu’il touche, puis éclate en mousse.',r:40,dmg:20,fut:true},
+ {k:'noire',name:'La maudite',col:C.noire,dtxt:'40',eff:'Destruction apocalyptique. S’obtient en abattant le zeppelin.',r:114,dmg:40,apoc:true,kb:1},
 ];
 WEAPONS.forEach(w=>{w.desc='Dégâts '+w.dtxt+'. '+w.eff;});
 const WK=Object.fromEntries(WEAPONS.map(w=>[w.k,w]));
@@ -1749,7 +1789,7 @@ const HORDE_SIZES=[3,4,6,10,15,21];
 function hordeAmmo(){const a={};for(const w of WEAPONS)a[w.k]=0;a.bouteille=Infinity;return a;}
 function hordeWave(first){const h=G.teams.find(t=>t.horde);if(!h)return;
   G.chars=G.chars.filter(c=>!(c.dead&&c.team===h));h.chars=[];h.next=0;G.hordeLeft=0;
-  const w=G.wave=(G.wave||0)+1,n=HORDE_SIZES[Math.min(w-1,HORDE_SIZES.length-1)],pl=G.chars.filter(c=>!c.dead&&!c.team.horde&&!c.team.dummy);
+  const w=G.wave=(G.wave||0)+1;if(!G.demo&&!G.replay){Stats.max('hordeWave',w);if(w>=5)Troph.unlock('horde5');if(w>=7)Troph.unlock('horde7');}const n=HORDE_SIZES[Math.min(w-1,HORDE_SIZES.length-1)],pl=G.chars.filter(c=>!c.dead&&!c.team.horde&&!c.team.dummy);
   if(!first){for(const c of pl){const add=Math.min(10,mhp(c)-c.hp);if(add>0){c.hp+=add;addText(c.x,c.y-34,'+'+add,'#7fdc6a');}}
     const ks=WEAPONS.filter(x=>!x.bottle&&!x.melee&&!x.util&&!x.fut&&!x.equip&&x.k!=='noire');
     for(const t of G.teams)if(!t.horde&&!t.dummy)for(let q=0;q<3;q++){const k=pickR(ks).k;t.ammo[k]=(t.ammo[k]||0)+1;}}
@@ -1803,7 +1843,7 @@ function riseWater(){WATER=Math.max(140,WATER-10);for(const c of G.chars)if(!c.d
   for(const arr of[G.vests,G.kegs,G.gifts,G.apples])for(let i=arr.length-1;i>=0;i--)if(arr[i].y>WATER)arr.splice(i,1);
   G.zones=G.zones.filter(z=>z.y<WATER);}
 function nextTurn(){
-  G.projs.length=0;G.rope=null;G.ropeUsed=false;G.ropeN=0;G.barUsed=false;G.pickable=false;for(const ch of G.chars)ch.roped=false;
+  G.projs.length=0;G.rope=null;G.ropeUsed=false;G.ropeN=0;G.barUsed=false;G.pickable=false;G.turnKills=0;G.lastW=null;for(const ch of G.chars)ch.roped=false;
   if(G.src&&G.stats){const S=G.stats[G.src.id];S.best=Math.max(S.best,G.turnDmg);}G.src=null;G.turnDmg=0;
   if(G.mode==='horde'){const h=G.teams.find(t=>t.horde);if(h&&!h.chars.some(o=>!o.dead)&&G.chars.some(o=>!o.dead&&!o.team.horde))hordeWave(false);}
   if(G.mode==='entrainement')trainTop();
@@ -1904,7 +1944,7 @@ function startShake(){
 function updShake(dt){
   const c=G.active,w=WK[G.shakeK];G.shakeT-=dt;
   if(Math.random()<.6)part(c.x+rand(-3,3),c.y-42,rand(-50,50),rand(-90,-30),rand(.3,.6),pickR(['#ffffff','#fff8ee',shade(w.col,1.5)]),{g:200});
-  if(G.shakeT<=0){c.team.shake={k:G.shakeK,pending:true,live:false};addText(c.x,c.y-36,'SECOUEE X2',w.col);light(c.x,c.y-40,26,w.col,.5,.8);G.state='resolve';G.calm=0;G.resolveT=0;}
+  if(G.shakeT<=0){c.team.shake={k:G.shakeK,pending:true,live:false};if(c.team.type==='human'&&!G.demo&&!G.replay&&Stats.add('shakes')>=10)Troph.unlock('parkinson');addText(c.x,c.y-36,'SECOUEE X2',w.col);light(c.x,c.y-40,26,w.col,.5,.8);G.state='resolve';G.calm=0;G.resolveT=0;}
 }
 
 // ================== PERSONNAGES ==================
@@ -2001,7 +2041,7 @@ function hurt(c,dm,col){if(c.immune){if(G.time-(c.immT||-9)>.5){c.immT=G.time;ad
   const sr=G.src;if(sr&&G.stats&&real>0){const S=G.stats[sr.id];if(foe(sr,c.team)){S.dmg+=real;G.turnDmg+=real;}else S.friendly+=real;}
   if(was>0&&c.hp<=0&&G.state==='resolve')slowMo();}
 function slowMo(){G.slowT=1.5;cam.shake=Math.max(cam.shake,5);}
-function creditKill(c){const sr=G.src;if(!G.stats)return;G.stats[c.team.id].lost++;if(sr){const S=G.stats[sr.id];if(foe(sr,c.team))S.kills++;else S.tk++;}}
+function creditKill(c){const sr=G.src;if(!G.stats)return;recordKill(c,sr);G.stats[c.team.id].lost++;if(sr){const S=G.stats[sr.id];if(foe(sr,c.team))S.kills++;else S.tk++;}}
 function generalDown(c){if(G.mode!=='general'||!c.general)return;showFlash('toast','Dr. abattu !',c.team.name+' est hors jeu.',c.team.ui,2200);
   for(const o of c.team.chars){if(o.dead)continue;o.dead=true;o.hp=0;o.deserted=true;addText(o.x,o.y-34,'DÉSERTE !',C.craft);for(let q=0;q<16;q++)part(o.x+rand(-6,6),o.y-rand(2,18),rand(-30,30),rand(-60,-20),rand(.5,1),null,{type:'smoke',g:-10,size:2});}}
 function killChar(c){
@@ -2049,7 +2089,7 @@ function updApples(dt){
       if(a.y>WATER){splashFx(a.x,WATER,.3);G.apples.splice(i,1);continue;}}
     else if(!solid(a.x,a.y+1)){a.air=true;a.vy=0;}
     for(const c of G.chars){if(c.dead||Math.abs(c.x-a.x)>9||a.y<c.y-21||a.y>c.y+4)continue;
-      const h=Math.min(10,mhp(c)-c.hp);c.hp+=h;addText(c.x,c.y-32,h>0?'+'+h:'MIAM',C.vert);light(a.x,a.y,24,'#7dff8a',.6,.7);SFX.munch();
+      const h=Math.min(10,mhp(c)-c.hp);c.hp+=h;if(c.team.type==='human'&&!G.demo&&!G.replay&&Stats.add('apples')>=3)Troph.unlock('crafty');addText(c.x,c.y-32,h>0?'+'+h:'MIAM',C.vert);light(a.x,a.y,24,'#7dff8a',.6,.7);SFX.munch();
       for(let q=0;q<10;q++)part(a.x,a.y-2,rand(-40,40),rand(-70,-20),.5,pickR(['#e0352b','#fff3e0','#4fa83a']),{g:200});
       G.apples.splice(i,1);break;}
   }
@@ -2075,7 +2115,7 @@ function updVests(dt){
       if(v.y>WATER||v.x<-30||v.x>WW+30){splashFx(v.x,WATER,.3);G.vests.splice(i,1);continue;}}
     else if(!solid(v.x,v.y+1)){v.air=true;v.vy=0;}
     for(const c of G.chars){if(c.dead||Math.abs(c.x-v.x)>10||v.y<c.y-22||v.y>c.y+10)continue;
-      c.immune=true;addText(c.x,c.y-34,'GILET JAUNE !',C.jaune);SFX.pickup();light(c.x,c.y-MID,30,'#e8ff3a',.6,.8);
+      c.immune=true;if(c.team.type==='human'&&!G.demo&&!G.replay&&Stats.add('vests')>=5)Troph.unlock('gilets');addText(c.x,c.y-34,'GILET JAUNE !',C.jaune);SFX.pickup();light(c.x,c.y-MID,30,'#e8ff3a',.6,.8);
       for(let q=0;q<12;q++)part(c.x,c.y-MID,rand(-60,60),rand(-80,-20),.5,pickR(['#e8ff3a','#dfe6ec','#ffffff']),{g:180});
       G.vests.splice(i,1);break;}
   }
@@ -2131,11 +2171,12 @@ function fire(angle,power){
   if(c.st.imprecis>0){angle+=rand(-.5,.5);power=clamp(power*rand(.6,1.4),.1,1);}
   if(c.st.ivre>0){angle+=drunkAim(c);power=clamp(power*(1+Math.sin(G.time*1.6+c.id)*.05*c.st.ivre),.1,1);}
   G.pickable=false;
-  if(w.grapple){if(G.rope)return;if((G.ropeN||0)>=ROPE_MAX){addText(c.x,c.y-34,'DEUX FOIS PAR TOUR',C.craft);return;}if(G.walkLeft<10){addText(c.x,c.y-34,'PLUS DE MARCHE',C.craft);SFX.tired();return;}fireRope(c,angle,power);return;}
+  if(w.grapple){if(G.rope)return;if((G.ropeN||0)>=ROPE_MAX){addText(c.x,c.y-34,'DEUX FOIS PAR TOUR',C.craft);return;}if(G.walkLeft<10){addText(c.x,c.y-34,'PLUS DE MARCHE',C.craft);SFX.tired();return;}if(team.type==='human'&&!G.demo&&!G.replay&&Stats.add('ropes')>=10)Troph.unlock('grappin');fireRope(c,angle,power);return;}
   if(w.equip)return;
   if(G.tr)G.tr.shots++;
   G.src=team;G.snapReq=true;if(G.tf)G.tf.fire=true;if(G.cfg&&G.cfg.talk!==false&&!G.replay)say(c);
   let mult=1;if(team.shake&&team.shake.live&&team.shake.k===w.k){mult=2;team.shake=null;addText(c.x,c.y-36,'X2 !',w.col);}
+  G.lastW=w.k;if(team.type==='human'&&!G.demo&&!G.replay){const u=Stats.mark('used',w.k);if(beerKeys().every(k=>u[k]))Troph.unlock('apero');if(w.k==='noire'&&mult===2)Troph.unlock('aleoc');}
   if(!w.bottle)team.ammo[w.k]--;
   if(w.self){hurt(c,w.self,w.col);SFX.hurt();}
   if(w.melee){flick(c,angle,power);c.facing=Math.cos(angle)>=0?1:-1;G.state='resolve';G.calm=0;G.resolveT=0;G.aim.drag=null;cam.free=false;closePanel();return;}
@@ -2385,7 +2426,7 @@ function bossHurt(team,dm,x,y){const z=G.zep;if(!z||z.dead||!z.boss)return;dm=Ma
 function spawnZep(){const dir=Math.random()<.5?1:-1;G.zep={x:dir>0?-40:WW+40,y:rand(30,80),vx:dir*rand(11,16),dir,dead:false,ph:rand(0,6)};if(!G.demo)addText(clamp(G.zep.x,30,WW-30),G.zep.y+20,T.noel?'PERE NOEL':'ZEPPELIN',C.craft);}
 function destroyZep(team){
   const z=G.zep;if(!z||z.dead)return;z.dead=true;z.vy=-20;z.rot=0;
-  team=team||(G.active&&G.active.team);
+  team=team||(G.active&&G.active.team);if(team&&team.type==='human'&&!G.demo&&!G.replay){Stats.add('zeps');Troph.unlock('zep');}
   for(let i=0;i<5;i++){const ex=z.x+rand(-22,22),ey=z.y+rand(-6,6);G.flashes.push({x:ex,y:ey,r:12+i*3,t:-i*.08,d:.4,core:STYLE.zep.core});}
   G.flashes.push({x:z.x,y:z.y,r:46,t:0,d:.5,ring:true,col:'#fff3c4'});light(z.x,z.y,110,'#ffb050',1.1,1);
   for(let i=0;i<70;i++){const a=rand(0,6.283),s=rand(30,180);part(z.x+rand(-22,22),z.y,Math.cos(a)*s,Math.sin(a)*s-30,rand(.4,1.2),pickR(STYLE.zep.sp),{g:160});}
@@ -2959,7 +3000,7 @@ function statsHTML(){if(!G||!G.stats)return'';
   return`<table><tr><th>Bilan</th>${bz?'<th>Zeppelin</th>':''}<th>Dégâts</th><th>KO</th><th>Meilleur tir</th></tr>${rows}</table>`+(best?`<p>Tir de la partie : ${escH(best.t.name)}, ${best.v} dégâts</p>`:'')+(clum?`<p>Le plus maladroit : ${escH(clum.t.name)} (${clum.v} PV perdus par sa faute)</p>`:'');}
 const WIN_Q=['Même la plus grande tempête finit dans un verre.','Certains cherchent la vérité, moi j\u2019ai trouvé la tireuse.','La mousse retombe, la gloire demeure.','Je ne suis pas ivre de pouvoir, mais presque.','Le dernier verre debout écrit l\u2019histoire.','La bière coule, le temps passe, ma grandeur demeure.','L\u2019univers est vaste, mais ma soif de victoire l\u2019est davantage.','On ne naît pas pinte, on le devient.','La victoire n\u2019est qu\u2019une défaite qui a bien fermenté.','Au sommet de la sagesse se trouve un décapsuleur.'];
 const LOSE_Q=['La vie est une bière, et je viens d\u2019en boire la lie.','Être ou ne plus être\u2026 rempli.','Toute mousse finit par retomber.','Le verre était à moitié plein. Il est maintenant cassé.','J\u2019avais la pression, mais pas le débit.','Ainsi s\u2019achève ma fermentation.','Le destin m\u2019a décapsulé.','Même les meilleures bières ont une date de péremption.','La défaite est un breuvage difficile à avaler.','Je ne suis pas mort, je suis consigné.','Poussière tu étais, calcin tu redeviendras.','Le néant a un arrière-goût de houblon.','J\u2019aurais dû rester au frais.','Tout n\u2019est que mousse et vanité.','Le fond du verre est parfois le fond du gouffre.'];
-function showOver(w){
+function showOver(w){recordGame(w);
   const x=$('winSpr').getContext('2d');x.clearRect(0,0,17,21);
   if(w&&(w.horde||w.train)){const pt=G.teams.find(t=>!t.horde&&!t.dummy);if(pt)x.drawImage(pt.spr.r,0,0);$('oC').hidden=true;$('over').style.setProperty('--wc',w.horde?'#a8927f':'#E5CFC0');$('over').style.setProperty('--ws','0px');
     if(w.horde){const n=Math.max(0,G.round-1),k=G.hKills||0;let best=0;try{best=+localStorage.getItem(HORDE_BEST)||0;}catch(_){}const rec=n>best;if(rec)try{localStorage.setItem(HORDE_BEST,String(n));}catch(_){}
@@ -3106,7 +3147,7 @@ $('wbtn').addEventListener('click',()=>{SFX.select();openPanel();});
 $('wclose').addEventListener('click',closePanel);
 $('wp').addEventListener('click',e=>{if(e.target===$('wp'))closePanel();});
 $('wgrid').addEventListener('click',e=>{const b=e.target.closest('.wc');if(!b||b.disabled||!canControl())return;const w=WK[b.dataset.k],c=G.active,t=c.team;
-  if(w.equip){if(c.glider||!(t.ammo[w.k]>0))return;t.ammo[w.k]--;c.glider=true;addText(c.x,c.y-36,'SOUS-BOCK EQUIPE',w.col);SFX.select();closePanel();return;}
+  if(w.equip){if(c.glider||!(t.ammo[w.k]>0))return;t.ammo[w.k]--;c.glider=true;if(t.type==='human'&&!G.demo&&!(t.ammo[w.k]>0))Troph.unlock('fly');addText(c.x,c.y-36,'SOUS-BOCK EQUIPE',w.col);SFX.select();closePanel();return;}
   if(w.grapple){if(G.ropeUsed)return;if(!WK[t.weapon].util)t.prevWeapon=t.weapon;}
   t.weapon=w.k;SFX.select();closePanel();});
 $('bMap').addEventListener('click',()=>{overview=!overview;zoomGoal=null;if(!overview)zoomK=1;layout();$('bMap').classList.toggle('on',overview);});
@@ -3242,7 +3283,92 @@ function resumeGame(){SaveDB.get('game').then(rec=>{if(!rec||!rec.G||rec.ver!==G
   const c=G.active;G.state='banner';G.stateT=1.25;G.aim.drag=null;G.aim.power=0;cam.x=c.x-view.w/2;cam.y=c.y-view.h*.55;clampCam();
   showFlash('banner',c.team.name,'Partie reprise · '+(c.team.type==='human'?'à toi de jouer':TYPE_LABEL[c.team.type]),c.team.ui,1400);
 }).catch(()=>{});}
-function startGame(c){Hint.played();$('tuto').hidden=true;hudPrev={};app.classList.add('play');$('over').hidden=true;$('pause').hidden=true;closePanel();input.left=input.right=false;endJoy();ptr.mode=null;newGame(c);}
+function startGame(c){Hint.played();$('tuto').hidden=true;hudPrev={};app.classList.add('play');$('over').hidden=true;$('pause').hidden=true;closePanel();input.left=input.right=false;endJoy();ptr.mode=null;newGame(c);G.t0=Date.now();{const nh=G.demo?0:G.teams.filter(t=>t.type==='human').length;if(nh>=2)setTimeout(()=>Troph.unlock('ami'),1200);if(nh>=4)setTimeout(()=>Troph.unlock('jeudi'),1300);}}
+// ================== STATISTIQUES ET TROPHÉES ==================
+const Stats=(()=>{const K='gabswar-stats';let S=null;
+  const load=()=>{if(S)return S;try{S=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(_){S={};}return S;},save=()=>{try{localStorage.setItem(K,JSON.stringify(S));}catch(_){}};
+  return{get:load,add(k,n=1){load();S[k]=(S[k]||0)+n;save();return S[k];},max(k,v){load();if(v>(S[k]||0)){S[k]=v;save();}return S[k]||0;},mark(k,sub){load();const o=S[k]||(S[k]={});o[sub]=(o[sub]||0)+1;save();return o;}};})();
+// [id, nom, condition, lié aux mini-jeux (condition cachée tant que tous les mini-jeux ne sont pas trouvés)]
+const TROPHIES=[
+  ['premiere','Première tournée','Terminer une partie.'],
+  ['habitue','Habitué du comptoir','Terminer 10 parties.'],
+  ['pilier','Pilier de bar','Terminer 50 parties.'],
+  ['ami','Je te promets, c’est juste un ami','Jouer une partie avec au moins deux joueurs humains.'],
+  ['jeudi','Jeudi soir','Jouer une partie avec 4 équipes humaines.'],
+  ['victoire','Ils ne boivent pas comme nous','Gagner une partie contre l’IA.'],
+  ['geek','Make beer, not warcraft','Gagner face à une IA Beer Geek.'],
+  ['drkill','Jouer au docteur','Gagner une partie de Kill the Dr.'],
+  ['roi','Je suis de bonne humeur donc faites pas ch...','Gagner 2 parties de Roi de la brasserie en défense.'],
+  ['br','Un pour tous et tous pour moi','Gagner une Battle royale.'],
+  ['modes','Je n’ai pas pu m’empêcher','Terminer une partie dans chaque mode.'],
+  ['terrains','Tour du canton','Jouer sur les 6 terrains.'],
+  ['saisons','C’était pas une pizza ?','Jouer une partie à chaque saison.'],
+  ['heures','Il n’y a pas d’heure pour une bonne bière','Jouer à tous les moments de la journée.'],
+  ['coldcrash','Cold crash','Gagner 3 parties en hiver.'],
+  ['rechauffement','Réchauffement climatique','Gagner une partie pendant que le lac monte.'],
+  ['dryhope','Dry hope','Gagner une partie sans jamais noyer un adversaire.'],
+  ['homerun','Home run !','Éjecter un ennemi hors de la carte.'],
+  ['1414','1414','Faire un home run avec une pichenette.'],
+  ['plouf','Boire la tasse','Noyer un ennemi dans le Léman.'],
+  ['minuit','Bain de minuit','Noyer un ennemi la nuit dans le Léman.'],
+  ['double','Coup double','Éliminer 2 ennemis dans le même tour.'],
+  ['tournee','Les bermudes','Éliminer 3 ennemis dans le même tour.'],
+  ['coupmaitre','Snoopy','Infliger 42 dégâts en un seul tour.'],
+  ['zep','Dégonflé !','Abattre le zeppelin.'],
+  ['parkinson','Parkinson','Secouer 10 canettes.'],
+  ['gilets','Je l’ai vu courir derrière moi','Ramasser 5 gilets jaunes.'],
+  ['crafty','Crafty','Ramasser 3 pommes.'],
+  ['fly','I believe I can fly','Utiliser tous ses sous-bocks dans une partie.'],
+  ['grappin','Plus près de toi seigneur','Utiliser 10 fois le grappin.'],
+  ['apero','Apérothérapie','Utiliser toutes les bières.'],
+  ['aleoc','Ale-ocalypse','Lancer la bière maudite secouée au moins une fois.'],
+  ['horde5','Tenir la brasserie','Atteindre la vague 5 en mode Horde.'],
+  ['horde7','Happy hour','Atteindre la vague 7 en mode Horde.'],
+  ['premiermini','Ça fait quoi si j’appuie sur ce bouton','Trouver son premier mini-jeu.','*'],
+  ['secrets','Go back to work','Trouver tous les mini-jeux cachés.','*'],
+  ['groupie','Groupie déchaînée','Toucher 40 fois le chanteur en un concert.','concert'],
+  ['after','Prêt pour l’After en coulisse','Toucher 69 fois le chanteur en un concert.','concert'],
+  ['sabre','Sabre de mousse','Faire 50 points en coupant des bières.','ninja'],
+  ['samousserai','Sa-mousse-rai','Faire 80 points en coupant des bières.','ninja'],
+  ['maudite','Celle dont on ne doit pas dire le nom','Couper la canette noire.','ninja'],
+  ['parfaite1','2 ou 13, je me demande','Servir sa première pinte parfaite.','pinte'],
+  ['tavernier','Maître tavernier','Servir 5 pintes parfaites en une partie.','pinte'],
+  ['huitpintes','C’est ceux qui nous font vivre','Servir au moins 8 pintes en une session.','pinte'],
+  ['serpilliere','Une serpillière, vite !','Faire déborder une pinte.','pinte'],
+  ['docteur','Seriously, get a life','Débloquer tous les autres trophées.']];
+// les bières à lancer (sans Pichenette, Décapsuleur, Sous-bock ni Fût)
+const beerKeys=()=>WEAPONS.filter(w=>!w.melee&&!w.util&&!w.fut).map(w=>w.k);
+const Troph=(()=>{const K='gabswar-trophees';let U=null,q=[],busy=false;
+  const load=()=>{if(U)return U;try{U=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(_){U={};}return U;},save=()=>{try{localStorage.setItem(K,JSON.stringify(U));}catch(_){}};
+  function show(){const t=q.shift();if(!t){busy=false;return;}busy=true;const el=$('trToast');$('trN').textContent=t[1];el.classList.add('on');
+    try{SFX.init();[784,1047,1319,1568].forEach((f,i)=>SFX.tone(f,f,.14,{type:'triangle',vol:.1,delay:i*.07}));SFX.noise(.25,9000,5000,{type:'highpass',vol:.12,delay:.3});}catch(_){}
+    setTimeout(()=>{el.classList.remove('on');setTimeout(show,450);},2600);}
+  function unlock(id){load();if(U[id])return false;const t=TROPHIES.find(a=>a[0]===id);if(!t)return false;U[id]=Date.now();save();q.push(t);if(!busy)show();
+    if(id!=='docteur'&&TROPHIES.every(a=>a[0]==='docteur'||U[a[0]]))unlock('docteur');return true;}
+  return{get:load,has:id=>!!load()[id],unlock,count:()=>TROPHIES.filter(a=>load()[a[0]]).length};})();
+// bilan d'une partie terminée (une seule fois, hors démo et replay)
+function recordGame(w){if(!G||G.demo||G.replay||G.recorded||!G.cfg||!w)return;G.recorded=true;
+  const hum=G.teams.filter(t=>t.type==='human');if(!hum.length)return;
+  const ais=G.teams.filter(t=>!t.dummy&&!t.horde&&t.type!=='human'),winT=w.team?[w.team]:w.side?G.teams.filter(t=>t.side===w.side):[];
+  const won=!w.horde&&!w.train&&winT.some(t=>t.type==='human'),lost=!w.horde&&!w.train&&!won;
+  Stats.add('games');Stats.mark('modes',G.mode);if(G.mode!=='roi'&&G.mode!=='entrainement')Stats.mark('reliefs',G.cfg.relief||'vallonne');if(G.season)Stats.mark('seasons',G.season);
+  if(won)Stats.add('wins');else if(lost)Stats.add('losses');
+  let dmg=0,best=0;for(const t of hum){const s=G.stats[t.id];if(!s)continue;dmg+=s.dmg;best=Math.max(best,s.best);}Stats.add('dmg',dmg);Stats.max('bestShot',best);
+  Stats.add('playTime',Math.max(0,Math.round((Date.now()-(G.t0||Date.now()))/1000)));
+  const st=Stats.get();Troph.unlock('premiere');if(st.games>=10)Troph.unlock('habitue');if(st.games>=50)Troph.unlock('pilier');
+  if(won&&ais.length)Troph.unlock('victoire');if(won&&ais.some(t=>t.type==='geek'))Troph.unlock('geek');if(won&&G.mode==='general')Troph.unlock('drkill');
+  if(best>=42)Troph.unlock('coupmaitre');
+  if(won&&G.season==='hiver'&&Stats.add('winterWins')>=3)Troph.unlock('coldcrash');if(won&&!G.humDrowns)Troph.unlock('dryhope');
+  if(won&&G.sudden)Troph.unlock('rechauffement');if(won&&G.mode==='br')Troph.unlock('br');if(won&&G.mode==='roi'&&w.side==='def'&&Stats.add('roiDefWins')>=2)Troph.unlock('roi');
+  {const td=Stats.mark('tods',G.cfg.tod||menuTod||'jour');if(TOD_ORDER.every(k=>td[k]))Troph.unlock('heures');}
+  if(MODE_ORDER.every(m=>st.modes&&st.modes[m]))Troph.unlock('modes');
+  if(REL_ORDER.every(r=>st.reliefs&&st.reliefs[r]))Troph.unlock('terrains');
+  if(['automne','hiver','ete','printemps'].every(s=>st.seasons&&st.seasons[s]))Troph.unlock('saisons');}
+// élimination d'un ennemi par une équipe humaine
+function recordKill(c,sr){if(!G||G.demo||G.replay||!sr||sr.type!=='human'||c.team.dummy||!foe(sr,c.team))return;
+  Stats.add('kills');G.turnKills=(G.turnKills||0)+1;
+  if(c.homerun){Stats.add('homeruns');Troph.unlock('homerun');if(G.lastW==='pichenette')Troph.unlock('1414');}if(c.drowned){Stats.add('drowns');G.humDrowns=(G.humDrowns||0)+1;Troph.unlock('plouf');if(TODC===TOD.nuit)Troph.unlock('minuit');}
+  if(G.turnKills>=2)Troph.unlock('double');if(G.turnKills>=3)Troph.unlock('tournee');}
 // bannières d'indices sur le menu principal : inactivité de 30 s, puis 10 parties jouées
 const Hint=(()=>{const GK='gabswar-parties',BK='gabswar-ban10',el=$('hintBan');let last=performance.now(),kind=null,tid=0;
   const get=k=>{try{return localStorage.getItem(k);}catch(_){return null;}},set=(k,v)=>{try{localStorage.setItem(k,v);}catch(_){}};
@@ -3409,8 +3535,8 @@ const Mini=(()=>{
         if(k.u<1){const u=k.u;k.x=k.sx+(k.ax-k.sx)*u;k.y=k.sy+(k.ay-k.sy)*u-k.arc*4*u*(1-u);k.s=k.s0+(k.s1-k.s0)*Math.pow(u,.7);}
         else{k.x=k.ax;k.y=k.ay;k.s=k.s1;}
         const dNow=k.da*Math.min(1,k.u),cross=!k.passed&&k.da>=DS&&dNow>=DS,land=k.u>=1&&!k.passed;
-        if(cross||land){k.passed=true;if(onSinger(k.x,k.y,Math.max(3,2.3*k.s))){c.score++;c.hit=.35;c.tilt=(k.x<c.sx?1:-1)*.35;burst(k.x,k.y,k.col,26,.8);floatTxt(PK(['AIE !','OUILLE !','HE !','PAS LA VOIX !']),c.sx,singerBox()[1]-8,'#FFB511');SFX.glass&&SFX.glass();voice(A()?A().currentTime:0,79,.3,'a',.25,-9);c.cans.splice(i,1);continue;}}
-        if(k.u>=1){k.u=1;
+        if(cross||land){k.passed=true;if(onSinger(k.x,k.y,Math.max(3,2.3*k.s))){c.score++;c.streak=(c.streak||0)+1;c.bestStreak=Math.max(c.bestStreak||0,c.streak);c.hit=.35;c.tilt=(k.x<c.sx?1:-1)*.35;burst(k.x,k.y,k.col,26,.8);floatTxt(PK(['AIE !','OUILLE !','HE !','PAS LA VOIX !']),c.sx,singerBox()[1]-8,'#FFB511');SFX.glass&&SFX.glass();voice(A()?A().currentTime:0,79,.3,'a',.25,-9);c.cans.splice(i,1);continue;}}
+        if(k.u>=1){k.u=1;c.streak=0;
           k.state='fall';k.vy=-20;k.vx=(k.ax-k.sx)*.15;k.fy=k.ay<112?R(116,130):(k.ay<150?k.ay+4:H+20);k.x=k.ax;k.y=k.ay;k.s=k.s1;SFX.clink&&SFX.clink();}}
       else{k.vy+=300*dt;k.x+=k.vx*dt;k.y+=k.vy*dt;if(k.y>=k.fy){k.y=k.fy;if(k.vy>40&&k.fy<H){k.vy*=-.3;k.vx*=.6;}else{k.vy=0;k.vx*=.9;k.rest=(k.rest||0)+dt;}}if(k.rest>1.2||k.y>H+10)c.cans.splice(i,1);}}
     stepFx(dt);schedule();
@@ -3518,17 +3644,17 @@ const Mini=(()=>{
   function canImg(k){return k==='gold'?GOLD_CAN:SPR.can[k];}
   function ninjaCut(k,dir){const c=g;k.cut=true;const im=canImg(k.k),cl=k.k==='gold'?'#FFD34A':k.k==='noire'?'#231b17':WK[k.k].col;
     for(const s of[-1,1])c.halves.push({im,half:s,x:k.x,y:k.y,vx:k.vx*.4+s*R(30,60)*(dir||1),vy:k.vy*.3-R(40,80),rot:k.rot,spin:s*R(4,9),l:1.6});
-    if(k.k==='noire'){c.flash=1;c.shake=1;burst(k.x,k.y,'#231b17',60,1.6);ninjaBoom(true);floatTxt('LA MAUDITE !',k.x,k.y-14,'#e74536',2);c.lives=0;c.state='dying';setTimeout(()=>{if(g===c&&c.state==='dying')endGame();},700);return;}
+    if(k.k==='noire'){c.flash=1;c.shake=1;burst(k.x,k.y,'#231b17',60,1.6);ninjaBoom(true);floatTxt('LA MAUDITE !',k.x,k.y-14,'#e74536',2);c.lives=0;c.state='dying';c.endBy='noire';Troph.unlock('maudite');c.outro={type:'foam',t:0,x:k.x,y:k.y};outroSnd('foam');setTimeout(()=>{if(g===c&&c.state==='dying')endGame();},1100);return;}
     burst(k.x,k.y,cl,30,1.1);ninjaBoom(false);SFX.clink&&SFX.clink();c.shake=Math.max(c.shake,.35);
     {const bl=[];for(let q=0;q<7;q++)bl.push({dx:R(-12,12),dy:R(-9,9),r:R(3,7),dr:R(0,1)<.5?R(4,12):0});c.splats.push({x:k.x,y:k.y,t:0,life:R(1.2,2),bl,col:cl});if(c.splats.length>14)c.splats.shift();}
-    if(k.k==='gold'){c.lives=Math.min(5,c.lives+1);floatTxt('+1 VIE',k.x,k.y-12,'#FFD34A',2);SFX.pickup&&SFX.pickup();}
-    c.score++;const st=c.stroke;if(st){st.cuts.push(performance.now());const rec=st.cuts.filter(t=>performance.now()-t<450).length;if(rec>=3){st.combo=rec;floatTxt('COMBO X'+rec,k.x,k.y-20,'#FFB511',2);}}}
+    c.cuts=(c.cuts||0)+1;if(k.k==='gold'){c.golds=(c.golds||0)+1;c.lives=Math.min(5,c.lives+1);floatTxt('+1 VIE',k.x,k.y-12,'#FFD34A',2);SFX.pickup&&SFX.pickup();}
+    c.score++;const st=c.stroke;if(st){st.cuts.push(performance.now());const rec=st.cuts.filter(t=>performance.now()-t<450).length;if(rec>=3){st.combo=rec;c.bestCombo=Math.max(c.bestCombo||0,rec);floatTxt('COMBO X'+rec,k.x,k.y-20,'#FFB511',2);}}}
   function closeStroke(){const c=g,st=c&&c.stroke;if(st&&st.combo>=3){c.score+=st.combo;floatTxt('+'+st.combo+' BONUS',160,40,'#FFB511',2);SFX.turn&&SFX.turn();}if(c)c.stroke=null;}
   function ninjaUpdate(dt){const c=g;c.time+=dt;c.shake=Math.max(0,c.shake-dt*2);c.flash=Math.max(0,c.flash-dt*1.5);
     if(c.state==='play'){c.spawnT-=dt;if(c.spawnT<=0)ninjaSpawn();}
     for(let i=c.cans.length-1;i>=0;i--){const k=c.cans[i];if(k.delay>0){k.delay-=dt;continue;}k.vy+=260*dt;k.x+=k.vx*dt;k.y+=k.vy*dt;k.rot+=k.spin*dt;
       if(k.cut){c.cans.splice(i,1);continue;}
-      if(k.vy>0&&k.y>H+20){c.cans.splice(i,1);if(k.k!=='noire'&&k.k!=='gold'&&c.state==='play'){c.lives--;c.flash=.5;floatTxt('RATE !',clamp(k.x,20,W-20),H-20,'#e74536',2);SFX.hurt&&SFX.hurt();if(c.lives<=0){c.state='dying';setTimeout(()=>{if(g===c)endGame();},600);}}}}
+      if(k.vy>0&&k.y>H+20){c.cans.splice(i,1);if(k.k!=='noire'&&k.k!=='gold'&&c.state==='play'){c.lives--;c.flash=.5;floatTxt('RATE !',clamp(k.x,20,W-20),H-20,'#e74536',2);SFX.hurt&&SFX.hurt();if(c.lives<=0){c.state='dying';c.endBy='vies';setTimeout(()=>{if(g===c)endGame();},600);}}}}
     for(let i=c.splats.length-1;i>=0;i--){const sp=c.splats[i];sp.t+=dt;if(sp.t>sp.life)c.splats.splice(i,1);}
     if(c.state==='play')scheduleNinja();
     for(let i=c.halves.length-1;i>=0;i--){const h=c.halves[i];h.l-=dt;h.vy+=300*dt;h.x+=h.vx*dt;h.y+=h.vy*dt;h.rot+=h.spin*dt;if(h.l<=0||h.y>H+30)c.halves.splice(i,1);}
@@ -3671,10 +3797,10 @@ const Mini=(()=>{
     const dF=ft-(p.T-p.L),dL=top-p.T,def=top<.45?'empty':Math.abs(dF)>=Math.abs(dL)?(dF>0?'foamy':'flat'):(dL<0?'under':'high');
     const tier=pts>=90?null:pts>=72?null:pts>=50?COM.ok:pts>=25?COM.bof:COM.bad;
     const list=p.over?COM.over:pts>=95?COM.top:pts>=90?COM.great:pts>=72?COM.good:(tier[def]||tier.gen);
-    p.res={pts,lab:lab[0],col:lab[1],com:PK(list)};c.score+=pts;c.served++;if(pts>=90)c.perfect++;
+    p.res={pts,lab:lab[0],col:lab[1],com:PK(list)};c.score+=pts;c.served++;if(pts>=90)c.perfect++;c.best=Math.max(c.best||0,pts);if(p.over){c.overs=(c.overs||0)+1;Troph.unlock('serpilliere');}if(pts>=90)Troph.unlock('parfaite1');if(c.served>=8)Troph.unlock('huitpintes');
     if(pts>=90){SFX.pickup&&SFX.pickup();const ac=A();if(ac)[62,66,69,74].forEach((m,i)=>pluck(ac.currentTime+i*.08,m+12,.14,.5));}else if(pts>=50)SFX.pickup&&SFX.pickup();else if(p.over)SFX.splash&&SFX.splash();else SFX.tired&&SFX.tired();}
   function pinteUpdate(dt){const c=g,p=c.cur;c.time+=dt;for(const cl of c.clients){cl.blink-=dt;if(cl.blink<-.15)cl.blink=Math.random()<.22?R(.18,.3):R(1.8,5.5);}
-    if(c.state==='play'){c.t-=dt;runSong(c,'barde');ambStart();if(c.t<=0){c.t=0;c.state='dying';p.flow=0;p.pressing=false;pourStop();floatTxt('LA TAVERNE FERME',160,60,'#FFB511',2);setTimeout(()=>{if(g===c)endGame();},1100);}}
+    if(c.state==='play'){c.t-=dt;runSong(c,'barde');ambStart();if(c.t<=0){c.t=0;c.state='dying';p.flow=0;p.pressing=false;pourStop();endGame();}}
     const ease=k=>1-Math.pow(1-clamp(k,0,1),3);
     if(p.ph==='in'||p.ph==='swing'){p.phase+=6.283*dt/p.P;p.th=swingDeg(p)*Math.PI/180;}
     if(p.ph==='in'){p.a+=dt;p.al=ease(p.a/.25);p.oy=12*(1-p.al);if(p.a>=.25){p.ph='swing';p.al=1;p.oy=0;}}
@@ -3741,27 +3867,83 @@ const Mini=(()=>{
       x.globalAlpha=k;P('#8a6a3a',Math.round(160-tw/2-2),y0,Math.round(tw+4),sc2*7+8);P('#e8d2a0',Math.round(160-tw/2),y0+1,Math.round(tw),sc2*7+6);P('#c8ae78',Math.round(160-tw/2),y0+sc2*7+5,Math.round(tw),2);x.globalAlpha=1;
       label(s2,160,y0+4+sc2*3.5,'#2a160a',sc2,k);}
   }
+  // =============== fins animées des mini-jeux ===============
+  const bounce=k=>{k=clamp(k,0,1);const n=7.5625,d=2.75;if(k<1/d)return n*k*k;if(k<2/d)return n*(k-=1.5/d)*k+.75;if(k<2.5/d)return n*(k-=2.25/d)*k+.9375;return n*(k-=2.625/d)*k+.984375;};
+  function ding(t){const ac=A();if(!ac)return;for(const[f,v,d]of[[1320,.22,1.6],[1320*2.76,.08,.9],[1320*5.4,.04,.5],[660,.06,1.2]]){const o=ac.createOscillator(),gn=ac.createGain();o.type='sine';o.frequency.value=f;
+    gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(v,t+.004);gn.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(gn);gn.connect(SFX.out);o.start(t);o.stop(t+d+.05);}}
+  function outroSnd(type){const ac=A();if(!ac||!SFX.on)return;const t0=ac.currentTime;
+    if(type==='curtain'){SFX.noise(.9,300,1400,{type:'bandpass',vol:.25});for(let i=0;i<70;i++)SFX.noise(.025,1500+Math.random()*1500,900,{type:'bandpass',vol:.12+Math.random()*.12,delay:.5+Math.random()*2.4});
+      for(let i=0;i<3;i++)voice(t0+.7+i*.5+Math.random()*.2,64+Math.floor(Math.random()*5),.45,'o',.12,4);}
+    else if(type==='foam'){SFX.noise(1.6,7000,1800,{type:'highpass',vol:.38});for(let i=0;i<14;i++){const f=500+Math.random()*900;SFX.tone(f,f*1.8,.05,{type:'sine',vol:.08,delay:.15+Math.random()*1.3});}}
+    else if(type==='iris'){[[311,294],[294,277],[277,262],[262,220]].forEach((f,i)=>SFX.tone(f[0],f[1],i<3?.32:.9,{type:'sawtooth',vol:.07,delay:i*.36}));}
+    else if(type==='bell'){for(let i=0;i<3;i++)ding(t0+i*.42);}}
+  function drawOutro(o){const t=o.t;
+    if(o.type==='curtain'){// rideau de velours qui tombe, frange dorée
+      const k=bounce(t/1),hb=Math.round(-8+(H+8)*k),wv=xx=>Math.round(2*Math.sin(xx/24*Math.PI*2+t*2)*(1-k*.6));
+      if(hb>0){for(let xx=0;xx<W;xx+=2){const sh=Math.cos((xx%24)/24*Math.PI*2);P(sh>.55?'#d23246':sh>0?'#a81c30':sh>-.6?'#86121f':'#5a0812',xx,0,2,Math.max(0,hb+wv(xx)));}
+        for(let xx=0;xx<W;xx+=2){const y=hb+wv(xx);P('#FFD34A',xx,y-3,2,2);P('#b8860b',xx,y-1,2,1);if(xx%6===0)P('#FFD34A',xx,y,1,3);}}
+      P('#5a0812',0,0,W,12);x.fillStyle='#86121f';for(let xx=0;xx<W;xx+=20){x.beginPath();x.arc(xx+10,10,10,0,Math.PI);x.fill();}
+      P('#FFD34A',0,11,W,1);for(let xx=10;xx<W;xx+=20){P('#FFD34A',xx,12,1,7);P('#FFD34A',xx-1,19,3,3);}
+      if(t>1.05)label('MERCI !',160,40,'#FFD34A',3,clamp((t-1.05)/.3,0,1));}
+    else if(o.type==='foam'){// la maudite : la mousse envahit tout l'écran
+      if(!o.bl){o.bl=[];for(let i=0;i<110;i++){const bx=R(-10,W+10),by=R(-10,H+10);o.bl.push({x:bx,y:by,r:R(14,30),d:Math.hypot(bx-o.x,by-o.y)});}}
+      const reach=(1-Math.pow(1-clamp(t/.75,0,1),3))*420;if(t>.72)P('#fff3d8',0,0,W,H);
+      for(const b of o.bl){if(b.d>reach)continue;const r=b.r*clamp((reach-b.d)/40,0,1);x.fillStyle='#e9d6ad';x.beginPath();x.arc(b.x,b.y+2,r,0,6.283);x.fill();x.fillStyle='#fff6e0';x.beginPath();x.arc(b.x,b.y,r,0,6.283);x.fill();}
+      if(t>.72){x.strokeStyle='rgba(190,160,110,.5)';x.lineWidth=1;for(let i=0;i<70;i++){const bx=(i*53+7)%W,by=(i*97+13)%H,r=1+(i%3);x.beginPath();x.arc(bx+.5,by+.5,r,0,6.283);x.stroke();}}
+      if(t>.25&&t<1.6)label('PSCHHHT !',160,90,'#8a5a2a',3,clamp(Math.min((t-.25)/.15,(1.6-t)/.3),0,1));}
+    else if(o.type==='iris'){// plus de vies : fermeture en iris
+      const k=clamp(t/.9,0,1),r=Math.max(0,(1-k*k*(3-2*k))*200);x.fillStyle='#0c0806';x.beginPath();x.rect(0,0,W,H);x.arc(160,90,r,0,6.283,true);x.fill('evenodd');
+      if(r>16)label('PLUS DE VIES',160,90,'#e74536',2);}
+    else if(o.type==='bell'){// fin du service : la cloche sonne, la taverne s'assombrit
+      x.fillStyle=`rgba(10,6,4,${clamp((t-.2)/1.2,0,1)*.5})`;x.fillRect(0,0,W,H);
+      const am=Math.exp(-t*1.1),ang=.55*Math.sin(t*11)*am;P('#3d2614',146,8,28,4);P('#1a1a1e',159,11,2,5);
+      x.save();x.translate(160,16);x.rotate(ang);const gr=x.createLinearGradient(-12,0,12,0);gr.addColorStop(0,'#7a5410');gr.addColorStop(.35,'#ffe08a');gr.addColorStop(.6,'#d8a640');gr.addColorStop(1,'#6a4608');
+      x.fillStyle=gr;x.beginPath();x.moveTo(-6,2);x.quadraticCurveTo(-7,14,-12,20);x.lineTo(12,20);x.quadraticCurveTo(7,14,6,2);x.quadraticCurveTo(0,-3,-6,2);x.fill();
+      x.fillStyle='#8a6420';x.fillRect(-13,19,26,3);x.fillStyle='#ffe08a';x.fillRect(-12,19,8,1);x.fillStyle='#4a3006';x.beginPath();x.arc(Math.sin(t*11+1)*3*am,23,2.6,0,6.283);x.fill();x.restore();
+      if(t<1.3&&Math.sin(t*11)*am>.3){x.strokeStyle='rgba(255,224,138,.7)';x.lineWidth=1;for(const s2 of[-1,1]){x.beginPath();x.arc(160,30,22,s2<0?Math.PI*.85:Math.PI*.05,s2<0?Math.PI*.95:Math.PI*.15);x.stroke();}}
+      if(t>.35){const yb=Math.round(-24+70*bounce((t-.35)/.7)),s='FIN DU SERVICE',tw=txt(s,'#2a160a').width*2+20;P('#8a6a3a',Math.round(160-tw/2-2),yb-2,Math.round(tw+4),22);P('#e8d2a0',Math.round(160-tw/2),yb,Math.round(tw),18);label(s,160,yb+9,'#2a160a',2);}}}
+  function drawConf(dt){for(const q of g.conf){q.vy+=40*dt;q.x+=q.vx*dt+Math.sin(g.time*3+q.r)*6*dt;q.y+=q.vy*dt;q.r+=q.vr*dt;if(q.y<H+4)P(q.c,Math.round(q.x),Math.round(q.y),2,Math.round(Math.abs(Math.cos(q.r))*2)+1);}}
+  // bilan enregistré dans les statistiques, trophées des mini-jeux
+  function recordMini(c){Stats.add('mini_'+c.k);
+    if(c.k==='concert'){Stats.add('hitsTotal',c.score);if(c.score>=40)Troph.unlock('groupie');if(c.score>=69)Troph.unlock('after');}
+    else if(c.k==='ninja'){Stats.add('cutsTotal',c.cuts||0);if(c.score>=50)Troph.unlock('sabre');if(c.score>=80)Troph.unlock('samousserai');}
+    else{Stats.add('pintsTotal',c.served);Stats.add('perfectTotal',c.perfect);if(c.perfect>=5)Troph.unlock('tavernier');}}
+  const RANKS={concert:[[30,'Fléau des festivals'],[20,'Lanceur de légende'],[12,'Groupie survoltée'],[5,'Fan du premier rang'],[0,'Spectateur timide']],
+    ninja:[[90,'Maître du sabre à bière'],[50,'Ninja de la mousse'],[25,'Lame de comptoir'],[10,'Coupeur du dimanche'],[0,'Apprenti décapsuleur']],
+    pinte:[[600,'Légende de Mediev-ale'],[450,'Tavernier émérite'],[300,'Tavernier'],[150,'Serveur du dimanche'],[0,'Apprenti']]};
+  function showEnd(){const c=g;Music.hold=false;if(card(kind,true)){c.conf=Array.from({length:90},()=>({x:R(0,W),y:R(-70,-4),vx:R(-20,20),vy:R(20,70),r:R(0,6),vr:R(-8,8),c:PK(['#FFD34A','#E74536','#5B8EDB','#00BA6E','#F16AB7','#fff3c4'])}));
+    if(SFX.on)[523,659,784,1047,784,1047].forEach((f,i)=>SFX.tone(f,f,i>3?.22:.1,{type:'square',vol:.06,delay:i*.09}));}}
   // =============== cadre commun ===============
-  const CARD={concert:{t:'Tu verras bien',d:'Un client chante sur scène. Glisse le doigt vers le haut, ou clique où tu vises à la souris, pour lui lancer des canettes : 30 secondes pour le toucher le plus de fois possible. Il bouge, il chante, il ne s’arrêtera pas tout seul.'},
-    ninja:{t:'Qu’est-ce que tu risques à appuyer?',d:'Coupe les canettes d’un geste (à la souris : clic maintenu en balayant) avant qu’elles retombent : chaque canette ratée coûte une vie (3 au départ). Ne touche surtout pas la noire, c’est la fin. La dorée rend une vie ; 3 canettes d’un seul geste font un combo.'},
-    pinte:{t:'Bardé de pintes',d:'Le verre oscille sous la tireuse : appuie (ou clique) quand il penche au bon angle : entre 25 et 35° selon le goût du client (points dorés). Le bon angle fait le bon col de mousse, et les traits de bière et de mousse s’adaptent à chaque client. Puis maintiens pour verser et relâche quand la bière et la mousse arrivent à leurs traits (jauge et traits sur le verre) : la bière coule encore un peu. Le verre se redresse et le tavernier juge. 45 secondes pour servir un maximum de pintes bien tirées.'}};
-  function card(k,end){const C2=CARD[k],rec=getRec(k);$('mT').textContent=end?({concert:'Fin du concert',ninja:'Fin de la tournée',pinte:'La taverne ferme'})[k]:C2.t;
-    if(end){const s=g.score,nr=s>rec,pl=(n,w)=>n+' '+w+(n>1?'s':'');if(nr)setRec(k,s);
-      $('mD').textContent=(k==='concert'?pl(s,'touche')+' en 30 secondes sur « '+SONGS[g.song].name+' » ('+g.shots+' canette'+(g.shots>1?'s':'')+' lancée'+(g.shots>1?'s':'')+')':k==='pinte'?pl(s,'point')+' · '+pl(g.served,'pinte')+' servie'+(g.served>1?'s':'')+', dont '+g.perfect+' parfaite'+(g.perfect>1?'s':''):pl(s,'point'))+(nr?' · nouveau record !':' · record : '+rec);$('mGo').textContent='Rejouer';}
+  const CARD={concert:{t:'Mode f-estival',d:'Glisse vers le haut (ou clique) pour lancer des canettes sur le chanteur. 30 secondes pour le toucher un maximum de fois.'},
+    ninja:{t:'Cut-ties',d:'Coupe les canettes d’un geste (clic maintenu à la souris). Une canette ratée coûte une vie. La noire, c’est la fin ; la dorée rend une vie.'},
+    pinte:{t:'A votre service',d:'Appuie quand le verre penche au bon angle (points dorés), puis maintiens pour verser et relâche aux traits de bière et de mousse. 45 secondes.'}};
+  function card(k,end){const C2=CARD[k],rec=getRec(k);let nr=false;$('mT').textContent=end?({concert:'Fin du concert',ninja:'Fin de la tournée',pinte:'Fin du service'})[k]:C2.t;
+    $('mRank').hidden=!end;$('mS').hidden=!end;
+    if(end){const c=g,s=c.score,T=(v,l)=>`<div><b>${v}</b><small>${l}</small></div>`;nr=s>rec;if(nr)setRec(k,s);
+      $('mRank').textContent=RANKS[k].find(r=>s>=r[0])[1];
+      $('mS').innerHTML=(k==='concert'?[T(s,'Touches'),T(c.shots,'Canettes lancées'),T(c.shots?Math.round(s/c.shots*100)+' %':'—','Précision'),T(c.bestStreak||0,'Meilleure série')]
+        :k==='ninja'?[T(s,'Points'),T(c.cuts||0,'Canettes coupées'),T(c.bestCombo?'x'+c.bestCombo:'—','Meilleur combo'),T(Math.round(c.time)+' s','Tenu')]
+        :[T(s,'Points'),T(c.served,'Pintes servies'),T(c.perfect,'Parfaites'),T(c.served?Math.round(s/c.served):'—','Moyenne'),T(c.best||0,'Meilleure pinte'),T(c.overs||0,'Débordées')]).join('');
+      $('mD').innerHTML=(k==='concert'?'Sur « '+escH(SONGS[c.song].name)+' ». ':k==='ninja'?(c.endBy==='noire'?'Tu as coupé la maudite ! ':'Plus de vies. ')+(c.golds?c.golds+' dorée'+(c.golds>1?'s':'')+' attrapée'+(c.golds>1?'s':'')+'. ':''):'')+(nr?'<b class="mrec">Nouveau record !</b>':'Record : '+rec);
+      $('mGo').textContent='Rejouer';}
     else{$('mD').textContent=C2.d+(rec?' Record : '+rec+'.':'');$('mGo').textContent='Jouer';}
-    $('mcard').hidden=false;$('mhud').classList.add('dim');}
+    $('mcard').hidden=false;$('mhud').classList.add('dim');return nr;}
   function hud(){if(!g)return;if(g.k==='concert'||g.k==='pinte'){$('mL').textContent=(g.k==='pinte'?'Score : ':'Touches : ')+g.score;$('mR').textContent=Math.ceil(g.t)+' s';}else{$('mL').textContent='Score : '+g.score;$('mR').textContent='Record : '+getRec('ninja');}}
   let kind=null;
-  function open(k,fromEl){kind=k;from=fromEl||null;try{const sn=miniSeen();if(!sn[k]){sn[k]=1;localStorage.setItem(MINI_SEEN,JSON.stringify(sn));syncMus();}}catch(_){}SFX.init();MINI_ON=true;el.hidden=false;try{for(let n=el.parentElement;n;n=n.parentElement)n.scrollTop=0;scrollTo(0,0);}catch(_){}fit();g=null;parts.length=0;texts.length=0;card(k,false);
+  function open(k,fromEl){kind=k;from=fromEl||null;try{const sn=miniSeen();if(!sn[k]){sn[k]=1;localStorage.setItem(MINI_SEEN,JSON.stringify(sn));syncMus();}setTimeout(()=>{Troph.unlock('premiermini');if(sn.concert&&sn.ninja&&sn.pinte)Troph.unlock('secrets');},300);updMiniBtn();}catch(_){}SFX.init();MINI_ON=true;el.hidden=false;try{for(let n=el.parentElement;n;n=n.parentElement)n.scrollTop=0;scrollTo(0,0);}catch(_){}fit();g=null;parts.length=0;texts.length=0;card(k,false);
     x.imageSmoothingEnabled=false;if(k==='concert'){if(!bgC)bgC=concertBg();x.drawImage(bgC,0,0);}else if(k==='pinte'){if(!bgP)bgP=pinteBg();x.drawImage(bgP,0,0);}else{if(!bgN)bgN=ninjaBg();x.drawImage(bgN,0,0);}
     $('mL').textContent='';$('mR').textContent='';cancelAnimationFrame(raf);last=0;raf=requestAnimationFrame(frame);}
   function play(){parts.length=0;texts.length=0;$('mcard').hidden=true;$('mhud').classList.remove('dim');if(kind==='concert')startConcert();else if(kind==='pinte')startPinte();else startNinja();SFX.init();}
-  function endGame(){if(!g)return;g.state='end';ambStop();pourStop();Music.hold=false;card(kind,true);}
+  function endGame(){if(!g||g.ended)return;const c=g;c.ended=true;c.state='end';ambStop();pourStop();recordMini(c);
+    const type=c.k==='concert'?'curtain':c.k==='pinte'?'bell':c.endBy==='noire'?'foam':'iris';
+    if(!c.outro){c.outro={type,t:0};outroSnd(type);}c.outro.cardAt=c.outro.t+({curtain:1.3,bell:1.7,foam:.3,iris:1.05})[type];}
   function close(){ambStop();pourStop();cancelAnimationFrame(raf);raf=0;g=null;MINI_ON=false;el.hidden=true;Music.hold=false;if(from)from.hidden=false;from=null;}
   function frame(now){if(!MINI_ON)return;const dt=Math.min(.05,last?(now-last)/1000:0);last=now;x.imageSmoothingEnabled=false;
     if(g&&g.k==='concert'){if(g.state==='play')concertUpdate(dt);else stepFx(dt);concertDraw();}
     else if(g&&g.k==='ninja'){ninjaUpdate(dt);ninjaDraw();}
     else if(g&&g.k==='pinte'){pinteUpdate(dt);pinteDraw();}
+    if(g&&g.outro){const o=g.outro;o.t+=dt;drawOutro(o);if(!o.shown&&o.cardAt!=null&&o.t>=o.cardAt){o.shown=true;showEnd();}}
+    if(g&&g.conf)drawConf(dt);
     hud();raf=requestAnimationFrame(frame);}
   // ---- gestes
   cv.addEventListener('pointerdown',e=>{if(!g||g.state!=='play')return;e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(_){}const p=pt(e);if(g.k==='pinte'){pinteDown();return;}
@@ -3773,16 +3955,61 @@ const Mini=(()=>{
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{if(g){g.down=null;if(g.k==='ninja')closeStroke();if(g.k==='pinte')pinteUp();}});
   $('mGo').addEventListener('click',play);$('mQuit').addEventListener('click',close);$('mX').addEventListener('click',close);
   addEventListener('resize',()=>{if(MINI_ON)setTimeout(fit,60);});
-  return{songs:SONGS,open,close,get on(){return MINI_ON;},get g(){return g;},slice:(a,b)=>g&&ninjaSlice(a,b),throwAt:(d,u)=>g&&concertThrow(d,u),pinte:{down:pinteDown,up:pinteUp,AG,FT_IDEAL,heightOf}};
+  return{rec:getRec,thumb(k){if(k==='concert'){if(!bgC)bgC=concertBg();return bgC;}if(k==='pinte'){if(!bgP)bgP=pinteBg();return bgP;}if(!bgN)bgN=ninjaBg();return bgN;},songs:SONGS,open,close,get on(){return MINI_ON;},get g(){return g;},slice:(a,b)=>g&&ninjaSlice(a,b),throwAt:(d,u)=>g&&concertThrow(d,u),pinte:{down:pinteDown,up:pinteUp,AG,FT_IDEAL,heightOf}};
 })();
 for(const[k,S]of Object.entries(Mini.songs))Music.ext(k,S.bpm,(st,t)=>S.fn(st,t,60/S.bpm/4,null));
 try{const p=JSON.parse(localStorage.getItem(PREF_KEY)||'null');if(p&&p.track&&musOpts().some(o=>o[0]===p.track&&o[1]))Music.track=p.track;}catch(_){}syncMus();
 $('miniConcert').addEventListener('click',()=>{$('opts').hidden=true;Mini.open('concert',$('opts'));});
 $('miniNinja').addEventListener('click',()=>{const h=$('help');Mini.open('ninja',h);h.hidden=true;});
 $('miniPinte').addEventListener('click',()=>{const h=$('help');Mini.open('pinte',h);h.hidden=true;});
+// écran Statistiques et trophées, page Mini-jeux (une fois les 3 trouvés)
+const MINI_INFO={concert:['Mode f-estival','Vise le chanteur avec des canettes.'],ninja:['Cut-ties','Tranche les canettes, évite la noire.'],pinte:['A votre service','Tire la pinte parfaite pour chaque client.']};
+function updMiniBtn(){const s=miniSeen();$('minisOpen').hidden=!(s.concert&&s.ninja&&s.pinte);}
+function renderStats(){const st=Stats.get(),sn=miniSeen(),U=Troph.get(),n=v=>(v||0).toLocaleString('fr-CH'),tile=(v,l)=>`<div class="stile"><b>${v}</b><small>${l}</small></div>`;
+  const tm=s=>{s=s||0;return s>=3600?Math.floor(s/3600)+' h '+String(Math.floor(s%3600/60)).padStart(2,'0'):Math.floor(s/60)+' min';};
+  let fav='—';if(st.modes){const e=Object.entries(st.modes).sort((a,b)=>b[1]-a[1])[0];if(e)fav=MODE_NAME[e[0]]||e[0];}
+  const dec=(st.wins||0)+(st.losses||0);let hb=0;try{hb=+localStorage.getItem(HORDE_BEST)||0;}catch(_){}
+  let h='<h3>Parties</h3><div class="sgrid">'+tile(n(st.games),'Parties terminées')+tile(n(st.wins),'Victoires')+tile(n(st.losses),'Défaites')+tile(dec?Math.round(st.wins/dec*100)+' %':'—','Taux de victoire')+tile(tm(st.playTime),'Temps de jeu')+tile(fav,'Mode préféré')+'</div>';
+  h+='<h3>Combat</h3><div class="sgrid">'+tile(n(st.kills),'Ennemis éliminés')+tile(n(st.homeruns),'Home runs')+tile(n(st.drowns),'Noyades')+tile(n(st.dmg),'Dégâts infligés')+tile(n(st.bestShot),'Meilleur tour (dégâts)')+tile(n(st.zeps),'Zeppelins abattus')+tile(n(st.hordeWave),'Meilleure vague (Horde)')+tile(n(hb),'Record Horde (tours)')+'</div>';
+  const ms=[];if(sn.concert)ms.push(tile(n(Mini.rec('concert')),'Record Mode f-estival'),tile(n(st.mini_concert),'Concerts'),tile(n(st.hitsTotal),'Touches au total'));
+  if(sn.ninja)ms.push(tile(n(Mini.rec('ninja')),'Record Cut-ties'),tile(n(st.mini_ninja),'Parties de Cut-ties'),tile(n(st.cutsTotal),'Canettes coupées'));
+  if(sn.pinte)ms.push(tile(n(Mini.rec('pinte')),'Record A votre service'),tile(n(st.pintsTotal),'Pintes servies'),tile(n(st.perfectTotal),'Pintes parfaites'));
+  h+='<h3>Mini-jeux</h3>'+(ms.length?'<div class="sgrid">'+ms.join('')+'</div>':'<p class="snote">Des mini-jeux se cachent quelque part…</p>');
+  $('statGrid').innerHTML=h;
+  const cnt=TROPHIES.filter(a=>U[a[0]]).length;$('trCount').textContent=cnt+'/'+TROPHIES.length;
+  const all=sn.concert&&sn.ninja&&sn.pinte;
+  $('trGrid').innerHTML=TROPHIES.map(a=>{const on=!!U[a[0]],mini=!!a[3],hide=mini&&!on&&!all;
+    return`<div class="troph${on?'':mini?' offm':' off'}"><span class="tico${on?'':' off'}" aria-hidden="true"></span><div><b>${escH(a[1])}</b><small>${hide?'Condition secrète':escH(a[2])}</small>${on?`<em>Débloqué le ${new Date(U[a[0]]).toLocaleDateString('fr-CH')}</em>`:''}</div></div>`;}).join('');}
+function statsTab(t){document.querySelectorAll('.stabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.s===t)));$('sp-st').hidden=t!=='st';$('sp-tr').hidden=t!=='tr';}
+function openStats(){renderStats();statsTab('st');$('stats').hidden=false;$('statsClose').focus();}
+function closeStats(){$('stats').hidden=true;}
+$('statsOpen').addEventListener('click',openStats);$('statsClose').addEventListener('click',closeStats);
+$('stats').addEventListener('click',e=>{if(e.target===$('stats'))closeStats();});
+document.querySelectorAll('.stabs button').forEach(b=>b.addEventListener('click',()=>statsTab(b.dataset.s)));
+function renderMinis(){const sn=miniSeen(),st=Stats.get();$('miniGrid').innerHTML='';
+  for(const k of['concert','ninja','pinte']){if(!sn[k])continue;const I=MINI_INFO[k],d=document.createElement('div');d.className='mtile';
+    const cv=document.createElement('canvas');cv.width=320;cv.height=180;const th=Mini.thumb(k);if(th)cv.getContext('2d').drawImage(th,0,0);
+    const r=Mini.rec(k),pl=st['mini_'+k]||0;
+    d.innerHTML=`<div><b>${I[0]}</b><small>${I[1]}</small><em>Record : ${r} · ${pl} partie${pl>1?'s':''}</em></div>`;d.prepend(cv);
+    const b=document.createElement('button');b.type='button';b.className='big';b.textContent='Jouer';b.addEventListener('click',()=>{Mini.open(k,$('minis'));$('minis').hidden=true;});d.appendChild(b);$('miniGrid').appendChild(d);}}
+function openMinis(){renderMinis();$('minis').hidden=false;$('minisClose').focus();}
+$('minisOpen').addEventListener('click',openMinis);$('minisClose').addEventListener('click',()=>{$('minis').hidden=true;});
+$('minis').addEventListener('click',e=>{if(e.target===$('minis'))$('minis').hidden=true;});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('stats').hidden){e.stopImmediatePropagation();closeStats();}else if(!$('minis').hidden&&!MINI_ON){e.stopImmediatePropagation();$('minis').hidden=true;}},true);
+updMiniBtn();
+// au démarrage : débloque les trophées déjà mérités d'après les statistiques enregistrées (ex. trophées ajoutés après coup)
+(function trophySync(){try{const sn=miniSeen(),st=Stats.get(),u=Troph.unlock,has=o=>o&&Object.keys(o).length;
+  if(sn.concert||sn.ninja||sn.pinte)u('premiermini');if(sn.concert&&sn.ninja&&sn.pinte)u('secrets');
+  if((st.games||0)>=1)u('premiere');if((st.games||0)>=10)u('habitue');if((st.games||0)>=50)u('pilier');
+  if((st.shakes||0)>=10)u('parkinson');if((st.apples||0)>=3)u('crafty');if((st.ropes||0)>=10)u('grappin');if((st.roiDefWins||0)>=2)u('roi');if(has(st.tods)&&TOD_ORDER.every(k=>st.tods[k]))u('heures');if((st.vests||0)>=5)u('gilets');if((st.winterWins||0)>=3)u('coldcrash');
+  if(st.used&&beerKeys().every(k=>st.used[k]))u('apero');
+  if(has(st.modes)&&MODE_ORDER.every(m=>st.modes[m]))u('modes');if(has(st.reliefs)&&REL_ORDER.every(r=>st.reliefs[r]))u('terrains');
+  if(has(st.seasons)&&['automne','hiver','ete','printemps'].every(x=>st.seasons[x]))u('saisons');
+  if((st.hordeWave||0)>=5)u('horde5');if((st.hordeWave||0)>=7)u('horde7');if(st.homeruns)u('homerun');if(st.drowns)u('plouf');if(st.zeps)u('zep');if((st.bestShot||0)>=42)u('coupmaitre');
+  const rc=Mini.rec('concert'),rn=Mini.rec('ninja');if(rc>=40)u('groupie');if(rc>=69)u('after');if(rn>=50)u('sabre');if(rn>=80)u('samousserai');if((st.perfectTotal||0)>=1)u('parfaite1');}catch(_){}})();
 // sons des boutons des menus, un peu différents selon le bouton ; petite fête pour les mini-jeux cachés
 (()=>{const T=(...a)=>SFX.tone(...a),N=(...a)=>SFX.noise(...a);
-  const GO=['play','mGo','oAgain','pResume','resumeB','pRestart','tNext'],CLOSE=['helpClose','optClose','mQuit','mX','pMenu','oMenu','tSkip','pEnd','wclose'],OPEN=['optOpen','helpOpen','pHelp','tutoReset'];
+  const GO=['play','mGo','oAgain','pResume','resumeB','pRestart','tNext'],CLOSE=['helpClose','optClose','mQuit','mX','pMenu','oMenu','tSkip','pEnd','wclose','statsClose','minisClose'],OPEN=['optOpen','helpOpen','pHelp','tutoReset','statsOpen','minisOpen'];
   const hash=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0;return h;};
   function party(){N(.06,3200,700,{type:'bandpass',vol:.7});T(330,660,.32,{type:'sawtooth',vol:.07,delay:.04});T(660,600,.22,{type:'sawtooth',vol:.06,delay:.38});
     for(let i=0;i<9;i++)N(.03,5000+Math.random()*3000,2600,{type:'highpass',vol:.16,delay:.06+i*.045});
@@ -3798,7 +4025,7 @@ $('miniPinte').addEventListener('click',()=>{const h=$('help');Mini.open('pinte'
     if(b.classList.contains('tog')||b.classList.contains('cyc')){T(f,f*1.06,.05,{type:'square',vol:.06});N(.02,4200,2600,{type:'highpass',vol:.12});return;}
     T(f,f,.045,{type:'square',vol:.06});}
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||b.disabled)return;
-    if(!b.closest('#setup,#opts,#help,#pause,#over,#mini,#tuto'))return;SFX.init();play(b);},true);})();
+    if(!b.closest('#setup,#opts,#help,#pause,#over,#mini,#tuto,#stats,#minis'))return;SFX.init();play(b);},true);})();
 
 function loop(now){
   if(MINI_ON){last=now;requestAnimationFrame(loop);return;}
