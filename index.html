@@ -13,7 +13,7 @@
 <script>(function(){
   if(!('serviceWorker' in navigator))return;
   if(location.protocol!=='https:'&&location.hostname!=='localhost')return;
-  var BUILD='fcf084c81a4b';
+  var BUILD='f5c26589fa4c';
   // une partie est en cours tant que le jeu affiche l'écran de jeu : on ne recharge jamais pendant une partie
   function playing(){var a=document.getElementById('app');return !!(a&&a.classList.contains('play'));}
   // un seul rechargement par nouvelle version et par session : pas de boucle même si le serveur tarde à se mettre à jour
@@ -3656,19 +3656,19 @@ const Mini=(()=>{
   function flame(cx,cy,s){const f=Math.sin(g.time*15+cx)*.8+Math.random()*.8;P('#ff7a22',cx-s,Math.round(cy-2*s-f),2*s,Math.round(2*s+f));P('#ffd34a',cx-s+1,Math.round(cy-2*s+1-f*.5),Math.max(1,2*s-2),Math.round(2*s-1));P('#fff3c4',cx,cy-s,1,s);}
   function pickClients(){const n=Math.random()<.5?2:3,idx=TEAM_COL.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,n),xs=n===3?[30,66,102]:[38,84];
     g.clients=idx.map((ci,j)=>({spr:teamSprites(TEAM_COL[ci],TEAM_DEF[ci],PK(SHAPE_ORDER)),x:xs[j]+Math.round(R(-2,2)),blink:R(.5,4)}));}
-  function newPint(){g.puddle=0;pickClients();g.cur={ph:'in',a:0,phase:R(0,6.283),th:0,f:0,vl:0,vf:0,flow:0,poured:false,pressing:false,over:false,ox:0,oy:12,al:0,P:Math.max(.8,1.6-g.served*.06),res:null};g.cur.th=swingDeg(g.cur)*Math.PI/180;}
+  function newPint(){g.puddle=0;pickClients();g.cur={ph:'in',a:0,phase:R(0,6.283),th:0,f:0,vl:0,vf:0,flow:0,poured:false,pressing:false,over:false,ox:0,oy:12,al:0,P:Math.max(.8,1.6-g.served*.06),res:null};const p=g.cur;p.A=Math.round(R(25,35));p.T=GAUGE+R(-.05,.05);p.L=heightOf(volOfH(p.T)*(1-foamFrac(p.A)));p.th=swingDeg(p)*Math.PI/180;}
   function startPinte(){if(!bgP)bgP=pinteBg();g={k:'pinte',state:'play',t:45,score:0,served:0,perfect:0,cur:null,step:0,next:0,time:0,puddle:0,lipX:0,clients:[]};newPint();Music.hold=true;}
   function pinteDown(){const c=g,p=c&&c.cur;if(!p||c.state!=='play')return;
     if(p.ph==='in'||p.ph==='swing'){const deg=swingDeg(p);p.lock=deg;p.th=deg*Math.PI/180;p.f=foamFrac(deg);p.ph='pour';p.pressing=false;p.a=0;
-      const e=Math.abs(deg-30),tx2=e<=4?'BEL ANGLE':e<=10?'PAS MAL':deg<30?'TROP DROIT':'TROP PENCHE';floatTxt(tx2,54,100,e<=4?'#FFD34A':e<=10?'#94DCF8':'#F1A06A',2);
+      const e=Math.abs(deg-p.A),tx2=e<=4?'BEL ANGLE':e<=10?'PAS MAL':deg<p.A?'TROP DROIT':'TROP PENCHE';floatTxt(tx2,54,100,e<=4?'#FFD34A':e<=10?'#94DCF8':'#F1A06A',2);
       SFX.noise(.05,1900,900,{type:'bandpass',vol:.5});const ac=A();if(ac)clink(ac.currentTime);return;}
     if(p.ph==='pour'){p.pressing=true;pourStart();}}
   function pinteUp(){const p=g&&g.cur;if(!p)return;if(p.ph==='pour'&&p.pressing){p.pressing=false;if(p.poured){p.ph='tail';p.a=0;}}}
   function judgePint(){const c=g,p=c.cur,top=heightOf(p.vl+p.vf),liq=heightOf(p.vl),ft=top-liq;
     const sc=(v,m)=>clamp(1-Math.abs(v-m)/.14,0,1);
-    const sB=sc(liq,LT),sT=sc(top,GAUGE),pts=p.over?0:Math.round(50*sB+50*sT);
+    const sB=sc(liq,p.L),sT=sc(top,p.T),pts=p.over?0:Math.round(50*sB+50*sT);
     const lab=p.over?['DEBORDE','#e74536']:pts>=90?['PARFAIT','#FFD34A']:pts>=72?['TRES BIEN','#9be36a']:pts>=50?['BIEN','#94DCF8']:pts>=25?['BOF','#F1A06A']:['RATE','#e74536'];
-    const dF=ft-FT_IDEAL,dL=top-GAUGE,def=top<.45?'empty':Math.abs(dF)>=Math.abs(dL)?(dF>0?'foamy':'flat'):(dL<0?'under':'high');
+    const dF=ft-(p.T-p.L),dL=top-p.T,def=top<.45?'empty':Math.abs(dF)>=Math.abs(dL)?(dF>0?'foamy':'flat'):(dL<0?'under':'high');
     const tier=pts>=90?null:pts>=72?null:pts>=50?COM.ok:pts>=25?COM.bof:COM.bad;
     const list=p.over?COM.over:pts>=95?COM.top:pts>=90?COM.great:pts>=72?COM.good:(tier[def]||tier.gen);
     p.res={pts,lab:lab[0],col:lab[1],com:PK(list)};c.score+=pts;c.served++;if(pts>=90)c.perfect++;
@@ -3700,9 +3700,9 @@ const Mini=(()=>{
     // flaque sur le comptoir
     if(c.puddle>0){x.fillStyle='rgba(233,163,38,.75)';x.beginPath();x.ellipse(c.lipX,CTOP+1,4+c.puddle,1.6,0,0,6.283);x.fill();x.fillStyle='rgba(255,246,224,.6)';x.fillRect(Math.round(c.lipX-c.puddle*.4),CTOP,Math.round(c.puddle*.5)+1,1);}
     // guide de l'oscillation : trajectoire du fond du verre, zone idéale autour de 30°
-    if(p.ph==='in'||p.ph==='swing'){for(let d=-10;d<=70;d+=3){const r=d*Math.PI/180,bx=PM.x-(PH+2)*Math.sin(r),by=PM.y+(PH+2)*Math.cos(r),ok=Math.abs(d-30)<=4;
+    if(p.ph==='in'||p.ph==='swing'){for(let d=-10;d<=70;d++){const ok=Math.abs(d-p.A)<=4;if(!ok&&d%3)continue;const r=d*Math.PI/180,bx=PM.x-(PH+2)*Math.sin(r),by=PM.y+(PH+2)*Math.cos(r);
         x.fillStyle=ok?'#FFD34A':'rgba(255,243,196,.35)';x.fillRect(Math.round(bx)-(ok?1:0),Math.round(by)-(ok?1:0),ok?3:1,ok?3:1);}
-      label('30°',PM.x-(PH+12)*Math.sin(Math.PI/6),PM.y+(PH+12)*Math.cos(Math.PI/6),'#FFD34A');}
+      }
     const o={x:PM.x+p.ox,y:PM.y+p.oy},inner=polyW(PIN,p.th,o),outer=polyW(POUT,p.th,o);
     const cTop=levelY(p.vl+p.vf,p.th,o),cLiq=levelY(p.vl,p.th,o),minX=Math.min(...inner.map(q=>q.x)),maxX=Math.max(...inner.map(q=>q.x)),maxY=Math.max(...inner.map(q=>q.y));
     // filet de bière
@@ -3723,12 +3723,12 @@ const Mini=(()=>{
     pathPoly(polyW([[-13.5,PH],[13.5,PH],[15.5,PH+4],[-15.5,PH+4]],p.th,o));x.fillStyle='rgba(210,235,255,.38)';x.fill();
     {const a1=toW(-13.6,7,p.th,o),a2=toW(-10.8,PH-8,p.th,o);x.strokeStyle='rgba(255,255,255,.32)';x.lineWidth=1.5;x.beginPath();x.moveTo(a1.x,a1.y);x.lineTo(a2.x,a2.y);x.stroke();}
     for(const sd of[-1,1]){const q1=toW(sd*19,7,p.th,o),q2=toW(sd*20.4,12,p.th,o),q3=toW(sd*18.7,17,p.th,o);x.strokeStyle='rgba(235,248,255,.7)';x.lineWidth=1;x.beginPath();x.moveTo(q1.x,q1.y);x.lineTo(q2.x,q2.y);x.lineTo(q3.x,q3.y);x.stroke();}
-    for(const[h,cl]of[[GAUGE,'#fff6e0'],[LT,'#FFD34A']]){const ly=PH*(1-h),hw=17-3.5*ly/PH;x.strokeStyle=cl;x.lineWidth=1.4;for(let lx=-hw;lx<hw-1;lx+=4){const u1=toW(lx,ly,p.th,o),u2=toW(Math.min(hw,lx+2.5),ly,p.th,o);x.beginPath();x.moveTo(u1.x,u1.y);x.lineTo(u2.x,u2.y);x.stroke();}}
+    for(const[h,cl]of[[p.T,'#fff6e0'],[p.L,'#FFD34A']]){const ly=PH*(1-h),hw=17-3.5*ly/PH;x.strokeStyle=cl;x.lineWidth=1.4;for(let lx=-hw;lx<hw-1;lx+=4){const u1=toW(lx,ly,p.th,o),u2=toW(Math.min(hw,lx+2.5),ly,p.th,o);x.beginPath();x.moveTo(u1.x,u1.y);x.lineTo(u2.x,u2.y);x.stroke();}}
     x.restore();
     // jauge à côté du verre (volume versé, repère = trait du verre)
     {const gx=128,gy0=50,gh=80,v=Math.min(1,p.vl+p.vf);P('#2a201c',gx-1,gy0-1,8,gh+2);P('#3d3530',gx,gy0,6,gh);
       const hl=Math.round(gh*Math.min(1,p.vl)),hv=Math.round(gh*v);P('#fff2d6',gx,gy0+gh-hv,6,hv-hl);P('#e9a326',gx,gy0+gh-hl,6,hl);
-      for(const[h,cl,nm]of[[GAUGE,'#fff6e0','MOUSSE'],[LT,'#FFD34A','BIERE']]){const yy=Math.round(gy0+gh*(1-volOfH(h)));P('#1a1410',gx-3,yy-1,12,3);P(cl,gx-3,yy,12,1);label(nm,gx-17,yy,cl);}
+      for(const[h,cl,nm]of[[p.T,'#fff6e0','MOUSSE'],[p.L,'#FFD34A','BIERE']]){const yy=Math.round(gy0+gh*(1-volOfH(h)));P('#1a1410',gx-3,yy-1,12,3);P(cl,gx-3,yy,12,1);label(nm,gx-17,yy,cl);}
       label('JAUGE',gx+3,gy0-6,'#E5CFC0');}
     drawFx();
     // invites
@@ -3744,7 +3744,7 @@ const Mini=(()=>{
   // =============== cadre commun ===============
   const CARD={concert:{t:'Tu verras bien',d:'Un client chante sur scène. Glisse le doigt vers le haut, ou clique où tu vises à la souris, pour lui lancer des canettes : 30 secondes pour le toucher le plus de fois possible. Il bouge, il chante, il ne s’arrêtera pas tout seul.'},
     ninja:{t:'Qu’est-ce que tu risques à appuyer?',d:'Coupe les canettes d’un geste (à la souris : clic maintenu en balayant) avant qu’elles retombent : chaque canette ratée coûte une vie (3 au départ). Ne touche surtout pas la noire, c’est la fin. La dorée rend une vie ; 3 canettes d’un seul geste font un combo.'},
-    pinte:{t:'Bardé de pintes',d:'Le verre oscille sous la tireuse : appuie (ou clique) quand il penche à environ 30°, le bon angle fait le bon col de mousse. Puis maintiens pour verser et relâche quand la bière et la mousse arrivent à leurs traits (jauge et traits sur le verre) : la bière coule encore un peu. Le verre se redresse et le tavernier juge. 45 secondes pour servir un maximum de pintes bien tirées.'}};
+    pinte:{t:'Bardé de pintes',d:'Le verre oscille sous la tireuse : appuie (ou clique) quand il penche au bon angle : entre 25 et 35° selon le goût du client (points dorés). Le bon angle fait le bon col de mousse, et les traits de bière et de mousse s’adaptent à chaque client. Puis maintiens pour verser et relâche quand la bière et la mousse arrivent à leurs traits (jauge et traits sur le verre) : la bière coule encore un peu. Le verre se redresse et le tavernier juge. 45 secondes pour servir un maximum de pintes bien tirées.'}};
   function card(k,end){const C2=CARD[k],rec=getRec(k);$('mT').textContent=end?({concert:'Fin du concert',ninja:'Fin de la tournée',pinte:'La taverne ferme'})[k]:C2.t;
     if(end){const s=g.score,nr=s>rec,pl=(n,w)=>n+' '+w+(n>1?'s':'');if(nr)setRec(k,s);
       $('mD').textContent=(k==='concert'?pl(s,'touche')+' en 30 secondes sur « '+SONGS[g.song].name+' » ('+g.shots+' canette'+(g.shots>1?'s':'')+' lancée'+(g.shots>1?'s':'')+')':k==='pinte'?pl(s,'point')+' · '+pl(g.served,'pinte')+' servie'+(g.served>1?'s':'')+', dont '+g.perfect+' parfaite'+(g.perfect>1?'s':''):pl(s,'point'))+(nr?' · nouveau record !':' · record : '+rec);$('mGo').textContent='Rejouer';}
