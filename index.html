@@ -13,7 +13,7 @@
 <script>(function(){
   if(!('serviceWorker' in navigator))return;
   if(location.protocol!=='https:'&&location.hostname!=='localhost')return;
-  var BUILD='b0732d7bce74';
+  var BUILD='0c2a1d676f29';
   // une partie est en cours tant que le jeu affiche l'écran de jeu : on ne recharge jamais pendant une partie
   function playing(){var a=document.getElementById('app');return !!(a&&a.classList.contains('play'));}
   // un seul rechargement par nouvelle version et par session : pas de boucle même si le serveur tarde à se mettre à jour
@@ -1642,7 +1642,7 @@ function genWorld(rng,mode='vallonne'){
       for(const[ga,gb]of gU){const L2=gb-ga;if(L2<46||rng()<.25)continue;const bw=Math.round(Math.min(L2-18,22+rng()*26)),bh=6*(2+Math.floor(rng()*3)),uc=Math.round((ga+gb)/2),xs=Math.min(U(uc-(bw>>1)),U(uc+(bw>>1)));
         for(let i=0;i<bw;i++){const h=Math.min(i,bw-1-i)<5?Math.round(bh/2):bh;for(let j=1;j<=h;j++){const y=Q-j,x=xs+i,row=Math.floor(j/5),bx=(x+(row%2)*4)%8;sput(x,y,j===h?mix(P.cap,rim,.3):((j%5===0||bx===0)?P.mort:(hash2(x,row)<.5?P.st:P.st2)));hk(x,y);}}}}
     // chalet de marché : comptoir et toit solides, guirlande sous l'avant-toit, enseigne
-    const chalet=(x0,w,txt,isBar)=>{const cx0=x0+5,cw=w-10;
+    let barCh=null;const chalet=(x0,w,txt,isBar)=>{const cx0=x0+5,cw=w-10;
       rect(cx0,Q-26,cw,26,(x,y,i,j)=>put(x,y,(i%6===0)?WDD:(hash2(x,y>>2)<.5?WD:WD2)));
       for(let k=0;k<4;k++)for(let j=0;j<3;j++)put(cx0+4+k*8,Q-20+j,H(LIT[(k+j)%5]));
       for(const[sy,n]of[[Q-15,5],[Q-21,0]])if(n)for(let i=2;i<cw-2;i+=3)put(cx0+i,sy,H(LIT[(i/3|0)%5]));
@@ -1650,7 +1650,7 @@ function genWorld(rng,mode='vallonne'){
       const tw=txt.length*4-1;rect(cx0+(cw>>1)-(tw>>1)-2,Q-33,tw+4,9,(x,y,i,j)=>put(x,y,(i===0||j===0||i===tw+3||j===8)?WDD:H('#2a1e18')));text(txt,cx0+(cw>>1)-(tw>>1),Q-31,GOLD);wins.push({x:cx0+(cw>>1)-(tw>>1),y:Q-31,w:tw,h:5,on:true,free:true,c:'#FFB511',g:true});
       const rh=9,cxr=x0+w/2;for(let r=0;r<=rh;r++){const y=Q-34-r,half=(w/2+1)*(1-r/(rh+1)),a=Math.round(cxr-half),b=Math.round(cxr+half);for(let x=a;x<=b;x++)sput(x,y,(x===a||x===b)?WDD:(r%2?WD2:WD));}
       for(let i=1;i<w-1;i+=3)if(free(x0+i,Q-33))bulb(x0+i,Q-33,LIT[(i/3|0)%5]);
-      if(isBar){for(let k=0;k<2;k++){const mx=cx0+6+k*8;rect(mx,Q-15,4,4,(x,y,i,j)=>put(x,y,j===0?SN:(i===3?H('#d8c8a0'):H('#9a2a3a'))));}bar={x0:cx0-12,x1:cx0+cw+12,y:Q-1};}
+      if(isBar){barCh={x0,w};for(let k=0;k<2;k++){const mx=cx0+6+k*8;rect(mx,Q-15,4,4,(x,y,i,j)=>put(x,y,j===0?SN:(i===3?H('#d8c8a0'):H('#9a2a3a'))));}bar={x0:cx0-12,x1:cx0+cw+12,y:Q-1};}
       houses.push([cx0,cx0+cw]);};
     // grande roue : jambes, jante, rayons et lumières (décor), nacelles solides (on peut s'y poser)
     const roue=(x0,w)=>{const cx=x0+w/2,R=Math.floor((w-18)/2),hy=Q-R-14;
@@ -1683,6 +1683,8 @@ function genWorld(rng,mode='vallonne'){
     // neige sur tout ce qui dépasse (sol, toits, nacelles, ponton)
     for(let x=0;x<WW;x++){let y0=-1;for(let y=0;y<WATER0;y++)if(mask[y*WW+x]){y0=y;break;}if(y0<0)continue;
       put(x,y0,mix(SN,rim,.2));for(let d=1;d<=3;d++){if(!mask[(y0+d)*WW+x])break;if(d<3||B(x,y0+d)<.5)put(x,y0+d,d===1?SN:d===2?(B(x,y0+d)<.6?SN2:SN):SN3);}}
+    // chapitre V : le stand de vin chaud (comptoir, toit, enseigne) est indestructible
+    if(GENSTORY===5&&barCh&&hard)for(let y=Q-48;y<Q;y++)for(let x=barCh.x0-3;x<=barCh.x0+barCh.w+3;x++){if(x<0||x>=WW)continue;const k=y*WW+x;if(mask[k]||d[k*4+3])hard[k]=1;}   // décor compris (murs, enseigne)
   }
   // ---- Stand de tir (entraînement) : cabane de tir avec comptoir, piste tondue avec repères de distance, estrades à cibles, butte de tir, fanions
   let range=null;
@@ -1817,6 +1819,10 @@ function genWorld(rng,mode='vallonne'){
     const blocked=(x,lv)=>lv===0?(x>=bx0-8&&x<bx1+8)||(x>=kx-3*kr-6)||x<ix0+8:lv===1?(x<sxL+70||x>=fdx-fr-8||(x>=sxR-76&&x<sxR-29)):(rt(x)>F2-30||(x>=sky0-8&&x<sky0+24)||(x>=sk-8&&x<sk+33)||(x>=sxL+16&&x<sxL+68));
     for(let x=ix0+10;x<ix1-10;x+=14){if(!blocked(x,0))spots.push({x,y:GY-1});if(!blocked(x,1))spots.push({x,y:F1-1});if(!blocked(x,2))spots.push({x,y:F2-1});}
   }
+  // décor non solide plus pâle (fondu dans l'air ambiant) : ce qui reste net et contrasté est solide
+  {const HZ=hexRgb((TODC&&/^#[0-9a-f]{6}$/i.test(TODC.haze||''))?TODC.haze:'#c4daf0'),A=.34,DS=.3;
+    for(let k=0,n=WW*WH;k<n;k++){if(mask[k])continue;const i=k*4;if(!d[i+3])continue;const r=d[i],g=d[i+1],b=d[i+2],l=r*.3+g*.59+b*.11;
+      d[i]=(r+(l-r)*DS)*(1-A)+HZ[0]*A;d[i+1]=(g+(l-g)*DS)*(1-A)+HZ[1]*A;d[i+2]=(b+(l-b)*DS)*(1-A)+HZ[2]*A;}}
   const cv=mkCanvas(WW,WH),ctx=cv.getContext('2d');ctx.putImageData(img,0,0);
   return{hard,range,ledges:LEDGES,noel:!!(LAC&&LAC.noel),spots,snowLine,topY0:top,castle,bar,plat,mask,goo,img,cv,ctx,dirty:false,houses,wins,chimneys,d0:Infinity,d1:Infinity,d2:-Infinity,d3:-Infinity};
 }
@@ -2420,7 +2426,7 @@ function stepPixel(c,dir){
   const S=(x,y)=>cp?solid(x,y):csol(x,y);
   if(S(nx,ny)){let k=1;while(k<=CLIMB&&S(nx,ny-k))k++;if(k>CLIMB)return false;ny-=k;}
   let d=0;while(d<=CLIMB&&!feetC(nx,ny+1,c)){ny++;d++;}
-  const blk=(x,y)=>headHit(x,y)||wallW(x,y,dir);
+  const blk=(x,y)=>headHit(x,y)||wallW(x,y,dir)||frontBlk(x,y,dir,S);
   if(blk(nx,ny)){let e=0,y2=ny;while(e<=CLIMB&&!cfoot(nx,y2+1,c)){y2++;e++;}if(e>CLIMB||y2===ny||blk(nx,y2))return false;ny=y2;}
   c.x=nx;c.y=ny;
   if(d>CLIMB){c.air=true;c.vx=dir*25;c.vy=0;}
@@ -2438,6 +2444,9 @@ function jump(c,jx){
 }
 function bodyX(x,y,sg){const ex=x+sg*4;for(let k=3;k<HH;k++)if(csol(ex,y-k))return true;return false;}
 function wallW(x,y,sg){const ex=x+sg*4;for(let k=13;k<HH;k++)if(csol(ex,y-k))return true;return false;}
+// bord avant du corps en marchant : sur les 4 px devant, le sol peut monter d'une marche (CLIMB) par pixel ; au-delà c'est un mur,
+// et un rebord ou une poutre à hauteur du corps bloque aussi (avant, le corps entrait de 3-4 px dans les murs puis rebondissait au saut)
+function frontBlk(x,y,sg,S){let hp=0;for(let i=1;i<=4;i++){const fx=x+sg*i;let h=0;while(h<HH&&S(fx,y-h))h++;if(h-hp>CLIMB)return true;hp=h;if(i>=3)for(let k=Math.max(h+1,3);k<HH;k++)if(csol(fx,y-k))return true;}return false;}
 function headHit(x,y){return csol(x,y-HH)||csol(x-3,y-HH)||csol(x+3,y-HH);}
 function updateChar(c,dt){
   if(c.dead)return;
@@ -4116,7 +4125,7 @@ const Pick=(()=>{let el=null,bg=null,from=null,cb=null;
     bg.addEventListener('pointerdown',e=>{e.preventDefault();close();});
     el.addEventListener('click',e=>{const b=e.target.closest('.pki');if(!b)return;const f=cb,v=b.dataset.v;close();if(f)f(v);});}
   function close(){if(!el||el.hidden)return;el.hidden=true;bg.hidden=true;if(from)from.classList.remove('popen');from=null;cb=null;}
-  function place(a){const R=app.getBoundingClientRect(),r=a.getBoundingClientRect(),w=Math.min(R.width-16,Math.max(r.width,262));el.style.width=w+'px';el.style.maxHeight='none';
+  function place(a){const R=app.getBoundingClientRect(),r=a.getBoundingClientRect(),pz=parseFloat(getComputedStyle(el).getPropertyValue('--pz'))||1,w=Math.min(R.width-16,Math.max(r.width,262*pz));el.style.width=w+'px';el.style.maxHeight='none';
     const h=el.offsetHeight,below=R.bottom-r.bottom-14,above=r.top-R.top-14,dn=below>=Math.min(h,220)||below>=above,mh=Math.max(120,dn?below:above),hh=Math.min(h,mh);
     el.style.maxHeight=mh+'px';el.style.top=(dn?r.bottom-R.top+10:r.top-R.top-10-hh)+'px';el.classList.toggle('up',!dn);
     const left=Math.max(8,Math.min(R.width-w-8,r.left-R.left+r.width/2-w/2));el.style.left=left+'px';el.style.setProperty('--ax',Math.max(18,Math.min(w-18,r.left-R.left+r.width/2-left))+'px');}
@@ -6959,8 +6968,8 @@ window.__gabsOK=true;
 #app .trow .cyc.dd{padding:0 6px}#app .dd.popen{box-shadow:0 0 0 3px rgba(255,181,17,.55)}
 #pickBg{position:absolute;inset:0;z-index:90;background:rgba(18,13,10,.3)}#pickBg[hidden],#pickPop[hidden]{display:none}
 #pickPop{position:absolute;z-index:91;display:flex;flex-direction:column;gap:2px;padding:6px;overflow:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
-.pki{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:40px;padding:4px 34px 4px 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);text-align:left;flex:none;line-height:1.15}
-.pki b{font-size:15px;font-weight:900}.pki small{font-size:12px;font-weight:700;opacity:.72}
+#pickPop{--pz:1}.pki{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:calc(40px*var(--pz));padding:calc(4px*var(--pz)) calc(34px*var(--pz)) calc(4px*var(--pz)) calc(12px*var(--pz));border:0;border-radius:10px;background:transparent;color:var(--ink);text-align:left;flex:none;line-height:1.15}
+.pki b{font-size:calc(15px*var(--pz));font-weight:900}.pki small{font-size:calc(12px*var(--pz));font-weight:700;opacity:.72}
 .pki.on{background:var(--ink);color:var(--jaune)}.pki.on::after{content:'✓';position:absolute;right:12px;top:50%;transform:translateY(-50%);font-weight:900}.pki:active{filter:brightness(.9)}.box .trow input,.box .cyc{height:36px}
 #cfg .playrow{display:flex;gap:10px;flex:none}
 #optOpen{flex:1;min-height:50px;border-radius:16px;border:3px solid var(--ink);background:var(--craft);color:var(--ink);font-size:17px;font-weight:900;padding:0 10px}
@@ -6969,6 +6978,10 @@ window.__gabsOK=true;
 @container (max-height:420px){#home,#cfg{min-height:0}.hR{gap:9px}.tile{font-size:24px;padding:0 18px}.tile small{font-size:13px}#contB{min-height:46px;padding:4px 16px 4px 8px}#contB svg{width:26px;height:26px}#contB b{font-size:17px}#contB small{font-size:12px}.hpills .pill{height:44px;font-size:15px;padding:0 16px}#musH{padding-left:12px}.pill{height:38px;font-size:14px;padding:0 13px}#home .brand{padding-top:2px}
   .chead{gap:8px}.ctitle{font-size:19px}#app .chead #modeT{height:36px}.chead .pill{height:36px}.box{padding:6px 10px}.box .row{min-height:36px}.box .step button{height:30px}.box .tog.sz{height:30px}.box .trow{margin-bottom:4px}.box .trow input,.box .cyc{height:32px}.box .trow i{height:14px;width:14px}#optOpen,#cfg #play{min-height:44px}#cfg #play{font-size:21px}}
 @container (max-height:360px){#home .brand p{display:none}.box .row{min-height:33px}.box .trow input,.box .cyc{height:30px}.box h2{margin-bottom:4px}#optOpen,#cfg #play{min-height:40px}}
+/* grands écrans (ordinateur) : l'accueil et la partie rapide grandissent au lieu de rester petits au milieu */
+@container (min-width:1100px) and (min-height:580px){#home,#cfg{zoom:1.25}#pickPop{--pz:1.25}}
+@container (min-width:1400px) and (min-height:720px){#home,#cfg{zoom:1.5}#pickPop{--pz:1.5}}
+@container (min-width:1750px) and (min-height:880px){#home,#cfg{zoom:1.85}#pickPop{--pz:1.85}}
 @container (max-width:620px){#home,#cfg{height:auto;min-height:0}#home{flex-direction:column}.hR{width:100%}.tile{flex:none;min-height:86px}.hL{gap:16px}
   .cbody{flex-direction:column}.box{overflow:visible}#app .chead #modeT{flex:1 1 100%;min-width:0;order:3}.chead>.clab{display:none}#optOpen{font-size:15px;white-space:nowrap}#cfg #play{flex:1.2}}
 </style>
