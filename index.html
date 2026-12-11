@@ -13,7 +13,7 @@
 <script>(function(){
   if(!('serviceWorker' in navigator))return;
   if(location.protocol!=='https:'&&location.hostname!=='localhost')return;
-  var BUILD='f3ab61786038';
+  var BUILD='080f73a5144b';
   // une partie est en cours tant que le jeu affiche l'écran de jeu : on ne recharge jamais pendant une partie
   function playing(){var a=document.getElementById('app');return !!(a&&a.classList.contains('play'));}
   // un seul rechargement par nouvelle version et par session : pas de boucle même si le serveur tarde à se mettre à jour
@@ -6104,7 +6104,7 @@ const Story=(()=>{const KEY='gabswar-histoire';let D=null;
       else{const m=gn.match(/(\d+) secondes/);if(m)out.timed.push({at:+m[1]===55?85:Math.round(+m[1]*1.5),lines:L.filter(i=>i.k==='say').map(i=>{const p=speaker(i.who);return{name:p.name,col:p.col,img:p.img||du.img,t:fix(i.t)};})});}}
     out.timed.sort((a,b)=>a.at-b.at);return out;}
   function jzCine(k,done,extra){const S=jzSec(k==='intro'?'CINÉMATIQUE D\'INTRODUCTION':k==='win'?'CINÉMATIQUE DE VICTOIRE':'CINÉMATIQUE DE DÉFAITE');VN.play([...lines(S?S.items:[],JZ_ACTS),...(extra||[])],jzVo(),done);}
-  function jzOpen(from){close();$('stEnd').hidden=true;bEnd=null;jzSet(j=>{j.found=j.found||Date.now();});meet('evt');
+  function jzOpen(from){close();$('stEnd').hidden=true;bEnd=null;jzSet(j=>{j.found=j.found||Date.now();j.refused=0;});meet('evt');
     Mini.jazz({title:'Jazz’pression',go:'Jouer',desc:JZ_DESC,barks:jzBarks(),
       cine:(k,done)=>jzCine(k,done),done:(win,c)=>jzDone(win,c,from),quit:()=>{jzSet(j=>{j.quit=1;});bonusPanel('3b','quit');}});}
   function jzDone(win,c,from){Mini.jzScene(win?'win':'lose');
@@ -6117,7 +6117,7 @@ const Story=(()=>{const KEY='gabswar-histoire';let D=null;
         [{k:'choice',t:'Le concert est fichu…',d:'Dua IPA a dessoûlé.',opts:[{t:'Réessayer',f:()=>{pick='retry';return[];}},{t:'Abandonner et continuer l’histoire',f:()=>{pick='quit';return[];}}]}]);}}
   // fin du chapitre III : la responsable événementielle arrive et propose la quête
   function jzOffer(s,items){const k=items.findIndex(it=>it.k==='dir'&&/renard regarde/.test(it.t)),pre=k<0?items:items.slice(0,k),post=k<0?[]:items.slice(k),Q=jzSec('PROPOSITION DE QUÊTE'),V=s.ch.acts.victory;let go=false;
-    jzSet(j=>{j.found=j.found||Date.now();});
+    jzSet(j=>{j.seen=j.seen||Date.now();});
     const offer=lines(Q?Q.items:[],{'arrive précipitamment':()=>{const h=hv(s),m=mid(h)||{x:WW/2,y:300},r=h.length?Math.max(...h.map(c=>c.x)):m.x,x0=Math.min(WW-12,r+170),x1=Math.min(WW-16,r+30),e=s.evt=cineProp('evt',x0,m.y,{facing:-1});
         return[CA.prop(e),CA.cam({x:r+40,y:m.y}),CA.walk(e,x0,x1,{speed:120,face:-1}),CA.fn(()=>{for(const c of h)c.facing=Math.sign(e.x-c.x)||1;})];},'Long silence':()=>[CA.wait(1.4)]});
     const leave=()=>s.evt?[CA.walk(s.evt,s.evt.x,s.evt.x+200,{speed:80,hide:true,par:true,face:1})]:[];
@@ -6144,7 +6144,7 @@ const Story=(()=>{const KEY='gabswar-histoire';let D=null;
   function svChoice(onToilet,onService){return{k:'choice',t:'Choisis ta corvée',d:'',opts:[
     {t:'Nettoyer les toilettes',s:'Une expérience enrichissante pour ton CV.',f:()=>{Troph.unlock('gameofthrones');svSet(j=>{j.toilets=1;});const T=svSec('SI LE JOUEUR CHOISIT LES TOILETTES');return[...lines(T?T.items:[],SV_ACTS),...(onToilet()||[])];}},
     {t:'Servir les clients',s:'Une expérience potentiellement traumatisante.',f:()=>onService()||[]}]};}
-  function svOpen(from,offer){close();$('stEnd').hidden=true;bEnd=null;svSet(j=>{j.found=j.found||Date.now();});
+  function svOpen(from,offer){close();$('stEnd').hidden=true;bEnd=null;svSet(j=>{j.found=j.found||Date.now();j.toilets=0;j.refused=0;});
     Mini.svc({title:'Service compris',go:'Servir',desc:SV_DESC,lines:svLines(),
       cine:(k,done)=>{const S=svSec('SI LE JOUEUR CHOISIT LE SERVICE'),serv=()=>lines(S?S.items:[],SV_ACTS);let toil=false;
         const it=offer?[...lines((svSec('PROPOSITION DE CORVÉE')||{items:[]}).items,SV_ACTS),svChoice(()=>{toil=true;},()=>serv())]:serv();
@@ -6157,7 +6157,7 @@ const Story=(()=>{const KEY='gabswar-histoire';let D=null;
       it.push({k:'choice',t:'Service interrompu',d:'Le Dr. a repris la tireuse.',opts:[{t:'Réessayer',f:()=>{pick='retry';return[];}},{t:'Poursuivre l’histoire',f:()=>{pick='go';return[];}}]});
       VN.play(it,svVo(),()=>{Mini.jzPost(null);if(pick==='go'){svSet(j=>{j.quit=1;});Mini.closeQuiet();start(2);}else Mini.svRetry();});});}
   // fin du chapitre I : le Dr. propose une corvée
-  function svOffer(s,items){let go=false;svSet(j=>{j.found=j.found||Date.now();});const Q=svSec('PROPOSITION DE CORVÉE');
+  function svOffer(s,items){let go=false;svSet(j=>{j.seen=j.seen||Date.now();});const Q=svSec('PROPOSITION DE CORVÉE');
     const it=[...lines(items,s.ch.acts.victory),...lines(Q?Q.items:[],null),svChoice(()=>[{k:'act',f:CA.fade(1,.9)}],()=>{go=true;return[];})];
     VN.play(it,vo(s),()=>{if(go)svOpen('ch1',false);else start(2);});}
   // panneau de fin commun aux quêtes annexes : on enchaîne sur le chapitre suivant
@@ -6184,14 +6184,14 @@ const Story=(()=>{const KEY='gabswar-histoire';let D=null;
       else{const kind=/Rebonds/.test(gn)?'odd':/Provocations/.test(gn)?'prov':null;if(kind)for(const i of L.filter(i=>i.k==='say')){const k=kOf(i.who);if(k)(out[kind][k]=out[kind][k]||[]).push(bk(i.who,i.t));}}}
     return out;}
   // le soir, dans la brasserie : la proposition
-  function pfOffer(s){pfSet(j=>{j.found=j.found||Date.now();});const S=pfSec('CINÉMATIQUE D\'INTRODUCTION'),Rf=pfSec('SI LE JOUEUR REFUSE'),Ac=pfSec('SI LE JOUEUR ACCEPTE');let go=false;
+  function pfOffer(s){pfSet(j=>{j.seen=j.seen||Date.now();});const S=pfSec('CINÉMATIQUE D\'INTRODUCTION'),Rf=pfSec('SI LE JOUEUR REFUSE'),Ac=pfSec('SI LE JOUEUR ACCEPTE');let go=false;
     const fadeIn={k:'act',f:inst=>{const el=$('vnBlack');if(inst){el.style.opacity=0;return 0;}el.style.opacity=1;VN.addTw(VN.fade(1,0,1));return 1;}};
     const it=[fadeIn,...lines(S?S.items:[],null),{k:'choice',t:'Pong Fiction',d:'La guerre attendra. Le beer pong, non.',opts:[
       {t:'Accepter le défi',s:'Défendre l’honneur de la brasserie.',f:()=>{go=true;return[{k:'act',f:CA.fade(1,.8)}];}},
       {t:'Aller dormir',s:'Prendre une décision raisonnable, pour une fois.',f:()=>{pfSet(j=>{j.refused=1;});return[...lines(Rf?Rf.items:[],null),{k:'act',f:CA.fade(1,.8)}];}}]}];
     VN.play(it,vo(s),()=>{if(go)pfOpen('ch6');else start(7);});}
   // la quête annexe : les répliques d'acceptation se jouent sur la scène de la partie, puis le choix des équipes
-  function pfOpen(from){close();$('stEnd').hidden=true;bEnd=null;pEnd=null;pfSet(j=>{j.found=j.found||Date.now();});let intro=true;
+  function pfOpen(from){close();$('stEnd').hidden=true;bEnd=null;pEnd=null;pfSet(j=>{j.found=j.found||Date.now();j.refused=0;});let intro=true;
     const pick=()=>{if(!intro){pfSelect();return;}intro=false;const Ac=pfSec('SI LE JOUEUR ACCEPTE');const el=$('vnBlack');VN.play([{k:'act',f:inst=>{if(inst){el.style.opacity=0;return 0;}el.style.opacity=1;VN.addTw(VN.fade(1,0,.8));return .8;}},...lines(Ac?Ac.items:[],null)],pfVo(),()=>pfSelect());};
     Mini.pf({lines:pfLines(),title:'Pong Fiction',go:'Jouer',desc:PF_DESC,
       select:pick,done:(win,c)=>pfDone(win,c),quit:()=>{pfSet(j=>{j.quit=1;});bonusPanel('6b','quit');}});}
@@ -6482,10 +6482,11 @@ $('stName').value=P.name||'';genUI();
     const tile=(c,i)=>{const prev=TEST||i===0||(P.done||{})[CHAPS[i-1].id],done=(P.done||{})[c.id],ok=ready(c.id)&&(prev||done),tag=(data()[String(c.id)]||{}).tag||'',epi=c.r==='Épilogue';
       const st=done?'<em class="ok">Terminé</em>':!ready(c.id)?'<em>Bientôt</em>':!prev?'<em>Verrouillé</em>':'<em class="go">Jouer</em>';
       return`<button type="button" class="stile${ok?'':' lock'}" data-id="${c.id}"${ok?'':' disabled'}><span class="sn"><small>${epi?'Fin':'Chapitre'}</small><b>${epi?'Épi.':c.r}</b></span><span class="stx"><b>${escH(c.t)}</b><i>${escH(tag)}</i></span>${st}${(P.flaw||{})[c.id]?'<span class="fl" title="Sans perdre de héros">★</span>':''}</button>`;};
-    const bonus=(id,Z,M,after)=>{const ok=TEST||M.found,st=M.won?'<em class="ok">Terminée</em>':!ok?'<em>Verrouillée</em>':M.quit?'<em>Abandonnée</em>':M.toilets?'<em>Toilettes</em>':M.refused?'<em>Refusée</em>':'<em class="go">Jouer</em>';
+    // une quête bonus n'apparaît qu'une fois acceptée dans l'histoire (bonne option de dialogue)
+    const bonus=(id,Z,M,after)=>{const ok=TEST||M.found;if(!ok)return'';const st=M.won?'<em class="ok">Terminée</em>':!ok?'<em>Verrouillée</em>':M.quit?'<em>Abandonnée</em>':M.toilets?'<em>Toilettes</em>':M.refused?'<em>Refusée</em>':'<em class="go">Jouer</em>';
       return`<div class="sarr sbr"><i class="sdash" aria-hidden="true"></i><button type="button" class="stile sbonus${ok?'':' lock'}" data-id="${id}"${ok?'':' disabled'}><span class="sn"><small>Bonus</small><b>${Z.r}</b></span><span class="stx"><b>${ok?Z.t:'???'}</b><i>${ok?'Quête annexe · '+escH(Z.tag):'Quête annexe à découvrir après le chapitre '+after+'.'}</i></span>${st}</button></div>`;};
     const BR={1:()=>bonus('1b',SVT,P.svc||{},'I'),3:()=>bonus('3b',JZT,J,'III'),6:()=>bonus('6b',PFT,P.pong||{},'VI')};
-    el.innerHTML=CHAPS.map((c,i)=>(i?(BR[CHAPS[i-1].id]?BR[CHAPS[i-1].id]():'<i class="sarr" aria-hidden="true"></i>'):'')+tile(c,i)).join('');
+    el.innerHTML=CHAPS.map((c,i)=>(i?((BR[CHAPS[i-1].id]&&BR[CHAPS[i-1].id]())||'<i class="sarr" aria-hidden="true"></i>'):'')+tile(c,i)).join('');
     $('story').hidden=false;}
   // version masculine ou féminine du Bleu
   function genUI(){const f=!!load().fem;for(const b of document.querySelectorAll('#stGen button')){const on=(b.dataset.f==='1')===f;b.setAttribute('aria-checked',on?'true':'false');b.classList.toggle('on',on);const cv=b.querySelector('canvas');if(cv&&!cv.dataset.ok){const im=heroSprites(b.dataset.f==='1'?'bleuF':'bleuM').r;cv.width=im.width;cv.height=im.height;cv.getContext('2d').drawImage(im,0,0);cv.dataset.ok=1;}}}
@@ -6509,7 +6510,7 @@ $('stName').value=P.name||'';genUI();
     {k:'vieux',n:()=>'Vieux de la montagne',d:'Géant de pierre à la barbe de houblon. Il garderait la bière parfaite.',img:vieuxImg}];
   const MEET_BY={epi:['vieux','golem'],1:['bleu','dr','vlad','client'],2:['client'],3:['zep'],4:['turbine','zep'],5:['houblon','baron','zep'],6:['zep'],7:['baron','zep'],8:['client'],9:['baron','zep'],10:['baron','zep']};
   function meet(k){if(!k)return;if(k==='vieux')giantTalk(2.6);if(/^client/.test(k))k='client';if(!CHARS.some(c=>c.k===k))return;const P=load();P.met=P.met||{};if(P.met[k])return;P.met[k]=1;save(P);}
-  function metSet(){const P=load(),m=Object.assign({},P.met||{});if((P.jazz||{}).found)m.evt=1;if((P.jazz||{}).won)m.dua=1;for(const id in P.done||{})for(const k of MEET_BY[id]||[])m[k]=1;return m;}
+  function metSet(){const P=load(),m=Object.assign({},P.met||{});if((P.jazz||{}).found||(P.jazz||{}).seen)m.evt=1;if((P.jazz||{}).won)m.dua=1;for(const id in P.done||{})for(const k of MEET_BY[id]||[])m[k]=1;return m;}
   function openChars(){const m=metSet(),el=$('scGrid');el.innerHTML='';
     for(const c of CHARS){const on=!!m[c.k],img=c.img(),d=document.createElement('div');d.className='chc'+(on?'':' unk');const cv=document.createElement('canvas');cv.width=img.width;cv.height=img.height;cv.getContext('2d').drawImage(on?img:silhouette(img,'#120d0a'),0,0);
       const t=document.createElement('div'),b=document.createElement('b'),p=document.createElement('p');b.textContent=on?c.n():'???';p.textContent=on?c.d:'Pas encore rencontré.';t.append(b,p);d.append(cv,t);el.append(d);}
