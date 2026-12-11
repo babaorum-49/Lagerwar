@@ -13,7 +13,7 @@
 <script>(function(){
   if(!('serviceWorker' in navigator))return;
   if(location.protocol!=='https:'&&location.hostname!=='localhost')return;
-  var BUILD='0c2a1d676f29';
+  var BUILD='6564ebb523ec';
   // une partie est en cours tant que le jeu affiche l'écran de jeu : on ne recharge jamais pendant une partie
   function playing(){var a=document.getElementById('app');return !!(a&&a.classList.contains('play'));}
   // un seul rechargement par nouvelle version et par session : pas de boucle même si le serveur tarde à se mettre à jour
@@ -173,18 +173,23 @@ svg{display:block}
 #wbtn{pointer-events:auto;height:58px;display:flex;align-items:center;gap:10px;padding:0 12px 0 10px;background:rgba(18,13,10,.78);border:2px solid rgba(229,207,192,.55);max-width:40cqw;color:var(--craft);box-shadow:0 4px 0 rgba(18,13,10,.45)}
 #wbtn img{width:20px;height:28px;image-rendering:pixelated;flex:none}
 #wbtn span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left;min-width:0}
+#wbtn .wcap{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#b8a293;line-height:1}
+#wbtn .wsw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;margin-left:4px;padding:3px 8px;align-self:stretch;margin-block:-4px;border-radius:14px;background:var(--jaune);color:var(--ink);font-style:normal;flex:none}
+#wbtn{padding-right:6px}#wbtn .wsw svg{width:20px;height:20px}#wbtn .wsw b{font-size:10px;font-weight:900;line-height:1}
 #wname{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:26cqw}
 #wcnt{font-size:13px;color:var(--jaune);white-space:nowrap}
 #ctrl.off .joy,#ctrl.off .cb,#ctrl.off #wbtn{opacity:.3;pointer-events:none}
 #wheel{position:absolute;inset:0;z-index:8;touch-action:none;user-select:none;-webkit-user-select:none;background:rgba(18,13,10,.18)}#wheel[hidden]{display:none}
-#whRing{position:absolute;width:calc(var(--r)*2);height:calc(var(--r)*2);margin:calc(var(--r)*-1) 0 0 calc(var(--r)*-1);border-radius:50%;background:radial-gradient(circle,rgba(18,13,10,0) 44px,rgba(18,13,10,.58) 46px,rgba(18,13,10,.58) calc(100% - 2px),rgba(18,13,10,0) 100%);clip-path:inset(0 0 calc(50% - 26px) 0);pointer-events:none}
+#whRing{position:absolute;width:calc(var(--r)*2);height:calc(var(--r)*2);margin:calc(var(--r)*-1) 0 0 calc(var(--r)*-1);border-radius:50%;background:radial-gradient(circle,rgba(18,13,10,0) calc(100% - 70px),rgba(18,13,10,.55) calc(100% - 68px),rgba(18,13,10,.55) calc(100% - 2px),rgba(18,13,10,0) 100%);pointer-events:none}
 .whi{position:absolute;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:#fff8ee;border:2px solid var(--ink);display:grid;place-items:center;transition:transform .08s;pointer-events:none}
 .whi img{height:28px;width:auto;image-rendering:pixelated}.whi i{position:absolute;right:-8px;top:-8px;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:10px;background:var(--ink);color:var(--jaune);font-size:11px;font-weight:900;line-height:20px;font-style:normal;text-align:center;white-space:nowrap}
-.whi.cur{box-shadow:0 0 0 3px rgba(255,255,255,.75)}.whi.off{background:#b9aca2;border-style:dashed}.whi.off img{opacity:.4;filter:grayscale(1)}.whi.off i{background:#5a463c;color:#e5cfc0}.whi.hi{background:var(--jaune);border-width:3px;transform:scale(1.22);box-shadow:0 0 0 5px rgba(255,181,17,.4)}
-#whHub{position:absolute;width:150px;height:74px;margin:-80px 0 0 -75px;border-radius:75px 75px 18px 18px;background:var(--ink);border:3px solid var(--jaune);color:var(--jaune);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;line-height:1.15;padding:0 8px;box-sizing:border-box}
-#whN{font-size:14px;font-weight:900}#whD{font-size:11px;font-weight:700;color:var(--craft)}
-#whTip{position:absolute;width:min(300px,calc(100% - 16px));padding:10px 14px;border-radius:14px;background:#fff8ee;color:var(--ink);box-shadow:0 10px 26px rgba(0,0,0,.45);border:2px solid var(--ink);pointer-events:none}
-#whTip b{display:block;font-size:16px;font-weight:900}#whTip b em{font-style:normal;color:#9a6a00}#whTip span{display:block;font-size:13px;font-weight:800;color:#b3261e;margin-top:2px}#whTip p{margin:4px 0 0;font-size:13.5px;line-height:1.3}
+.whi.cur{box-shadow:0 0 0 3px rgba(255,255,255,.75)}
+.whi.shk{border-color:#e74536;box-shadow:0 0 0 4px #ff6a3d,0 0 14px 4px rgba(255,106,61,.75);animation:whShk 1s ease-in-out infinite}.whi.shk.hi{box-shadow:0 0 0 4px #ff6a3d,0 0 0 9px rgba(255,181,17,.45)}
+@keyframes whShk{50%{box-shadow:0 0 0 6px #ff6a3d,0 0 20px 8px rgba(255,106,61,.55)}}
+.whi u{position:absolute;left:-10px;bottom:-8px;padding:0 5px;border-radius:9px;background:#e74536;color:#fff;font-size:11px;font-weight:900;line-height:18px;text-decoration:none}
+#whTip span.shk{color:#fff;background:#e74536;border-radius:6px;padding:1px 6px;display:inline-block;margin:2px 0}.whi.off{background:#b9aca2;border-style:dashed}.whi.off img{opacity:.4;filter:grayscale(1)}.whi.off i{background:#5a463c;color:#e5cfc0}.whi.hi{background:var(--jaune);border-width:3px;transform:scale(1.22);box-shadow:0 0 0 5px rgba(255,181,17,.4)}
+#whTip{position:absolute;width:min(270px,calc(100% - 16px));padding:9px 13px;border-radius:14px;background:#fff8ee;color:var(--ink);box-shadow:0 10px 26px rgba(0,0,0,.45);border:2px solid var(--ink);pointer-events:none;box-sizing:border-box}
+#whTip small{display:block;font-size:11px;font-weight:800;color:#7a5a48;text-transform:uppercase;letter-spacing:.06em}#whTip small:empty{display:none}#whTip b{display:block;font-size:16px;font-weight:900}#whTip b em{font-style:normal;color:#9a6a00}#whTip span{display:block;font-size:13px;font-weight:800;color:#b3261e;margin-top:2px}#whTip p{margin:3px 0 0;font-size:13px;line-height:1.3}#whTip i{display:block;margin-top:6px;font-style:normal;font-size:12px;font-weight:800;color:#5a463c}#whTip i.go{color:#120d0a;background:var(--jaune);border-radius:8px;padding:3px 8px;display:inline-block}
 #app:has(#wheel:not([hidden])) #tuto{display:none}#app:has(#wheel:not([hidden])) #hint{visibility:hidden}
 #bShake:disabled,#bG:disabled{opacity:.3}
 .hidl{display:block;margin:8px auto 0;background:none;border:0;box-shadow:none;padding:6px 8px;min-height:0;font-size:11px;font-weight:500;color:rgba(35,27,23,.36);text-decoration:underline dotted;cursor:pointer}
@@ -233,7 +238,8 @@ svg{display:block}
 #app.play #hint[hidden]{display:none}
 #app.play #bCenter{display:block}
 #app.play #bCenter[hidden]{display:none}
-#bCenter{position:absolute;left:50%;bottom:calc(var(--pb) + 16px);transform:translateX(-50%);min-height:46px;padding:0 18px;font-size:16px;font-weight:600;color:var(--jaune);border-color:var(--jaune)}
+#app.play:has(#bCenter:not([hidden])) #hint{visibility:hidden}
+#bCenter{position:absolute;left:50%;bottom:calc(var(--pb) + 86px);transform:translateX(-50%);min-height:46px;padding:0 18px;font-size:16px;font-weight:600;color:var(--jaune);border-color:var(--jaune)}
 </style>
 <div id="ctrl" class="off">
   <div class="pad">
@@ -241,12 +247,12 @@ svg{display:block}
   </div>
   <div id="rpad">
     <button class="cb" id="bShake" aria-label="Secouer la canette (passe le tour, ×2 au prochain)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4.5" width="8" height="15" rx="2.5"/><path d="M10 4.5V3.5h4v1M4 9l-1.5 1.5M4 15l-1.5-1.5M20 9l1.5 1.5M20 15l1.5-1.5"/></svg><small>Secouer</small></button>
-    <button id="wbtn" aria-label="Choisir la canette"><img id="wimg" alt=""><span><span id="wname">Swaf</span><span id="wcnt">∞</span></span></button>
+    <button id="wbtn" aria-label="Canette en main : changer de canette"><img id="wimg" alt=""><span><small class="wcap">En main</small><span id="wname">Swaf</span><span id="wcnt">∞</span></span><i class="wsw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13l-3.5-3.5"/><path d="M20 15H7l3.5 3.5"/></svg><b>Changer</b></i></button>
     <button class="cb" id="bG" aria-label="Grappin (décapsuleur)"><b id="bGc">2</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l7-7"/><path d="M11.5 12.5a5.2 5.2 0 1 1 6.6 1.2"/><path d="M15 9.2h3.2"/><path d="M4.5 19.5l-1 1M3 13l1.6 1.6M6.4 9.6l1.6 1.6" stroke-dasharray="1.5 2.5"/></svg><small>Grappin</small></button>
     <button class="cb" id="bJ" aria-label="Sauter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 14l6-6 6 6"/><path d="M8 18.5h8"/></svg><small>Saut</small></button>
   </div>
 </div>
-<div id="wheel" hidden aria-label="Roue des canettes"><div id="whRing"></div><div id="whItems"></div><div id="whHub"><b id="whN"></b><small id="whD"></small></div><div id="whTip" hidden></div></div>
+<div id="wheel" hidden aria-label="Roue des canettes"><div id="whRing"></div><div id="whItems"></div><div id="whTip" hidden></div></div>
 <div id="replayB" class="box" hidden>REPLAY DU TIR VICTORIEUX · toucher pour passer</div>
 <div id="hint" class="box" hidden>Tire ton verre en arrière pour viser · glisse ailleurs pour explorer</div>
 <button id="bCenter" class="box" hidden>Recentrer</button>
@@ -458,7 +464,7 @@ kbd{display:inline-block;min-width:22px;padding:0 6px;border-radius:7px;backgrou
         <div class="hcard"><b>Marcher</b><p>Joystick gauche/droite. La marche est limitée par tour (jauge sous le client).</p></div>
         <div class="hcard"><b>Sauter</b><p>Bouton Saut ; joystick penché pour sauter en diagonale.</p></div>
         <div class="hcard"><b>Grappin</b><p>Équipe le décapsuleur, vise et lance : il hisse le client. Deux fois par tour.</p></div>
-        <div class="hcard"><b>Choisir sa canette</b><p>Maintenir le bouton canette (en bas à droite) ouvre la roue : glisser vers une canette, relâcher. Doigt immobile : explication. Un toucher bref laisse la roue ouverte. <em>Secouer</em> (Swaf comprise) passe le tour et double le rayon de la canette au tour suivant.</p></div>
+        <div class="hcard"><b>Choisir sa canette</b><p>Le bouton canette (en bas à droite) montre la canette en main ; « Changer » ouvre la roue autour du client. Toucher une canette affiche son effet, la toucher encore la choisit (ou glisser depuis le bouton et relâcher ; à la souris, survoler puis cliquer). <em>Secouer</em> (Swaf comprise) passe le tour et double le rayon de la canette au tour suivant.</p></div>
         <div class="hcard"><b>Caméra</b><p>Glisser pour explorer, pincer pour zoomer. Bouton carte : vue d'ensemble.</p></div>
         <div class="hcard"><b>Escaliers (brasserie)</b><p>On monte en marchant ; ↓ pour passer dessous ou redescendre. Dans un bâtiment, maintenir ↓ (ou le joystick vers le bas) fait passer à travers le plancher, à l’étage du dessous.</p></div>
         <div class="hcard"><b>Choix du client</b><p>Option : en début de tour, touche un autre verre de ton équipe pour le jouer.</p></div>
@@ -657,7 +663,7 @@ kbd{display:inline-block;min-width:22px;padding:0 6px;border-radius:7px;backgrou
 <style>
 .hbtns{display:flex;gap:8px;flex:none}
 #roul{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;width:min(84vh,84vw,480px);aspect-ratio:1;pointer-events:none;color:#fff3c4}
-#roul[hidden]{display:none}#whCv{display:block;width:100%;height:100%}
+#roul[hidden]{display:none}#app:has(#pause:not([hidden])) #roul,#app:has(#help:not([hidden])) #roul,#app:has(#opts:not([hidden])) #roul,#app:has(#stats:not([hidden])) #roul,#app:has(#musPick:not([hidden])) #roul{visibility:hidden}#whCv{display:block;width:100%;height:100%}
 #rlCard{position:absolute;left:50%;bottom:5%;display:flex;align-items:center;gap:12px;width:max-content;min-width:min(280px,78vw);max-width:min(440px,92vw);background:#1d1410;border:3px solid #FFD34A;border-radius:18px;padding:8px 18px 8px 8px;box-shadow:0 10px 30px rgba(0,0,0,.65);text-align:left;opacity:0;transform:translate(-50%,24px) scale(.55);transition:transform .5s cubic-bezier(.2,1.6,.4,1),opacity .18s}
 #rlCard.on{opacity:1;transform:translate(-50%,0) scale(1)}#rlIco{width:58px;height:58px;flex:none;background:radial-gradient(circle,#8a4a14 0,#2a1206 72%);border-radius:14px;border:2px solid #e9d2a6}
 #rlN{display:block;font-size:24px;line-height:1.1;text-shadow:0 2px 0 #000}#rlD{margin:3px 0 0;font-size:15px;line-height:1.3;color:#E5CFC0}
@@ -1178,7 +1184,10 @@ function feetSolid(x,y){return solid(x,y)||solid(x-3,y)||solid(x+3,y);}
 function platAt(x,y){if(!T.plat)return false;x=Math.floor(x);y=Math.floor(y);return x>=0&&x<WW&&y>=0&&y<WH&&T.plat[y*WW+x]===1;}
 function csol(x,y){return solid(x,y)&&!platAt(x,y);}
 function cfoot(x,y,c){if(!solid(x,y))return false;if(!platAt(x,y))return true;if(c&&c.dropT>0)return false;return !platAt(x,y-1);}
-function feetC(x,y,c){return cfoot(x,y,c)||cfoot(x-3,y,c)||cfoot(x+3,y,c);}
+// largeur d'un personnage (sprite, échelle comprise) ; 17 px pour un verre standard
+const CHW=17;function charW(c){if(!c)return CHW;if(c.cw)return c.cw;const s=c.spr||(c.team&&c.team.spr);if(!s||!s.r)return CHW;return c.cw=Math.round(s.r.width*(c.scale||1));}
+// appui des pieds : il faut au moins 10 % de la largeur du personnage posés sur le sol, sous ses pieds (bas du sprite, 20 % de sa largeur de part et d'autre du centre)
+function feetC(x,y,c){x=Math.round(x);const w=charW(c),fw=Math.max(3,Math.round(w*.2)),need=Math.max(2,Math.ceil(w*.1));let n=0;for(let dx=-fw;dx<=fw;dx++)if(cfoot(x+dx,y,c)&&++n>=need)return true;return false;}
 function onPlatC(c){if(!T.plat)return false;const x=Math.round(c.x),y=Math.round(c.y)+1;for(const dx of[0,-3,3])if(platAt(x+dx,y)&&cfoot(x+dx,y,c))return true;return false;}
 function wantDown(){return !!input.down||joy.y>.55;}
 function dropDown(c){c.dropT=.3;c.air=true;c.vy=40;c.vx=0;c.y+=1;}
@@ -1653,7 +1662,7 @@ function genWorld(rng,mode='vallonne'){
       if(isBar){barCh={x0,w};for(let k=0;k<2;k++){const mx=cx0+6+k*8;rect(mx,Q-15,4,4,(x,y,i,j)=>put(x,y,j===0?SN:(i===3?H('#d8c8a0'):H('#9a2a3a'))));}bar={x0:cx0-12,x1:cx0+cw+12,y:Q-1};}
       houses.push([cx0,cx0+cw]);};
     // grande roue : jambes, jante, rayons et lumières (décor), nacelles solides (on peut s'y poser)
-    const roue=(x0,w)=>{const cx=x0+w/2,R=Math.floor((w-18)/2),hy=Q-R-14;
+    const cabs=[];const roue=(x0,w)=>{const cx=x0+w/2,R=Math.floor((w-18)/2),hy=Q-R-14;
       for(const sd of[-1,1]){ln(cx,hy,cx+sd*R*.62,Q-1,STL2);ln(cx+sd,hy,cx+sd*(R*.62+1),Q-1,IRON);}
       ln(cx-R*.62,Q-1,cx+R*.62,Q-1,IRON);
       for(let k=0;k<16;k++){const a=k/16*Math.PI*2;ln(cx,hy,cx+Math.cos(a)*R,hy+Math.sin(a)*R,STL2);}
@@ -1662,8 +1671,10 @@ function genWorld(rng,mode='vallonne'){
       for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++)if(i*i+j*j<=10)put(Math.round(cx)+i,hy+j,i*i+j*j<=3?GOLD:IRON);
       const CAB=[RED,H('#3a78b8'),H('#3f9a4a'),H('#e8b020')];
       for(let k=0;k<8;k++){const a=k/8*Math.PI*2+Math.PI/16,px=Math.round(cx+Math.cos(a)*R),py=Math.round(hy+Math.sin(a)*R),c=CAB[k%4];put(px,py+1,IRON);put(px,py+2,IRON);
-        rect(px-5,py+3,11,8,(x,y,i,j)=>sput(x,y,(j===0)?mix(c,[255,255,255],.3):(j===7||i===0||i===10)?mix(c,[0,0,0],.4):(j>=2&&j<=4&&i>=2&&i<=8&&i!==5)?H('#ffe39a'):c));
-        wins.push({x:px-3,y:py+5,w:7,h:3,on:true,free:true,c:'#ffe39a'});}
+        // nacelle (plateforme) : toit plat débordant, clair et cerclé de foncé, caisse de 17 × 10 px
+        const cab=()=>{rect(px-10,py+4,21,2,(x,y,i,j)=>sput(x,y,j===0?GOLD:H('#3a2a1a')));rect(px-8,py+6,17,9,(x,y,i,j)=>sput(x,y,(j===8||i===0||i===16)?mix(c,[0,0,0],.5):(j>=2&&j<=5&&i>=2&&i<=14&&i!==8)?H('#ffe39a'):c));};
+        rect(px-10,py+3,21,1,(x,y)=>sput(x,y,H('#fff6d8')));cab();cabs.push(cab);
+        wins.push({x:px-6,y:py+8,w:13,h:4,on:true,free:true,c:'#ffe39a'});}
       rect(Math.round(x0+w-16),Q-14,13,14,(x,y,i,j)=>sput(x,y,j<3?RED:(i===0||i===12)?WDD:(j>=5&&j<=8&&i>=3&&i<=9)?H('#ffe39a'):WD));
       houses.push([x0,x0+w]);};
     // grand sapin décoré (décor), étoile en haut
@@ -1683,6 +1694,7 @@ function genWorld(rng,mode='vallonne'){
     // neige sur tout ce qui dépasse (sol, toits, nacelles, ponton)
     for(let x=0;x<WW;x++){let y0=-1;for(let y=0;y<WATER0;y++)if(mask[y*WW+x]){y0=y;break;}if(y0<0)continue;
       put(x,y0,mix(SN,rim,.2));for(let d=1;d<=3;d++){if(!mask[(y0+d)*WW+x])break;if(d<3||B(x,y0+d)<.5)put(x,y0+d,d===1?SN:d===2?(B(x,y0+d)<.6?SN2:SN):SN3);}}
+    for(const f of cabs)f();   // la neige ne couvre que le dessus des nacelles : bord doré et caisse restent visibles
     // chapitre V : le stand de vin chaud (comptoir, toit, enseigne) est indestructible
     if(GENSTORY===5&&barCh&&hard)for(let y=Q-48;y<Q;y++)for(let x=barCh.x0-3;x<=barCh.x0+barCh.w+3;x++){if(x<0||x>=WW)continue;const k=y*WW+x;if(mask[k]||d[k*4+3])hard[k]=1;}   // décor compris (murs, enseigne)
   }
@@ -2290,7 +2302,7 @@ function nextTurn(){
     if(stay)G.hordeLeft--;else for(let k=0;k<n;k++){ti=(ti+1)%n;if(alive.includes(G.teams[ti]))break;}
     const rel=i=>(i-(G.startTeam||0)+n)%n,newRound=!stay&&(G.turnTeam<0||rel(ti)<=rel(G.turnTeam));
     G.turnTeam=ti;team=G.teams[ti];
-    if(!stay&&team.horde){const al=team.chars.filter(o=>!o.dead).length;G.hordeLeft=Math.max(0,Math.min(2,Math.floor(al/4),al-1));}
+    if(!stay&&team.horde)G.hordeLeft=0;   // une équipe = un tour, quelle que soit sa taille (1.1, 2.1, 1.2, 2.2…)
     if(newRound){G.round++;const w=onNewRound();if(w)return gameOver(w);rouletteNewRound();}
     if(!stay){
     for(const ch of team.chars)ch.immune=false;
@@ -2459,6 +2471,8 @@ function updateChar(c,dt){
   if(c.st.ivre&&Math.random()<dt*.06*c.st.ivre)addText(c.x,c.y-40,'HIC','#E8A93A');
   if(!c.air){if(!feetC(c.x,c.y+1,c)){c.air=true;c.vy=0;c.vx=c.sv||0;c.sv=0;}else{slideChar(c,dt);return;}}
   c.vy=Math.min(c.vy+GRAV*dt,520);if(c.jumping)c.vx+=G.wind*WIND_ACC*dt;
+  // contrôle en l'air pendant un saut (joystick ou flèches) : on peut freiner ou corriger pour se poser sur un toit ; sans commande, l'élan est gardé
+  if(c.jumping&&!c.gliding&&c===G.active&&c.team.type==='human'&&G.state==='aim'&&!G.demo&&!G.replay){const mx=moveX();if(mx)c.vx+=(mx*81-c.vx)*Math.min(1,dt*4);}
   if(c.glider&&!c.gliding&&c.vy>150){c.gliding=true;addText(c.x,c.y-36,'PLANE !',C.craft);}
   if(c.gliding){c.vy=Math.min(c.vy,36);const ctl=(c===G.active&&c.team.type==='human'&&G.state==='aim')?moveX()*60:0;c.vx+=((ctl+G.wind*45)-c.vx)*Math.min(1,dt*2.5);}
   const n=Math.max(1,Math.ceil(Math.hypot(c.vx,c.vy)*dt));
@@ -2469,9 +2483,10 @@ function updateChar(c,dt){
     if(sx!==0&&bodyX(nx,ny,Math.sign(sx))){
       const sg=Math.sign(sx);let up=0;
       if(c.jumping)for(let k=1;k<=12;k++){if(!bodyX(nx,ny-k,sg)&&!headHit(nx,ny-k)&&!feetC(nx,ny-k,c)){up=k;break;}}
-      if(up){ny-=up;if(c.vy>0)c.vy=0;}else if(c.jumping){nx=c.x;}else{c.vx=-c.vx*.25;nx=c.x;}
+      if(up){if(up>2){ny-=2;nx=c.x;}else ny-=up;if(c.vy>0)c.vy=0;}else if(c.jumping){nx=c.x;}   // rebord : on se hisse en douceur (2 px par pas), sans saut brusqueelse{c.vx=-c.vx*.25;nx=c.x;}
     }
     if(sy<0&&headHit(nx,ny)){c.vy=0;ny=c.y;}
+    if(sy>=0&&!feetC(nx,ny,c)){const st=smallTouch(nx,ny,c);if(st){if(st.crumble)crumble(st.crumble);else{c.slideN=(c.slideN||0)+1;if(c.slideN<60&&!bodyX(c.x+st.side,c.y,st.side)){nx=c.x+st.side;ny=c.y;c.vx=st.side*Math.max(Math.abs(c.vx),45);}}}else c.slideN=0;}
     if(sy>=0?feetC(nx,ny,c):(csol(nx,ny)||csol(nx-3,ny)||csol(nx+3,ny))){
       if(sy>=0){
         const impact=c.vy;c.x=Math.round(nx);c.y=Math.floor(ny);let k=0;while(feetC(c.x,c.y,c)&&k<12){c.y--;k++;}
@@ -2804,13 +2819,35 @@ function carve(cx,cy,r){
     else if(q<=rim&&T.mask[k]){d[k*4]*=.55;d[k*4+1]*=.5;d[k*4+2]*=.48;}}}
   markDirty(cx-r-4,cy-r-4,cx+r+4,cy+r+4);
 }
+// morceau de terrain contenant (x,y) : null s'il dépasse lim px (relié au reste du terrain ou trop grand)
+function pieceAt(x,y,lim){const k=y*WW+x;if(x<0||y<0||x>=WW||y>=WH||!T.mask[k])return null;const seen=new Set([k]),st=[k],list=[k];let a=x,b=x,hard=false;
+  while(st.length){const q=st.pop(),qx=q%WW,qy=(q/WW)|0;if(T.hard&&T.hard[q])hard=true;if(qx<a)a=qx;if(qx>b)b=qx;
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const nx=qx+dx,ny=qy+dy;if(nx<0||ny<0||nx>=WW||ny>=WH)continue;const nk=ny*WW+nx;if(!T.mask[nk]||seen.has(nk))continue;seen.add(nk);list.push(nk);st.push(nk);if(list.length>lim)return null;}}
+  return{list,w:b-a+1,hard};}
+function crumble(list){const d=T.img.data;let mx=WW,Mx=0,my=WH,My=0;for(const q of list){const qx=q%WW,qy=(q/WW)|0;if(Math.random()<.5)part(qx,qy,rand(-40,40),rand(-60,-10),rand(.4,.8),rgbHex(d[q*4],d[q*4+1],d[q*4+2]),{g:GRAV});T.mask[q]=0;T.goo[q]=0;if(T.plat)T.plat[q]=0;d[q*4+3]=0;if(qx<mx)mx=qx;if(qx>Mx)Mx=qx;if(qy<my)my=qy;if(qy>My)My=qy;}markDirty(mx-1,my-1,Mx+1,My+1);}
+// plateforme trop petite sous un personnage qui tombe : un morceau détaché plus petit que lui cède (s'effrite) ; sinon il glisse sur le côté
+function smallTouch(x,y,c){x=Math.round(x);y=Math.round(y);const w=charW(c),fw=Math.max(3,Math.round(w*.2)),need=Math.max(2,Math.ceil(w*.1));let sx=0,n=0,k0=-1;
+  for(let dx=-fw;dx<=fw;dx++)if(cfoot(x+dx,y,c)){sx+=dx;n++;if(k0<0)k0=x+dx;}
+  if(!n)return null;let a=k0,b=k0;while(a-1>=x-fw-w&&cfoot(a-1,y,c))a--;while(b+1<=x+fw+w&&cfoot(b+1,y,c))b++;
+  if(b-a+1>=need)return null;   // sol assez large à cette hauteur (pente, bord) : chute normale
+  const P=pieceAt(k0,y,600);if(P&&!P.hard&&P.w<w)return{crumble:P.list};
+  return{side:sx>0?-1:sx<0?1:(c.facing>0?1:-1)};}
+// après une explosion : un morceau de terrain détaché s'évapore s'il fait moins de 30 px, ou s'il est plus étroit que 20 % de la largeur d'un personnage
+function dropIslands(cx,cy,r){const x0=Math.max(0,Math.floor(cx-r-8)),x1=Math.min(WW-1,Math.ceil(cx+r+8)),y0=Math.max(0,Math.floor(cy-r-8)),y1=Math.min(WH-1,Math.ceil(cy+r+8)),seen=new Set(),d=T.img.data,MAXI=600;
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=y*WW+x;if(!T.mask[k]||seen.has(k))continue;
+    const comp=[k],st=[k];seen.add(k);let big=false;
+    while(st.length&&!big){const q=st.pop(),qx=q%WW,qy=(q/WW)|0;for(let dy=-1;dy<=1&&!big;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const nx=qx+dx,ny=qy+dy;if(nx<0||ny<0||nx>=WW||ny>=WH)continue;const nk=ny*WW+nx;if(!T.mask[nk]||seen.has(nk))continue;seen.add(nk);comp.push(nk);st.push(nk);if(comp.length>MAXI){big=true;break;}}}
+    if(big||(T.hard&&comp.some(q=>T.hard[q])))continue;
+    if(comp.length>=30){let a=WW,b=0;for(const q of comp){const qx=q%WW;if(qx<a)a=qx;if(qx>b)b=qx;}if(b-a+1>=CHW*.2)continue;}   // assez grand et assez large : il reste
+    let mx=WW,Mx=0,my=WH,My=0;for(const q of comp){const qx=q%WW,qy=(q/WW)|0;if(Math.random()<.5)part(qx,qy,rand(-40,40),rand(-60,-10),rand(.4,.8),rgbHex(d[q*4],d[q*4+1],d[q*4+2]),{g:GRAV});T.mask[q]=0;T.goo[q]=0;if(T.plat)T.plat[q]=0;d[q*4+3]=0;mx=Math.min(mx,qx);Mx=Math.max(Mx,qx);my=Math.min(my,qy);My=Math.max(My,qy);}
+    markDirty(mx-1,my-1,Mx+1,My+1);}}
 function markDirty(x0,y0,x1,y1){T.dirty=true;if(x0<T.d0)T.d0=x0;if(y0<T.d1)T.d1=y0;if(x1>T.d2)T.d2=x1;if(y1>T.d3)T.d3=y1;}
 function paintPix(x,y,rgb){x=Math.floor(x);y=Math.floor(y);if(x<0||y<0||x>=WW||y>=WH)return;const k=(y*WW+x)*4,d=T.img.data;d[k]=rgb[0];d[k+1]=rgb[1];d[k+2]=rgb[2];d[k+3]=255;markDirty(x,y,x+1,y+1);}
 function surfaceNear(x,y){x=Math.floor(x);for(let yy=Math.floor(y)-24;yy<y+50;yy++)if(solid(x,yy)&&!solid(x,yy-1))return yy;return -1;}
 function explode(x,y,r,dmg,o={}){
   const kbm=o.kb??.55,d=T.img.data;
   for(let i=0;i<Math.min(40,r);i++){const a=rand(0,6.283),rr=rand(0,r),px=Math.floor(x+Math.cos(a)*rr),py=Math.floor(y+Math.sin(a)*rr);if(!solid(px,py))continue;const k=(py*WW+px)*4;part(px,py,rand(-120,120),rand(-200,-40),rand(.6,1.3),rgbHex(d[k],d[k+1],d[k+2]),{g:GRAV});}
-  carve(x,y,r);
+  carve(x,y,r);dropIslands(x,y,r);
   for(const cr of CRATES.slice())if(Math.hypot(cr.x+cr.w/2-x,cr.y+cr.h/2-y)<r+6)breakCrate(cr);
   let any=false;
   for(const c of G.chars){if(c.dead)continue;const dx=c.x-x,dy=c.y-MID-y,dd=Math.hypot(dx,dy),R=r+7;if(dd>=R&&c!==o.full)continue;const f=c===o.full?1:1-dd/R;
@@ -3231,7 +3268,7 @@ const TUTO_KEY='gabswar-tuto-v1';
 const TUTO_SHAKE={t:'Secouer une canette',d:'Le bouton « Secouer » (ou S) secoue la canette choisie, Swaf comprise : ton tour se termine et, au prochain tour de ton équipe, son rayon est doublé.'};
 const TUTO=[{t:'Bienvenue à la brasserie !',d:'Ton client actif est celui qui a le cercle pointillé. Marche avec le joystick en bas à gauche (ou les flèches ← →).',ok:()=>G.tf.walk},
  {t:'Sauter',d:'Le bouton Saut (ou ↑) fait sauter ton client, en diagonale si le joystick est penché. Le vent dévie les sauts.',ok:()=>G.tf.jump},
- {t:'Choisir une canette',d:'Maintiens le bouton canette en bas à droite (ou Tab) : la roue s’ouvre. Glisse le doigt vers une canette et relâche pour la choisir. Doigt immobile sur une canette : son effet s’affiche. La Swaf est illimitée.',ok:()=>G.tf.panel},
+ {t:'Choisir une canette',d:'Touche « Changer » sur le bouton canette en bas à droite (ou Tab) : la roue s’ouvre autour de ton client. Touche une canette pour lire son effet, touche-la encore pour la choisir. La Swaf est illimitée.',ok:()=>G.tf.panel},
  {...TUTO_SHAKE,ok:()=>G.tf.shake},
  {t:'Explorer la carte',d:'Glisse ailleurs sur la carte pour l\u2019explorer, pince ou écarte deux doigts pour zoomer. « Recentrer » ramène sur ton client.',ok:()=>G.tf.cam},
  {t:'Viser et tirer',d:'Attrape ton verre, tire-le en arrière comme un lance-pierre, puis relâche. Ramène le doigt au centre (croix rouge) pour annuler.',ok:()=>G.tf.fire},
@@ -3895,6 +3932,9 @@ function stepZoom(dt){if(zoomGoal===null)return;
   if(k!==zoomK){zoomK=k;layout();}
   const a=zoomAnc;if(a){cam.x=a.wx-a.mx/view.scale;cam.y=a.wy-a.my/view.scale;clampCam();}}
 function toLocal(e){return ROT?{x:e.clientY,y:innerWidth-e.clientX}:{x:e.clientX,y:e.clientY};}
+// rectangle d'un élément dans le repère du jeu (tient compte de la rotation en portrait)
+function lRect(el){const r=el.getBoundingClientRect();if(!ROT){const A=app.getBoundingClientRect();return{left:r.left-A.left,top:r.top-A.top,width:r.width,height:r.height,right:r.right-A.left,bottom:r.bottom-A.top};}return{left:r.top,top:innerWidth-r.right,width:r.height,height:r.width,right:r.bottom,bottom:innerWidth-r.left};}
+const appWH=()=>{if(ROT)return{width:AW,height:AH};const A=app.getBoundingClientRect();return{width:A.width,height:A.height};};
 function grabR(){return Math.max(58,Math.min(AW,AH)*.16);}
 function pullMax(){return Math.min(AW,AH)*.32;}
 function cancelR(){return Math.max(24,Math.min(AW,AH)*.06);}
@@ -3971,39 +4011,44 @@ function pickW(k){if(!canControl())return false;const w=WK[k],c=G.active,t=c.tea
 $('wgrid').addEventListener('click',e=>{const b=e.target.closest('.wc');if(!b||b.disabled)return;if(pickW(b.dataset.k))closePanel();});
 // ---- roue des canettes : appuyer sur le bouton canette ouvre la roue ; glisser vers une canette et relâcher la choisit.
 // Un toucher bref la laisse ouverte (toucher une canette pour la choisir). Doigt immobile sur une canette : bulle d'explication.
-const WheelW=(()=>{const el=$('wheel'),items=$('whItems'),hub=$('whHub'),tip=$('whTip');let open=false,mode='',L=[],hi=-1,pid=null,t0=0,hold=null,lastXY=null,cx=0,cy=0,R2=0,watch=0;
+const WheelW=(()=>{const el=$('wheel'),items=$('whItems'),tip=$('whTip');let open=false,mode='',L=[],hi=-1,hiDown=-1,pid=null,t0=0,cx=0,cy=0,R=0,watch=0,ms=false;
   // en campagne : une case par canette débloquée (grisée si vide) ; en partie rapide : les canettes en stock
   const avail=()=>{const c=G.active,t=c.team;return WEAPONS.filter(w=>!w.grapple&&(G.story?G.story.unl.has(w.k):t.ammo[w.k]>0&&!(w.equip&&c.glider)));};
   const usable=w=>{const c=G.active,t=c.team;return t.ammo[w.k]>0&&!(w.equip&&c.glider);};
   const qty=(t,w)=>t.ammo[w.k]===Infinity?'∞':'×'+t.ammo[w.k];
-  function build(){const c=G.active,t=c.team,A=app.getBoundingClientRect(),b=$('wbtn').getBoundingClientRect(),W=avail(),n=W.length,inner=n>7?Math.round(n*.4):n;let R1=n>7?112:Math.max(100,18*n),Ro=176;
-    R2=n>7?Ro:R1;{const k=Math.min(1,(A.width/2-34)/R2,(b.top-A.top-60)/R2);if(k<1){R1*=k;Ro*=k;R2*=k;}}cx=Math.max(R2+34,Math.min(A.width-R2-34,b.left-A.left+b.width/2));cy=Math.min(A.height-40,b.top-A.top+6);
-    L=W.map((w,i)=>{const ring=i<inner?0:1,k=ring?n-inner:inner,j=ring?i-inner:i,R=ring?Ro:R1,a=Math.PI*(1+(j+.5)/k);return{w,x:cx+R*Math.cos(a),y:cy+R*Math.sin(a)};});
-    items.innerHTML=L.map((o,i)=>{const live=t.shake&&t.shake.live&&t.shake.k===o.w.k;return`<div class="whi${t.weapon===o.w.k?' cur':''}${usable(o.w)?'':' off'}" style="left:${o.x}px;top:${o.y}px"><img src="${wIcon(o.w)}" alt=""><i>${qty(t,o.w)}${live?' ·×2':''}</i></div>`;}).join('');
-    const rg=$('whRing');rg.style.left=cx+'px';rg.style.top=cy+'px';rg.style.setProperty('--r',(R2+38)+'px');hub.style.left=cx+'px';hub.style.top=cy+'px';}
-  function setHi(i){if(i===hi)return;hi=i;[...items.children].forEach((d,k)=>d.classList.toggle('hi',k===i));tip.hidden=true;clearTimeout(hold);
-    const t=G.active.team,o=L[i];if(o){$('whN').textContent=wName(o.w)+' '+qty(t,o.w);$('whD').textContent=usable(o.w)?'Dégâts '+o.w.dtxt:(o.w.equip&&G.active.glider?'Déjà équipé':'Plus en stock');SFX.tick&&SFX.tick();}
-    else{const w=WK[t.weapon];$('whN').textContent=mode==='drag'?'Glisse vers une canette':'Touche une canette';$('whD').textContent=G.story?L.length+(L.length>1?' canettes débloquées':' canette débloquée'):w?'Actuelle : '+wName(w):'';}
-    if(o)hold=setTimeout(()=>showTip(i),650);}
-  function showTip(i){const o=L[i];if(!o||hi!==i)return;const A=app.getBoundingClientRect(),t=G.active.team;
-    tip.innerHTML=`<b>${escH(wName(o.w))} <em>${qty(t,o.w)}</em></b><span>Dégâts ${escH(o.w.dtxt)}</span><p>${escH(o.w.eff)}</p>`;tip.hidden=false;
-    const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(A.width-w-8,o.x-w/2))+'px';tip.style.top=Math.max(8,o.y-34-h)+'px';}
-  function nearest(x,y){let b=-1,bd=40;L.forEach((o,i)=>{const d=Math.hypot(o.x-x,o.y-y);if(d<bd){bd=d;b=i;}});return b;}
-  function rel(e){const A=app.getBoundingClientRect();return[e.clientX-A.left,e.clientY-A.top];}
-  function onMove(e){if(!open||(pid!==null&&e.pointerId!==pid))return;const[x,y]=rel(e);const i=nearest(x,y);
-    if(i===hi&&i>=0&&lastXY&&Math.hypot(x-lastXY[0],y-lastXY[1])>10){lastXY=[x,y];if(tip.hidden){clearTimeout(hold);hold=setTimeout(()=>showTip(i),650);}}
-    if(i!==hi)lastXY=[x,y];setHi(i);}
-  function onUp(e){if(!open||(pid!==null&&e.pointerId!==pid))return;pid=null;const[x,y]=rel(e),i=nearest(x,y);
-    if(i>=0){const w=L[i].w;if(!usable(w)){SFX.hurt&&0;setHi(-1);if(mode==='drag')close();return;}close();pickW(w.k);return;}
-    if(mode==='drag'&&performance.now()-t0<300){mode='tap';hi=-2;setHi(-1);return;}   // toucher bref : la roue reste ouverte
-    if(mode==='tap'&&Math.hypot(x-cx,y-cy)<R2+50&&y<cy+30){setHi(-1);return;}   // relâché dans la roue sans canette : on reste
-    close();}
-  function onDown(e){if(!open||mode!=='tap')return;e.preventDefault();e.stopPropagation();pid=e.pointerId;t0=performance.now();const[x,y]=rel(e);lastXY=[x,y];setHi(nearest(x,y));}
-  function show(m,e){if(!canControl()||open)return;SFX.init();if(G.tf)G.tf.panel=true;open=true;mode=m;hi=-2;el.hidden=false;build();setHi(-1);G.panel=true;G.aim.drag=null;ptr.mode=null;
-    pid=e?e.pointerId:null;t0=performance.now();lastXY=e?rel(e):null;SFX.select();
+  // la roue entoure le client actif (le client reste visible au centre)
+  function build(){const c=G.active,t=c.team,A=appWH(),W=avail(),n=Math.max(1,W.length),cs=charScreen(c);
+    R=Math.max(62,n*58/(2*Math.PI));R=Math.min(R,Math.max(48,Math.min(A.height/2-34,A.width/2-34)));
+    cx=Math.max(R+32,Math.min(A.width-R-32,cs.x));cy=Math.max(R+32,Math.min(A.height-R-32,cs.y));
+    L=W.map((w,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return{w,x:cx+R*Math.cos(a),y:cy+R*Math.sin(a)};});
+    items.innerHTML=L.map(o=>{const live=t.shake&&t.shake.live&&t.shake.k===o.w.k;return`<div class="whi${t.weapon===o.w.k?' cur':''}${usable(o.w)?'':' off'}${live?' shk':''}" style="left:${o.x}px;top:${o.y}px"><img src="${wIcon(o.w)}" alt=""><i>${qty(t,o.w)}</i>${live?'<u>×2</u>':''}</div>`;}).join('');
+    const rg=$('whRing');rg.style.left=cx+'px';rg.style.top=cy+'px';rg.style.setProperty('--r',(R+34)+'px');}
+  // explication : tout de suite, pour la canette touchée ou survolée (sinon la canette en main)
+  function info(){const t=G.active.team,o=L[hi],w=o?o.w:WK[t.weapon],A=appWH();if(!w){tip.hidden=true;return;}
+    const ok=usable(w),act=!o?(mode==='drag'?'Glisse vers une canette, relâche pour la choisir':ms?'Survole une canette pour voir son effet':'Touche une canette pour voir son effet'):!ok?(w.equip&&G.active.glider?'Déjà équipé':'Plus en stock'):mode==='drag'?'Relâche pour la choisir':ms?'Clique pour la choisir':'Touche-la encore pour la choisir';
+    const sk=t.shake&&t.shake.live&&t.shake.k===w.k;tip.innerHTML=`<small>${o?'':'En main'}</small><b>${escH(wName(w))} <em>${qty(t,w)}</em></b>${sk?'<span class="shk">Secouée : rayon ×2 ce tour</span>':''}<span>Dégâts ${escH(w.dtxt)}</span><p>${escH(w.eff)}</p><i class="${o&&ok?'go':''}">${act}</i>`;tip.hidden=false;
+    const gap=R+38,rw=A.width-8-(cx+gap),lw=cx-gap-8,sw=Math.max(rw,lw);tip.style.width=sw>=190?Math.min(270,sw)+'px':'';
+    const tw=tip.offsetWidth,th=tip.offsetHeight;let x,y;
+    if(sw>=190){x=rw>=lw?cx+gap:cx-gap-tw;y=cy-th/2;}else{x=cx-tw/2;y=cy-gap-th>=8?cy-gap-th:cy+gap;}
+    tip.style.left=Math.max(8,Math.min(A.width-tw-8,x))+'px';tip.style.top=Math.max(8,Math.min(A.height-th-8,y))+'px';}
+  function setHi(i,force){if(i===hi&&!force)return;hi=i;[...items.children].forEach((d,k)=>d.classList.toggle('hi',k===i));if(i>=0&&SFX.tick)SFX.tick();info();}
+  function nearest(x,y){let b=-1,bd=38;L.forEach((o,i)=>{const d=Math.hypot(o.x-x,o.y-y);if(d<bd){bd=d;b=i;}});return b;}
+  function rel(e){const p=toLocal(e);if(ROT)return[p.x,p.y];const A=app.getBoundingClientRect();return[p.x-A.left,p.y-A.top];}
+  function onMove(e){if(!open)return;if(e.pointerType)ms=e.pointerType==='mouse';if(pid!==null?e.pointerId!==pid:(e.pointerType!=='mouse'||mode!=='tap'))return;const[x,y]=rel(e),i=nearest(x,y);if(i>=0||pid!==null)setHi(i);}
+  function choose(i){const w=L[i]&&L[i].w;if(!w||!usable(w))return false;close();pickW(w.k);return true;}
+  function onUp(e){if(!open||(pid!==null&&e.pointerId!==pid))return;const wasPid=pid!==null;pid=null;if(!wasPid)return;const[x,y]=rel(e),i=nearest(x,y);
+    if(mode==='drag'){if(i>=0){if(!choose(i))setHi(i,true);if(open)mode='tap';info();return;}
+      if(performance.now()-t0<300){mode='tap';setHi(-1,true);return;}   // toucher bref sur le bouton : la roue reste ouverte
+      close();return;}
+    // roue ouverte : 1er toucher sur une canette = explication, 2e toucher sur la même = choix (à la souris, le survol tient lieu de 1er toucher)
+    if(i>=0){if(i===hiDown)choose(i);else setHi(i,true);return;}
+    if(Math.hypot(x-cx,y-cy)>R+44)close();}
+  function onDown(e){if(!open||mode!=='tap')return;ms=e.pointerType==='mouse';e.preventDefault();e.stopPropagation();pid=e.pointerId;t0=performance.now();hiDown=hi;const[x,y]=rel(e),i=nearest(x,y);if(i>=0&&e.pointerType!=='mouse'&&i!==hi)hiDown=-9;}
+  function show(m,e){if(!canControl()||open)return;ms=!!(e&&e.pointerType==='mouse');SFX.init();if(G.tf)G.tf.panel=true;open=true;mode=m;hi=-2;el.hidden=false;G.panel=true;G.aim.drag=null;ptr.mode=null;build();setHi(-1,true);
+    pid=e?e.pointerId:null;t0=performance.now();SFX.select();
     clearInterval(watch);watch=setInterval(()=>{if(!canControl())close();},200);}
-  function close(){if(!open)return;open=false;el.hidden=true;tip.hidden=true;clearTimeout(hold);clearInterval(watch);pid=null;if(G)G.panel=false;}
-  addEventListener('pointermove',onMove,true);addEventListener('pointerup',onUp,true);addEventListener('pointercancel',e=>{if(open&&e.pointerId===pid){pid=null;if(mode==='drag')mode='tap';setHi(-1);}},true);
+  function close(){if(!open)return;open=false;el.hidden=true;tip.hidden=true;clearInterval(watch);pid=null;if(G)G.panel=false;}
+  addEventListener('pointermove',onMove,true);addEventListener('pointerup',onUp,true);addEventListener('pointercancel',e=>{if(open&&e.pointerId===pid){pid=null;mode='tap';info();}},true);
   el.addEventListener('pointerdown',onDown);
   $('wbtn').addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();show('drag',e);});
   $('wbtn').addEventListener('click',e=>{if(e.detail===0&&!open)show('tap',null);});
@@ -4125,10 +4170,10 @@ const Pick=(()=>{let el=null,bg=null,from=null,cb=null;
     bg.addEventListener('pointerdown',e=>{e.preventDefault();close();});
     el.addEventListener('click',e=>{const b=e.target.closest('.pki');if(!b)return;const f=cb,v=b.dataset.v;close();if(f)f(v);});}
   function close(){if(!el||el.hidden)return;el.hidden=true;bg.hidden=true;if(from)from.classList.remove('popen');from=null;cb=null;}
-  function place(a){const R=app.getBoundingClientRect(),r=a.getBoundingClientRect(),pz=parseFloat(getComputedStyle(el).getPropertyValue('--pz'))||1,w=Math.min(R.width-16,Math.max(r.width,262*pz));el.style.width=w+'px';el.style.maxHeight='none';
-    const h=el.offsetHeight,below=R.bottom-r.bottom-14,above=r.top-R.top-14,dn=below>=Math.min(h,220)||below>=above,mh=Math.max(120,dn?below:above),hh=Math.min(h,mh);
-    el.style.maxHeight=mh+'px';el.style.top=(dn?r.bottom-R.top+10:r.top-R.top-10-hh)+'px';el.classList.toggle('up',!dn);
-    const left=Math.max(8,Math.min(R.width-w-8,r.left-R.left+r.width/2-w/2));el.style.left=left+'px';el.style.setProperty('--ax',Math.max(18,Math.min(w-18,r.left-R.left+r.width/2-left))+'px');}
+  function place(a){const R=appWH(),r=lRect(a),pz=parseFloat(getComputedStyle(el).getPropertyValue('--pz'))||1,w=Math.min(R.width-16,Math.max(r.width,262*pz));el.style.width=w+'px';el.style.maxHeight='none';
+    const h=el.offsetHeight,below=R.height-r.bottom-14,above=r.top-14,dn=below>=Math.min(h,220)||below>=above,mh=Math.max(80,Math.min(R.height-16,dn?below:above)),hh=Math.min(h,mh);
+    el.style.maxHeight=mh+'px';el.style.top=Math.max(8,Math.min(R.height-8-hh,dn?r.bottom+10:r.top-10-hh))+'px';el.classList.toggle('up',!dn);
+    const left=Math.max(8,Math.min(R.width-w-8,r.left+r.width/2-w/2));el.style.left=left+'px';el.style.setProperty('--ax',Math.max(18,Math.min(w-18,r.left+r.width/2-left))+'px');}
   function open(a,items,cur,f){init();close();from=a;cb=f;a.classList.add('popen');
     el.innerHTML=items.map(it=>`<button type="button" class="pki${it.v===cur?' on':''}" role="option" aria-selected="${it.v===cur}" data-v="${escH(it.v)}"><b>${escH(it.l)}</b>${it.d?`<small>${escH(it.d)}</small>`:''}</button>`).join('');
     bg.hidden=false;el.hidden=false;place(a);const on=el.querySelector('.on');if(on&&on.offsetTop+on.offsetHeight>el.clientHeight)el.scrollTop=on.offsetTop-8;}
@@ -6045,12 +6090,12 @@ const CHAPS=[{id:1,r:'I',t:'Le premier brassin'},{id:2,r:'II',t:'Une tournée de
 const STORY_TUTO=[
   {g:'Déplacement',t:'Se déplacer',d:'Ton verre actif est celui qui a le cercle pointillé. Marche avec le joystick en bas à gauche (ou les flèches ← →).',ok:()=>G.tf.walk},
   {g:'Saut',t:'Sauter',d:'Le bouton Saut (ou ↑) fait sauter ton verre, en diagonale si le joystick est penché.',ok:()=>G.tf.jump},
-  {g:'Choisir une canette',t:'Choisir une canette',d:'Maintiens le bouton canette en bas à droite : la roue des canettes s’ouvre. Glisse le doigt vers une canette et relâche pour la choisir ; doigt immobile, son effet s’affiche. Pour l’instant, tu n’as que la Swaf, illimitée.',ok:()=>G.tf.panel},
+  {g:'Choisir une canette',t:'Choisir une canette',d:'Touche « Changer » sur le bouton canette en bas à droite : la roue des canettes s’ouvre autour de ton verre. Touche une canette pour lire son effet, touche-la encore pour la choisir. Pour l’instant, tu n’as que la Swaf, illimitée.',ok:()=>G.tf.panel},
   {g:'Secouer une canette',t:'Secouer une canette',d:'Le bouton « Secouer » (ou S) secoue la canette choisie, Swaf comprise : ton tour se termine et, au prochain tour de ton équipe, son rayon est doublé. Touche « Suivant » pour continuer sans secouer.',ok:()=>G.tf.shake},
   {g:'Explorer la carte',t:'Explorer la carte',d:'Glisse ailleurs sur la carte pour l’explorer, pince ou écarte deux doigts pour zoomer. « Recentrer » ramène sur ton verre.',ok:()=>G.tf.cam},
   {g:'Premier tir',t:'Viser et tirer',d:'Attrape ton verre, tire-le en arrière comme un lance-pierre, puis relâche. Ramène le doigt au centre (croix rouge) pour annuler.',ok:()=>G.tf.fire},
   {t:'Ivresse',d:'Chaque bière reçue en coup direct (sauf la Placebo, sans alcool) et chaque passage au bar rendent ton verre plus ivre : sa visée vacille et ses tirs deviennent moins précis, jusqu’à la fin du combat. Désactivable dans « Options de partie ».',skip:()=>!ivreOn()},
-  {t:'Bien joué !',d:'Les verres de ton équipe jouent chacun leur tour, puis les adversaires. Tout est détaillé dans « Commandes et règles ».',last:true}];
+  {t:'Bien joué !',d:'Les équipes jouent à tour de rôle : un de tes verres, puis un adversaire, puis ton verre suivant, et ainsi de suite. Tout est détaillé dans « Commandes et règles ».',last:true}];
 const STORY_FUT={g:'Premier fût récupéré',t:'Fût',d:'Marche sur un fût pour le ramasser : il s’ajoute à ta roue de canettes. Lance-le comme une canette : il rebondit, écrase ce qu’il touche et éclate en mousse.',last:true,btn:'Compris'};
 // conseils affichés au début du combat de certains chapitres (règle du chapitre)
 const STORY_RULE={
