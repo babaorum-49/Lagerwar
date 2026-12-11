@@ -13,7 +13,7 @@
 <script>(function(){
   if(!('serviceWorker' in navigator))return;
   if(location.protocol!=='https:'&&location.hostname!=='localhost')return;
-  var BUILD='51c2e891869e';
+  var BUILD='f3ab61786038';
   // une partie est en cours tant que le jeu affiche l'écran de jeu : on ne recharge jamais pendant une partie
   function playing(){var a=document.getElementById('app');return !!(a&&a.classList.contains('play'));}
   // un seul rechargement par nouvelle version et par session : pas de boucle même si le serveur tarde à se mettre à jour
@@ -3979,7 +3979,9 @@ addEventListener('keydown',()=>SFX.init(),{once:true});
 // ================== MENU ==================
 const CFG_KEY='bataille-lavaux-cfg-v1',PREF_KEY='gabswar-prefs-v1';
 const TIME_INF=999;
-const STORY_SKIP=true;   // option de test et de débogage : passer les combats et mini-jeux du mode histoire (mettre false pour la retirer)
+// version de test (true) ou version publiée (false) : la version GitHub Pages est construite avec false
+const DEV=false;
+const STORY_SKIP=DEV;   // test : passer les combats et mini-jeux du mode histoire
 let cfg={teams:[{name:'',type:'human'},{name:'',type:'bon'},{name:'',type:'off'},{name:'',type:'off'}],per:3,time:30,wind:true,hp:25,size:'manager',tod:'soir',seasons:true,relief:'vallonne',mode:'classique',hold:7,sudden:true,pick:'oui',vib:true,talk:true,br:{human:2,noob:0,bon:2,geek:0}};
 try{const s=JSON.parse(localStorage.getItem(CFG_KEY)||'null');if(s&&Array.isArray(s.teams)&&s.teams.length>=4){while(s.teams.length<TEAM_COL.length)s.teams.push({name:'',type:'off'});s.teams.length=TEAM_COL.length;cfg=Object.assign(cfg,s);}}catch(_){}
 cfg.teams.forEach(t=>{if(!TYPES.includes(t.type))t.type='off';if(!SHAPES[t.shape])t.shape='verre';});
@@ -6475,7 +6477,8 @@ const Story=(()=>{const KEY='gabswar-histoire';let D=null;
   const sec=(id,name)=>{const c=data()[String(id)];return c&&c.sec[name];};
   const chap=n=>CHAPS.find(c=>c.id===n)||({'6o':{id:'6o',r:'VI',t:'Le brassage de survie'},'epi0':{id:'epi0',r:'Épilogue',t:'Holy Beer'},'epiv':{id:'epiv',r:'Épilogue',t:'Holy Beer'}})[n],vo=s=>({ls:chap(s.n).r==='Épilogue'?'ÉPILOGUE':'CHAPITRE '+chap(s.n).r,lb:s.ch.loc});
   // ---- menu des chapitres ----
-  function open(){const P=load(),el=$('stGrid'),J=P.jazz||{},TEST=true;$('stName').value=P.name||'';genUI();
+  function open(){const P=load(),el=$('stGrid'),J=P.jazz||{},TEST=DEV;   // test : tous les chapitres et bonus ouverts
+$('stName').value=P.name||'';genUI();
     const tile=(c,i)=>{const prev=TEST||i===0||(P.done||{})[CHAPS[i-1].id],done=(P.done||{})[c.id],ok=ready(c.id)&&(prev||done),tag=(data()[String(c.id)]||{}).tag||'',epi=c.r==='Épilogue';
       const st=done?'<em class="ok">Terminé</em>':!ready(c.id)?'<em>Bientôt</em>':!prev?'<em>Verrouillé</em>':'<em class="go">Jouer</em>';
       return`<button type="button" class="stile${ok?'':' lock'}" data-id="${c.id}"${ok?'':' disabled'}><span class="sn"><small>${epi?'Fin':'Chapitre'}</small><b>${epi?'Épi.':c.r}</b></span><span class="stx"><b>${escH(c.t)}</b><i>${escH(tag)}</i></span>${st}${(P.flaw||{})[c.id]?'<span class="fl" title="Sans perdre de héros">★</span>':''}</button>`;};
