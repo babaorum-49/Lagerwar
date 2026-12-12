@@ -13,7 +13,7 @@
 <script>(function(){
   if(!('serviceWorker' in navigator))return;
   if(location.protocol!=='https:'&&location.hostname!=='localhost')return;
-  var BUILD='43c90850e783';
+  var BUILD='be51de08994c';
   // une partie est en cours tant que le jeu affiche l'écran de jeu : on ne recharge jamais pendant une partie
   function playing(){var a=document.getElementById('app');return !!(a&&a.classList.contains('play'));}
   // un seul rechargement par nouvelle version et par session : pas de boucle même si le serveur tarde à se mettre à jour
@@ -1966,7 +1966,8 @@ function initAmmo(k=1){const a={};for(const w of WEAPONS)a[w.k]=(w.bottle||w.mel
 let GENSTORY=null;
 function newGame(cfg){
   const rng=mulberry32(cfg&&cfg.seed!=null?cfg.seed:(Math.random()*2**31)|0);GENSTORY=cfg&&cfg.story!=null?cfg.story:null;BREW=!!(cfg&&cfg.brew);BREWL=!!(cfg&&cfg.brewL);NOLAKE=!!(cfg&&cfg.noLake);FORT=!!(cfg&&cfg.fort);WOODK=!!(cfg&&cfg.woodKeg);SPR.icon.fut=iconURL(WOODK?SPR.woodKeg:SPR.keg);setFutK(cfg&&cfg.futK||1);app.classList.remove('nogr','cine');
-  WW=cfg?Math.round((SIZES[(cfg.mode==='roi'||(cfg.mode==='br'&&brTotal(cfg)>6))&&cfg.size==='proletaire'?'manager':cfg.size]||SIZES.manager).w*(cfg.wk||1)):1100; // wk : largeur réduite pour un chapitre (épilogue : ×0,7)MAXHP=cfg?clamp(cfg.hp||25,25,100):25;
+  WW=cfg?Math.round((SIZES[(cfg.mode==='roi'||(cfg.mode==='br'&&brTotal(cfg)>6))&&cfg.size==='proletaire'?'manager':cfg.size]||SIZES.manager).w*(cfg.wk||1)):1100; /* wk : largeur réduite pour un chapitre (épilogue : ×0,7) */
+  MAXHP=cfg?clamp(cfg.hp||25,25,100):25;
   TODC=TOD[(cfg&&cfg.tod)||menuTod]||TOD.jour;
   WATER=WATER0; // niveau de référence fixe : le terrain ne dépend jamais de la partie précédente
   T=genWorld(rng,cfg&&cfg.mode==='roi'?'roi':cfg&&cfg.mode==='entrainement'?'tir':(cfg&&cfg.relief)||'vallonne');BGL=genLayers(rng);clouds=genClouds(rng);if(T.bar)T.bar.n0=barCount(T.bar);
