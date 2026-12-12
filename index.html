@@ -13,7 +13,7 @@
 <script>(function(){
   if(!('serviceWorker' in navigator))return;
   if(location.protocol!=='https:'&&location.hostname!=='localhost')return;
-  var BUILD='2a8113c914b8';
+  var BUILD='4754c6ccd030';
   // une partie est en cours tant que le jeu affiche l'écran de jeu : on ne recharge jamais pendant une partie
   function playing(){var a=document.getElementById('app');return !!(a&&a.classList.contains('play'));}
   // un seul rechargement par nouvelle version et par session : pas de boucle même si le serveur tarde à se mettre à jour
@@ -5185,10 +5185,10 @@ const Mini=(()=>{
     if(story){if(!bgBr)bgBr=brewBg();if(!ZEPI)ZEPI=zepSprites().r;g.spawnT=1.2;}else if(!bgN)bgN=ninjaBg();Music.hold=true;}
   // ch.VI : la difficulté monte jusqu'à 30 s de la fin, reste stable, puis ne remonte qu'un peu sur les 10 dernières secondes
   function njTe(c){const L=(c.story&&c.story.len)||75,t=c.time,a=L-30,b=L-10;return t<=a?t:t<=b?a:a+(t-b)*.8;}
-  function ninjaSpawn(){const c=g,st=!!c.story,te=st?njTe(c):0,lv=st?te*.75:c.score,n=1+Math.floor(Math.random()*Math.min(st?4:5,1+lv/(st?13:12)));if(st)for(let i=0;i<n;i++)setTimeout(hiHi,i*120);
+  function ninjaSpawn(){const c=g,st=!!c.story,dk=(st&&c.story.dk)||{iv:1,cap:4,g:1},te=st?njTe(c):0,lv=st?te*.75*dk.g:c.score,n=1+Math.floor(Math.random()*Math.min(st?dk.cap:5,1+lv/(st?13:12)));if(st)for(let i=0;i<n;i++)setTimeout(hiHi,i*120);
     for(let i=0;i<n;i++){const r=Math.random(),k=st?'zep':r<Math.min(.2,.06+lv*.004)?'noire':r>.965?'gold':PK(CANK),px=R(50,270);
       c.cans.push({k,x:px,y:H+16,vx:(160-px)*R(.15,.45)+R(-20,20),vy:-R(250,300),rot:R(0,6),spin:R(-6,6),cut:false,up:true,delay:i*R(.05,.25)});}
-    c.spawnT=(st?Math.max(.75,1.55-te*.0135):Math.max(.55,1.5-lv*.02))*R(.8,1.2);}
+    c.spawnT=(st?Math.max(.75,1.55-te*.0135)*dk.iv:Math.max(.55,1.5-lv*.02))*R(.8,1.2);}
   function canImg(k){return k==='zep'?ZEPI:k==='gold'?GOLD_CAN:SPR.can[k];}
   function deflateSnd(){const ac=A();if(!ac||!SFX.on)return;const t=ac.currentTime,o=ac.createOscillator(),f=ac.createBiquadFilter(),tg=ac.createGain(),g2=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();
     o.type='sawtooth';o.frequency.setValueAtTime(R(520,720),t);o.frequency.exponentialRampToValueAtTime(R(80,110),t+.6);f.type='lowpass';f.frequency.value=1900;
@@ -6925,9 +6925,11 @@ $('stName').value=P.name||'';genUI();diffUI();
     n.acc+=WALK*dt*(1-.1*w*Math.abs(Math.sin(n.t*3.1)));
     while(n.acc>=1){n.acc-=1;if(!stepPixel(v,d2)){if(d2===dir){v.vy=-140;v.vx=dir*60;v.air=true;v.jumping=true;}n.acc=0;break;}if(v.air)break;}}
   // chapitre VI : le mini-jeu « Cut-ties » dans la salle de brassage
+  // ch. VI selon la difficulté : iv = intervalle entre deux envols (×), cap = zeppelins max par envol, g = vitesse de montée des groupes (×) ; Bière de garde = réglage d'origine
+  const MINI_DIFF={mout:{iv:1.5,cap:2,g:.5},biere:{iv:1.2,cap:3,g:.75},garde:{iv:1,cap:4,g:1},tintin:{iv:.8,cap:5,g:1.3}};
   function runMini(s){const M=s.ch.mini,S=sec(s.n,M.sect),L=(S?S.items:[]).filter(it=>it.k==='say'),hn=heroName();G.state='story';cam.free=false;
     const barks=L.map((it,i)=>{const sp=speaker(it.who);return{at:M.at[i]!=null?M.at[i]:4+i*6,name:sp.name,col:sp.col,img:sp.img||zepSprites().r,t:hn!=='Le Bleu'?it.t.replace(/Le Bleu/g,hn):it.t};});
-    Mini.open('ninja',null,{story:{title:M.title,desc:M.desc,len:M.len,barks,song:'push',
+    Mini.open('ninja',null,{story:{title:M.title,desc:M.desc,len:M.len,barks,song:'push',dk:MINI_DIFF[diff()]||MINI_DIFF.garde,
       done:(win,c)=>{if(!G||G.story!==s)return;if(c.lives<3)s.lost=true;G.state='story';finish({team:G.teams[win?0:1]});},
       quit:()=>{if(G&&G.story===s){toMenu();open();}}}});}
   // dialogue d'un groupe de répliques (tuto, événements)
@@ -6973,7 +6975,7 @@ $('stName').value=P.name||'';genUI();diffUI();
   $('seNext').addEventListener('click',()=>{const id=$('seNext').dataset.id;if(id)start(+id||id);});
   $('seAgain').addEventListener('click',()=>{if(bEnd){const id=bEnd;bEnd=null;start(id);return;}if(pEnd){const n=pEnd;pEnd=null;start(n);return;}if(G&&G.story)start(G.story.n);});
   $('seMenu').addEventListener('click',()=>{$('stEnd').hidden=true;toMenu();open();});
-  // ---- difficulté de l'histoire (les quêtes bonus et mini-jeux n'en dépendent pas)
+  // ---- difficulté de l'histoire (les quêtes bonus et le menu Mini-jeux n'en dépendent pas ; le mini-jeu du ch. VI oui, voir MINI_DIFF)
   // Sans alcool (clé mout) : ch. I-III sous Noob, IV-VIII Noob, ensuite Bon vivant · Bière légère (clé biere) : réglages d'origine · Bière de garde : I-II Noob, III-VI Bon vivant, ensuite Beer Geek
   // Tintin (débloqué en terminant l'épilogue) : toutes les IA Beer Geek, ennemis +50 % PV, progression à part (P.tdone) ; le finir donne le trophée Milou
   const LVS=['mout','noob','bon','geek'],DIFFS=['mout','biere','garde','tintin'];
