@@ -2,41 +2,6 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" href="icon-192.png">
-<meta name="theme-color" content="#231b17">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Gab's war">
-<script>(function(){
-  if(!('serviceWorker' in navigator))return;
-  if(location.protocol!=='https:'&&location.hostname!=='localhost')return;
-  var BUILD='4754c6ccd030';
-  // une partie est en cours tant que le jeu affiche l'écran de jeu : on ne recharge jamais pendant une partie
-  function playing(){var a=document.getElementById('app');return !!(a&&a.classList.contains('play'));}
-  // un seul rechargement par nouvelle version et par session : pas de boucle même si le serveur tarde à se mettre à jour
-  function reloadOnce(tag){try{if(sessionStorage.getItem('gabswar-reload')===tag)return;sessionStorage.setItem('gabswar-reload',tag);}catch(e){return;}location.reload();}
-  // jeu resté ouvert en arrière-plan (appli installée) : vérifie s'il existe une version plus récente en ligne
-  function check(){
-    if(!navigator.onLine||playing())return;
-    // lit seulement le début de index.html en ligne (sans cache) pour y trouver son numéro de version
-    fetch('index.html?v='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-8191'}}).then(function(r){return r.ok?r.text():'';})
-      .then(function(t){var m=/var BUILD='([^']+)'/.exec(t);if(m&&m[1]!==BUILD&&!playing())reloadOnce(m[1]);}).catch(function(){});
-  }
-  addEventListener('load',function(){
-    var hadController=!!navigator.serviceWorker.controller;
-    navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){
-      document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){reg.update().catch(function(){});check();}});
-      addEventListener('online',check);
-    }).catch(function(){});
-    // nouveau service worker actif : la page est rechargée seulement si aucune partie n'est en cours
-    navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadController&&!playing())reloadOnce('sw-'+BUILD);});
-    setTimeout(check,4000);
-  });
-})();
-</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>
 (function(){var shown=false;
@@ -3115,7 +3080,9 @@ function giantInit(gx,gy,f){giantPrep();const g=G.giant={x:gx,y:gy,f,off:GR.ry*2
   hand:{x:0,y:0,k:'grip'},rise:null,sink:null,act:null,q:[],bar:{st:'held',sw:0,sv:0,x:0,y:0,k:1},zT:0,headPose:false};
   const R=giantRidge(g);g.ridge=R;g.peak=R.peak;g.hand.x=g.peak.x;g.hand.y=g.peak.y+220;return g;}
 function giantFist(){const g=G.giant,R=g.ridge,x=g.x-g.f*GR.rx*1.62;return{x,y:(R&&R.crest?R.crest(x)-GR.rx*.1:g.y-GR.ry*.38)+g.offA};}
-function giantBarrelPos(){const g=G.giant,b=g.bar,F=giantFist(),ox=-g.f*GR.rx*.12,oy=GR.ry*.62,c=Math.cos(b.sw),s=Math.sin(b.sw);return{x:F.x+ox*c-oy*s,y:F.y+GR.rx*.12+ox*s+oy*c};}
+// main de pierre qui tient les cordes (même dessin que la main libre, posée sur la crête)
+function giantBarHand(){const F=giantFist();return{x:F.x,y:F.y+GR.rx*.1+.4};}
+function giantBarrelPos(){const g=G.giant,b=g.bar,F=giantFist(),ox=-g.f*GR.rx*.12,oy=GR.ry*.62+22,c=Math.cos(b.sw),s=Math.sin(b.sw);return{x:F.x+ox*c-oy*s,y:F.y+GR.rx*.12+ox*s+oy*c};}
 function giantTalk(d){if(G.giant)G.giant.talk=Math.max(G.giant.talk,G.time+(d||2.2));}
 function giantPseudo(){const g=G.giant;return{get x(){return g.x;},get y(){return g.y+g.off-GR.ry*.92+MID+26;},team:{ui:'#5a4c6c'},dead:false,hidden:false};}
 function giantSay(txt,d){const g=G.giant;if(!g||!txt)return;G.say={c:giantPseudo(),txt,until:performance.now()+(d||2900),keep:true};hudPrev.say=null;giantTalk(2);}
@@ -3139,7 +3106,7 @@ function giantTick(dt){const g=G.giant;if(!g)return;if(!GV.ready)giantPrepStep(6
   const z=G.zep;if(z&&z.barrel&&b.st==='held'){z.x=b.x;z.y=b.y;if(z.flash>.25&&!z._kick){z._kick=1;b.sv+=(Math.random()<.5?-1:1)*.9;}if(z.flash<=0)z._kick=0;}
   if(g.sleep&&!g.hidden){g.zT-=dt;if(g.zT<=0){g.zT=1.1;addText(g.x+g.f*GR.rx*.4,g.y+g.off-GR.ry*.8,'Z','#e8e0f4');}}
   if(g.q.length&&(!G.say||performance.now()>G.say.until-200)&&G.time>=g.q[0].at){const it=g.q.shift();if(it.c&&!it.c.dead&&!it.c.hidden){G.say={c:it.c,txt:it.t,until:performance.now()+2600};hudPrev.say=null;}}
-  for(const c of G.chars)if(c.vine){if(c.dead||c.st.lent<=0)c.vine=null;else c.vine.t+=dt;}}
+  for(const c of G.chars)if(c.vine){if(c.dead||(c.vine.t>1.2&&!(c.st.lent>0)))c.vine=null;else c.vine.t+=dt;}}
 // ---- rendu (fond : derrière le terrain jouable) ----
 // couleur des yeux selon l'attaque (contour, iris, reflet)
 const GEYE={stone:['#5a5a64','#c8c8d4','#ffffff'],red:['#a8101a','#ff3a2a','#ffd0b0'],gold:['#b08a00','#ffe040','#ffffff'],green:['#2a6a1a','#6fd04a','#e4ffd0']};
@@ -3149,7 +3116,6 @@ function giantDrawBarrel(q,x,y,rot,sc,flip,flash){const im=GV.barrel;if(!im)retu
 function drawGiantBg(q,X,Y){const g=G&&G.giant;if(!g)return;const ox=BGM-X,oy=BGM-Y,R=g.ridge,rx=GR.rx,ry=GR.ry,f=g.f;q.imageSmoothingEnabled=false;
   const b=g.bar,elbow=s=>({x:g.x+s*f*rx*1.5+ox,y:R.wallBase+ry*.4+oy}),punch=false,hl=!!(R&&g.hand.y>R.wallY(g.hand.x)+6),hpl=!!(R&&g.headPose&&g.y+g.off-ry*.3>R.wallY(g.x-f*rx*.86)+6);
   // le grand tonneau tombé entre les montagnes
-  if(b.st==='landed'||(b.st==='fall'&&b.k>2))giantDrawBarrel(q,b.x+ox,b.y+oy,b.rot||0,b.k,f<0,0);
   if(!g.hidden&&GV.ready){const bob=Math.round(Math.sin(g.t*1.3)*1.2)+(G.time<g.talk?Math.round(Math.abs(Math.sin(g.t*9))):0),hx=Math.round(g.x+ox),hy=Math.round(g.y+g.off+oy)+bob;
     q.save();q.translate(hx,hy);if(f<0)q.scale(-1,1);q.drawImage(GV.head,-GR.cx,-GR.cy);q.restore();
     // yeux en fente qui luisent ; fermés quand il dort ou cligne ; plus rouges dans l'action
@@ -3161,22 +3127,25 @@ function drawGiantBg(q,X,Y){const g=G&&G.giant;if(!g)return;const ox=BGM-X,oy=BG
     if(!punch)giantDrawArm(q,elbow(1).x,elbow(1).y,g.hand.x+ox,g.hand.y+oy);
     if(g.headPose){const E=elbow(-1),hp={x:g.x-f*rx*.86+ox,y:g.y+g.off-ry*.3+oy};giantDrawArm(q,E.x,E.y,hp.x,hp.y);if(hpl)giantDrawHand(q,'open',hp.x,hp.y,f>0);}
     // bras qui tient le tonneau : derrière la montagne (le poing aussi tant qu'il remonte)
-    if(!g.headPose&&GV.armUp){const A=GV.armUp,F=giantFist();q.save();q.translate(Math.round(F.x+ox),Math.round(F.y+oy));if(f<0)q.scale(-1,1);q.drawImage(A.c,-A.fx,-A.fy);q.restore();}
+    if(!g.headPose&&GV.armUp){const A=GV.armUp,F=giantFist(),cut=Math.round(A.fy+rx*.2);q.save();q.translate(Math.round(F.x+ox),Math.round(F.y+oy));if(f<0)q.scale(-1,1);q.drawImage(A.c,0,cut,A.c.width,A.c.height-cut,-A.fx,cut-A.fy,A.c.width,A.c.height-cut);q.restore();
+      if(g.offA>=3){const P=giantBarHand();giantDrawHand(q,'grip',P.x+ox,P.y+oy,f>0);}}
     // main libre derrière la crête tant qu'elle est en dessous (quand il se lève)
     if(hl&&!punch)giantDrawHand(q,g.hand.k,g.hand.x+ox,g.hand.y+oy,f<0);}
   // la montagne devant le bas du visage et devant les bras
   if(R)q.drawImage(R.c,Math.round(R.x0+ox),Math.round(R.top+oy));
   if(!g.hidden&&GV.ready){
     // le poing posé sur la crête passe devant ; le tonneau pend devant la montagne, suspendu par deux cordes
-    if(!g.headPose&&GV.armUp&&g.offA<3){const A=GV.armUp,F=giantFist(),ch=Math.round(A.fy+rx*.13);q.save();q.translate(Math.round(F.x+ox),Math.round(F.y+oy));if(f<0)q.scale(-1,1);q.drawImage(A.c,0,0,A.c.width,ch,-A.fx,-A.fy,A.c.width,ch);q.restore();}
+    if(!g.headPose&&GV.armUp&&g.offA<3){const P=giantBarHand();giantDrawHand(q,'grip',P.x+ox,P.y+oy,f>0);}
     if(b.st==='held'&&!g.headPose){const F=giantFist(),bx=b.x+ox,by=b.y+oy,im=GV.barrel,ang=.12*f+b.sw;
-      for(const[sx,ex]of[[-3,-.55],[3,.5]]){const ax=F.x+ox+sx*f,ay=F.y+oy+rx*.12,c=Math.cos(ang),sn=Math.sin(ang),lx=-f*ex*im.bw,ly=-im.bh*.9,tx=bx+lx*c-ly*sn,ty=by+lx*sn+ly*c,n=Math.max(8,Math.hypot(tx-ax,ty-ay));
+      const P=giantBarHand();for(const[sx,ex]of[[-18,-.55],[8,.5]]){const ax=P.x+ox-f*sx,ay=P.y+oy+42,c=Math.cos(ang),sn=Math.sin(ang),lx=-f*ex*im.bw,ly=-im.bh*.9,tx=bx+lx*c-ly*sn,ty=by+lx*sn+ly*c,n=Math.max(8,Math.hypot(tx-ax,ty-ay));
         for(let t=0;t<=1;t+=1/n){const x=Math.round(ax+(tx-ax)*t),y=Math.round(ay+(ty-ay)*t);q.fillStyle=(t*40|0)%2?'#c8a060':'#8a6430';q.fillRect(x,y,1,1);q.fillStyle=GWOL;q.fillRect(x+1,y,1,1);}}
       giantDrawBarrel(q,bx,by,ang,1,f<0,G.zep&&G.zep.barrel?G.zep.flash:0);}
-    else if(b.st==='fall'&&b.k<=2)giantDrawBarrel(q,b.x+ox,b.y+oy,b.rot||0,b.k,f<0,0);
     // main libre devant la crête
     if(!hl&&!punch)giantDrawHand(q,g.hand.k,g.hand.x+ox,g.hand.y+oy,f<0);
-    if(g.headPose&&!hpl)giantDrawHand(q,'open',g.x-f*rx*.86+ox,g.y+g.off-ry*.3+oy,f>0);}}
+    if(g.headPose&&!hpl)giantDrawHand(q,'open',g.x-f*rx*.86+ox,g.y+g.off-ry*.3+oy,f>0);}
+  // Cinématique de victoire : le tonneau tombé ou en chute est devant les deux mains.
+  if(b.st==='landed'||b.st==='fall')giantDrawBarrel(q,b.x+ox,b.y+oy,b.rot||0,b.k,f<0,0);
+}
 // repère de cible : anneau au sol et point d'exclamation au-dessus du héros
 function giantWarn(x,y,rr,col,al){ctx.globalAlpha=al;ctx.fillStyle=col;for(let i=0;i<28;i++){const an=i/28*6.283;ctx.fillRect(Math.round(x+Math.cos(an)*rr),Math.round(y+1+Math.sin(an)*rr*.32),2,1);}
   ctx.fillStyle=INK;ctx.fillRect(x-2,y-63,5,13);ctx.fillRect(x-2,y-48,5,5);ctx.fillStyle=col;ctx.fillRect(x-1,y-62,3,11);ctx.fillRect(x-1,y-47,3,3);ctx.globalAlpha=1;}
@@ -3203,16 +3172,37 @@ function drawGiantFg(X,Y){const g=G&&G.giant;if(!g)return;ctx.imageSmoothingEnab
     if(a.k==='poing2'&&a.fy!=null&&GV.ready){const fx=Math.round(a.fx-X),fy=Math.round(a.fy-Y);
       if(a.t>.95&&a.t<1.2){ctx.globalAlpha=.55;ctx.fillStyle='#fff3e0';for(let i=-3;i<=3;i++)ctx.fillRect(fx+i*22,fy-260-Math.abs(i)*20,2,150);ctx.globalAlpha=1;}
       // grand poing au bout du bras (×2,4) : jointures au point d'impact, bras arrêté dans le poignet
-      const S=2.4;ctx.save();ctx.translate(fx,fy);ctx.scale(S,S);giantDrawArm(ctx,0,-21-600/S,0,-21-24);giantDrawHand(ctx,'fist',0,-21,g.f<0);ctx.restore();}}
-  for(const c of G.chars){if(!c.vine||c.dead||c.hidden)continue;const k=Math.min(1,c.vine.t/.6),h=Math.round(20*k),bx=Math.round(c.x-X),by=Math.round(c.y-Y);
-    for(let s=0;s<5;s++){const x0=bx-8+s*4;for(let j=0;j<h-(s%2)*3;j++){const x=Math.round(x0+Math.sin(j*.45+s*1.7+G.time*1.5)*2.2);ctx.fillStyle=j%5===0?GMOSS[4]:GMOSS[2];ctx.fillRect(x,by-j,1,1);if(j%7===4){ctx.fillStyle=GMOSS[3];ctx.fillRect(x+1,by-j,2,1);}}}
-    if(k>=1){ctx.fillStyle=GHOP[2];ctx.fillRect(bx-7,by-17,2,3);ctx.fillRect(bx+5,by-14,2,3);ctx.fillStyle=GHOP[0];ctx.fillRect(bx-7,by-15,2,1);ctx.fillRect(bx+5,by-12,2,1);}}}
+      const S=2*GPUNCH_R/giantFistW();ctx.save();ctx.translate(fx,fy);ctx.scale(S,S);giantDrawArm(ctx,0,-21-600/S,0,-21-24);giantDrawHand(ctx,'fist',0,-21,g.f<0);ctx.restore();}}}
+// lianes devant les personnages (dessinées après les corps) : halo vert, tiges épaisses cernées de noir, feuilles claires, cônes de houblon
+function drawGiantVines(X,Y){ctx.imageSmoothingEnabled=false;
+  for(const c of G.chars){if(!c.vine||c.dead||c.hidden)continue;const k=Math.min(1,c.vine.t/.6),h=Math.round(30*k),bx=Math.round(c.x-X),by=Math.round(c.y-Y);if(h<2)continue;
+    ctx.globalAlpha=.26+.08*Math.sin(G.time*4);ctx.fillStyle='#7fdc6a';ctx.beginPath();ctx.ellipse(bx,by-h/2,17,h/2+6,0,0,6.283);ctx.fill();ctx.globalAlpha=1;
+    // tiges sur les côtés, plus courtes au milieu pour laisser voir le visage
+    const ST=[[-13,1],[-9,.62],[-3,.3],[3,.32],[9,.66],[13,1]];
+    for(let pass=0;pass<2;pass++)for(let s=0;s<6;s++){const hs=Math.round(h*ST[s][1]);for(let j=0;j<hs;j++){const x=Math.round(bx+ST[s][0]+Math.sin(j*.38+s*1.7+G.time*1.6)*2.2);
+      if(!pass){ctx.fillStyle=INK;ctx.fillRect(x-1,by-j,4,1);}else{ctx.fillStyle=j%6<2?'#3f8f34':'#5fb84a';ctx.fillRect(x,by-j,2,1);if(j%6===3){const lx=x+(s%2?2:-3);ctx.fillStyle=INK;ctx.fillRect(lx-1,by-j-1,5,3);ctx.fillStyle='#9be36f';ctx.fillRect(lx,by-j,3,1);}}}}
+    if(k>=1)for(const[dx,dy]of[[-13,2],[11,5],[-9,10]]){const x=bx+dx,y=by-h+dy+3;ctx.fillStyle=INK;ctx.fillRect(x-1,y-1,5,7);ctx.fillStyle=GHOP[2];ctx.fillRect(x,y,3,5);ctx.fillStyle=GHOP[0];ctx.fillRect(x,y+1,3,1);ctx.fillRect(x,y+3,3,1);}}}
 // ---- actions du géant (une toutes les deux actions des héros) ----
 // grand coup de poing : zone d'impact 4 fois plus large qu'avant (rayon 112 au lieu de 28)
-const GPUNCH_R=112;
-function giantSmash(z){const R=z.R;for(const c of G.chars){if(c.dead||c.hidden)continue;const dx=c.x-z.x;if(Math.abs(dx)>R||c.y<z.ty-R||c.y>z.ty+R*.5)continue;
-    const f=1-Math.abs(dx)/R;hurt(c,Math.round(24*(.6+.4*f)));const kb=(140+220*f)*kbk(c),ux=Math.sign(dx)||(Math.random()<.5?-1:1);c.vx+=ux*kb*.8;c.vy-=kb*.75;c.air=true;}
-  explode(z.x,z.ty-6,34,0,{kb:0,fx:'zep'});fxExplosion(z.x,z.ty-8,64,'zep');SFX.boom(95);cam.shake=Math.max(cam.shake,18);
+const GPUNCH_R=112,GPUNCH_DMG=32,GDMG=1.3;   // dégâts du Vieux ×1,3 (rochers, lianes, poing)
+// niveau où le poing aplatit la zone : la moyenne du sol de la zone, jamais plus haut que le sol au centre (4 px dessous)
+function giantFlatY(z){const x0=Math.max(0,Math.round(z.x-z.R*.7)),x1=Math.min(WW-1,Math.round(z.x+z.R*.7));let su=0,n=0;for(let x=x0;x<=x1;x+=2){const y=topY(x);if(y<WH-2){su+=y;n++;}}
+  const c=topY(Math.round(clamp(z.x,0,WW-1)));return Math.round(Math.max(c+4,n?su/n:c+4));}
+// tout ce qui dépasse le niveau Y est écrasé : plat sur la zone, puis rampes (4 px par px) sur les côtés pour ne pas laisser de mur ni de trou piège
+function giantFlatten(z,Y){const d=T.img.data,R=z.R,inner=R*.7,SL=4,ext=Math.ceil(420/SL);let mx=WW,Mx=-1,my=WH,My=0;
+  for(let x=Math.max(0,Math.floor(z.x-inner-ext));x<=Math.min(WW-1,Math.ceil(z.x+inner+ext));x++){const ax=Math.abs(x-z.x),cut=Math.round(ax<=inner?Y:Y-(ax-inner)*SL);if(cut<=0)continue;let any=false;
+    for(let y=0;y<Math.min(WH,cut);y++){const k=y*WW+x;if(T.hard&&T.hard[k])continue;if(!T.mask[k]&&!d[k*4+3]&&!(T.plat&&T.plat[k]))continue;T.mask[k]=0;T.goo[k]=0;d[k*4+3]=0;if(T.plat)T.plat[k]=0;any=true;if(y<my)my=y;}
+    if(any){for(let y=Math.max(0,cut);y<Math.min(WH,cut+3);y++){const k=y*WW+x;if(T.mask[k]){d[k*4]*=.62;d[k*4+1]*=.57;d[k*4+2]*=.54;}}if(x<mx)mx=x;if(x>Mx)Mx=x;My=Math.max(My,cut+3);}}
+  if(Mx<mx)return;markDirty(mx-1,Math.max(0,my-1),Mx+1,My+1);
+  for(const cr of CRATES.slice())if(cr.x+cr.w>=mx&&cr.x<=Mx&&cr.y+cr.h<=My)breakCrate(cr);
+  for(const o of[...G.kegs,...(G.gifts||[]),...(G.vests||[]),...(G.apples||[])])if(o.x>=mx&&o.x<=Mx)o.air=true;
+  dropIslands((mx+Mx)/2,Y-60,Math.max(Mx-mx,120)/2+20);}
+// largeur visible du poing (pixels non transparents), pour qu'il couvre toute la zone rouge
+function giantFistW(){if(GV.fistW)return GV.fistW;const im=GV.h_fist,c=mkCanvas(im.width,im.height),q=c.getContext('2d');q.drawImage(im,0,0);const d=q.getImageData(0,0,im.width,im.height).data;let a=im.width,b=0;
+  for(let y=0;y<im.height;y++)for(let x=0;x<im.width;x++)if(d[(y*im.width+x)*4+3]>0){if(x<a)a=x;if(x>b)b=x;}return GV.fistW=Math.max(20,b-a+1);}
+function giantSmash(z,Y){const R=z.R;if(Y==null)Y=giantFlatY(z);for(const c of G.chars){if(c.dead||c.hidden)continue;const dx=c.x-z.x;if(Math.abs(dx)>R||c.y>Y+R*.5)continue;
+    const f=1-Math.abs(dx)/R;hurt(c,Math.round(GPUNCH_DMG*GDMG*(.6+.4*f)));const kb=(140+220*f)*kbk(c),ux=Math.sign(dx)||(Math.random()<.5?-1:1);c.vx+=ux*kb*.8;c.vy-=kb*.75;c.air=true;}
+  giantFlatten(z,Y);fxExplosion(z.x,Y-8,64,'zep');SFX.boom(95);cam.shake=Math.max(cam.shake,18);
   for(let q=0;q<70;q++){const x=z.x+rand(-R,R);part(x,topY(Math.round(clamp(x,0,WW-1)))-2,rand(-60,60),rand(-180,-40),rand(.6,1.3),pickR(['#d8c9ac','#b8a890','#8a7a6a']),{type:'smoke',g:-6,size:2});}}
 function giantHeroes(){return G.chars.filter(c=>!c.dead&&!c.hidden&&!giantFoe(c.team)&&!c.npc);}
 function giantMidH(){const h=giantHeroes();return h.length?{x:h.reduce((t,c)=>t+c.x,0)/h.length,y:Math.min(...h.map(c=>c.y))}:{x:G.giant.x,y:G.giant.y};}
@@ -3239,8 +3229,11 @@ function giantCrawlStep(m,dt){const g=G.giant,b=g.bar;m.t+=dt;const t=m.t,dir=Ma
   if(t>=.72){const k=Math.min(1,(t-.72)/.26),e=1-(1-k)*(1-k);g.x=m.x0+(m.xs[m.i]-m.x0)*e;g.off=Math.sin(Math.PI*k)*7;if(!m.kick){m.kick=1;b.sv+=-dir*1.1;SFX.noise(.4,160,60,{type:'lowpass',vol:.12});}
     if(k>=1){g.off=0;m.x0=g.x;m.i++;m.t=0;m.placed=0;m.kick=0;if(m.i>=m.xs.length)return true;}}
   return false;}
-function giantGolemSpot(){const h=giantHeroes(),m=G.story||!h.length?giantMidH():(o=>({x:o.x,y:o.y}))(pickR(h)),cand=[];for(let x=Math.round(m.x-280);x<=m.x+280;x+=3){if(x<30||x>WW-30||Math.abs(x-m.x)<70)continue;const y=topY(x);if(y<40||y>WATER-30)continue;if(Math.abs(topY(x-4)-y)>6||Math.abs(topY(x+4)-y)>6)continue;if(G.chars.some(c=>!c.dead&&Math.hypot(c.x-x,c.y-y)<34))continue;if(Math.abs(x-G.giant.x)<170)continue;cand.push({x,y:y-1});}
-  return cand.length?pickR(cand):null;}
+// place pour un golem : près d'un héros (au hasard hors histoire), sinon près du groupe, sinon n'importe où ; jamais sur une fissure déjà ouverte
+function giantGolemSpot(avoid=[]){const h=giantHeroes(),ctr=G.story||!h.length?[giantMidH()]:[...h].sort(()=>Math.random()-.5).map(o=>({x:o.x,y:o.y}));if(!G.story)ctr.push(giantMidH());
+  for(const tol of[6,10])for(const span of[280,WW])for(const m of ctr){const cand=[];for(let x=Math.round(m.x-span);x<=m.x+span;x+=3){if(x<30||x>WW-30||Math.abs(x-m.x)<70)continue;const y=topY(x);if(y<40||y>WATER-30)continue;if(Math.abs(topY(x-4)-y)>tol||Math.abs(topY(x+4)-y)>tol)continue;if(G.chars.some(c=>!c.dead&&Math.hypot(c.x-x,c.y-y)<34))continue;if(avoid.some(k=>Math.abs(k.x-x)<30))continue;if(Math.abs(x-G.giant.x)<170)continue;cand.push({x,y:y-1});}
+    if(cand.length)return pickR(cand);}
+  return null;}
 function giantUpdate(dt){const g=G.giant,a=g&&g.act;if(!a){G.state='banner';return;}if(a.mv){if(giantCrawlStep(a.mv,dt)){a.mv=a.mv2!=null?giantCrawl(a.mv2):null;a.mv2=null;}return;}a.t+=dt;const t=a.t,H=giantHeroes();
   // pendant l'annonce (1re seconde), la caméra cadre la tête et la main libre pour bien voir le geste
   if(t<1)G.cineCam={x:(g.x+g.hand.x)/2,y:Math.min(g.hand.y-60,g.y+g.off-120)+10+view.h*.5};
@@ -3256,25 +3249,25 @@ function giantUpdate(dt){const g=G.giant,a=g&&g.act;if(!a){G.state='banner';retu
       if(r.y==null){r.y=r.gy-Math.max(view.h*.85,230);r.vy=40;SFX.noise(.6,900,200,{type:'bandpass',vol:.07});for(let q=0;q<6;q++)part(r.x+rand(-34,34),r.y+rand(-10,20),rand(-8,8),rand(20,80),rand(1,1.6),pickR(GSTONE.slice(2,6)),{g:300});}
       r.vy+=480*dt;r.y+=r.vy*dt;r.rot+=dt*6;if(Math.random()<dt*30)part(r.x+rand(-6,6),r.y-8,rand(-6,6),rand(-20,0),rand(.4,.7),null,{type:'smoke',g:-6,size:2});
       const hit=solid(r.x,r.y+9)||G.chars.some(c=>!c.dead&&!c.hidden&&Math.abs(c.x-r.x)<11&&r.y>c.y-HH&&r.y<c.y+2);
-      if(hit||r.y>WH){r.done=true;if(r.y<=WH){explode(r.x,r.y,17,13,{kb:.75});fxExplosion(r.x,r.y,17,'chameau');SFX.boom(30);cam.shake=Math.max(cam.shake,8);for(let q=0;q<14;q++)part(r.x+rand(-8,8),r.y,rand(-90,90),rand(-140,-30),rand(.5,1),pickR(GSTONE.slice(2,6)),{g:300});}}}
+      if(hit||r.y>WH){r.done=true;if(r.y<=WH){explode(r.x,r.y,17,Math.round(13*GDMG),{kb:.75});fxExplosion(r.x,r.y,17,'chameau');SFX.boom(30);cam.shake=Math.max(cam.shake,8);for(let q=0;q<14;q++)part(r.x+rand(-8,8),r.y,rand(-90,90),rand(-140,-30),rand(.5,1),pickR(GSTONE.slice(2,6)),{g:300});}}}
     if(a.slam&&a.rocks.every(r=>r.done))a.done+=dt;}
   // golems : poing levé au ciel, yeux et poing orange ; le sol se fissure et luit, puis chaque golem jaillit de sa fissure
   else if(a.k==='golems'){g.pose='raise';g.eyeK='gold';g.trem=t<1.9?2.5:0;const hd=g.hand;if(Math.random()<dt*20)part(hd.x+rand(-14,14),hd.y+rand(-14,8),rand(-20,20),rand(-40,-10),rand(.5,1),pickR(['#ffb030','#ffcf6a','#fff4c0']),{type:'spark',g:-20});
     if(Math.random()<dt*6)light(hd.x,hd.y,36,'#ffb030',.4,.5);if(t<1&&Math.random()<dt*5)cam.shake=Math.max(cam.shake,2);
-    const s=G.story,et=s?G.teams[1]:G.golemT,fl=s?s.foes:et.chars,max=s?.ch.golemMax??3,alive=fl.filter(f=>!f.dead).length;a.cracks=a.cracks||[];
-    for(const at of[1,1.45])if(t>=at&&!a['c'+at]){a['c'+at]=1;if(alive+(s?a.cracks.filter(k=>!k.done).length:a.cracks.length)>=max)continue;const p=giantGolemSpot();if(!p)continue;a.cracks.push({x:p.x,y:p.y,t:0,done:false});
+    const s=G.story,et=s?G.teams[1]:G.golemT,fl=s?s.foes:et.chars,max=s?.ch.golemMax??4,alive=fl.filter(f=>!f.dead).length;a.cracks=a.cracks||[];
+    for(const at of[1,1.45,1.9])if(t>=at&&!a['c'+at]){a['c'+at]=1;if(alive+(s?a.cracks.filter(k=>!k.done).length:a.cracks.length)>=max)continue;const p=giantGolemSpot(a.cracks);if(!p)continue;a.cracks.push({x:p.x,y:p.y,t:0,done:false});
       const cx=a.cracks.reduce((u,k)=>u+k.x,0)/a.cracks.length;G.cineCam={x:cx,y:p.y-30};cam.shake=Math.max(cam.shake,3);SFX.noise(.8,180,520,{type:'bandpass',vol:.1});}
     for(const k of a.cracks){k.t+=dt;if(Math.random()<dt*10)light(k.x,k.y-4,18+Math.min(1,k.t/.8)*22,'#ffb030',.3,.5);if(!k.done&&Math.random()<dt*16)part(k.x+rand(-10,10),k.y-1,rand(-10,10),rand(-45,-12),rand(.3,.6),pickR(['#ffb030','#ffcf6a']),{type:'spark',g:-10});
       if(!k.done&&k.t>=.8){k.done=true;const p={x:k.x,y:k.y};a.n=(a.n||0)+1;
         const c=mkChar(et,p.x,p.y,s?Math.round(s.ch.foes.hp*(s.ch.finalFoeHp?1:Story.hpK())):25);if(s){c.spr=golemSprites();s.foes.push(c);}c.golem=true;c.name='Golem de pierre';c.facing=p.x<giantMidH().x?1:-1;buildBars();hudPrev={};
       G.cineCam={x:p.x,y:p.y};cam.shake=Math.max(cam.shake,5);SFX.boom(24);light(p.x,p.y-10,30,'#ffcf6a',.5,.8);for(let q=0;q<26;q++)part(p.x+rand(-9,9),p.y-rand(0,8),rand(-70,70),rand(-150,-40),rand(.6,1.1),pickR(GSTONE.slice(1,6)),{g:260});
       for(let q=0;q<12;q++)part(p.x+rand(-10,10),p.y-rand(0,14),rand(-25,25),rand(-40,-10),rand(.8,1.3),null,{type:'smoke',g:-8,size:2});addText(p.x,p.y-30,'GOLEM !','#c6b8d2');c.air=true;c.vy=-170;c.vx=0;}}
-    if(t>(a.cracks.length?3:1.8)&&a.cracks.every(k=>k.done))a.done+=dt;}
+    if(t>(a.cracks.length?3.4:1.8)&&a.cracks.every(k=>k.done))a.done+=dt;}
   // lianes : main ouverte qui ondule comme un marionnettiste, yeux verts, cônes de houblon qui tombent ; puis les lianes sortent sous les héros
   else if(a.k==='lianes'){g.pose='sway';g.eyeK='green';const hd=g.hand;if(Math.random()<dt*14)part(hd.x+rand(-14,14),hd.y+rand(0,10),rand(-15,15),rand(10,40),rand(.9,1.5),pickR(GHOP),{g:120,size:2});
     if(Math.random()<dt*6)light(hd.x,hd.y,32,'#7fdc6a',.4,.5);
     if(t>=1&&!a.grow){a.grow=1;G.cineCam=giantMidH();for(const c of H)c.vine={t:0};SFX.noise(.9,500,1600,{type:'bandpass',vol:.08});}
-    if(t>=1.6&&!a.hit){a.hit=1;for(const c of H){hurt(c,6,GMOSS[4]);c.st.lent=Math.max(c.st.lent||0,2);addText(c.x,c.y-42,'ENRACINÉ !','#7fdc6a');light(c.x,c.y-MID,26,'#74a83c',.4,.7);}SFX.goo&&SFX.goo();}
+    if(t>=1.6&&!a.hit){a.hit=1;for(const c of H){if(!c.vine)c.vine={t:.6};hurt(c,Math.round(6*GDMG),GMOSS[4]);c.st.lent=Math.max(c.st.lent||0,2);addText(c.x,c.y-42,'ENRACINÉ !','#7fdc6a');light(c.x,c.y-MID,26,'#74a83c',.4,.7);}SFX.goo&&SFX.goo();}
     if(t>2.7)a.done+=dt;}
   // coup de poing, tour 1 (préparation) : poing armé qui tremble, yeux rouges vers la cible, puis la main plonge derrière la montagne ;
   // une grande zone rouge apparaît sur le terrain : c'est là que le poing tombera à la prochaine action du Vieux
@@ -3285,10 +3278,12 @@ function giantUpdate(dt){const g=G.giant,a=g&&g.act;if(!a){G.state='banner';retu
     if(g.pz&&t>1.3)G.cineCam={x:g.pz.x,y:g.pz.ty-40};
     if(t>(a.tg?2.8:1.6))a.done+=dt;}
   // coup de poing, tour suivant (frappe) : le grand poing tombe du ciel sur la zone annoncée ; tout ce qui s'y trouve est touché
-  else if(a.k==='poing2'){const z=g.pz;g.pose='gone';g.eyeK='red';if(!z){a.done+=dt;}else{G.cineCam={x:z.x,y:z.ty-60};a.fx=z.x;a.ty=z.ty;
-    if(t<.9)a.fy=z.ty-460;else if(t<1.15){const k=(t-.9)/.25;a.fy=z.ty-460+(460+2)*k*k;}else if(t<1.7)a.fy=z.ty+2;else if(t<2.4)a.fy=z.ty+2-(t-1.7)/.7*480;else a.fy=null;
+  else if(a.k==='poing2'){const z=g.pz||a.z;g.pose='gone';g.eyeK='red';if(!z){a.done+=dt;}else{G.cineCam={x:z.x,y:z.ty-60};a.fx=z.x;a.ty=z.ty;
+    // le poing tombe à plat sur la zone, jointures au niveau où il aplatit le terrain
+    if(a.yf==null||(t<.9&&!a.hit))a.yf=giantFlatY(z);const yf=a.yf;
+    if(t<.9)a.fy=yf-460;else if(t<1.15){const k=(t-.9)/.25;a.fy=yf-460+460*k*k;}else if(t<1.7)a.fy=yf;else if(t<2.4)a.fy=yf-(t-1.7)/.7*480;else a.fy=null;
     if(t>=.6&&!a.wh){a.wh=1;SFX.noise(.6,300,1600,{type:'bandpass',vol:.14});}
-    if(t>=1.15&&!a.hit){a.hit=1;giantSmash(z);g.pz=null;a.z=z;}
+    if(t>=1.15&&!a.hit){a.hit=1;giantSmash(z,a.yf);g.pz=null;a.z=z;}
     if(t>2.8)a.done+=dt;}}
   // repos : il s'étire (main ouverte vers le ciel), puis pose la main, ferme les yeux et s'endort
   else{g.eyeK=null;g.pose=t<1.1?'stretch':'grip';g.eyes=t>1.2?'closed':'open';if(t>1.4)g.sleep=true;if(t<1.3)giantTalk(.2);if(t>2.8)a.done+=dt;}
@@ -3308,13 +3303,13 @@ function spawnGeant(){const rx=GR.rx,ry=GR.ry,mn=(a,b)=>{let m=1e9;for(let x=Mat
   giantInit(best.gx,best.gy,best.f);giantPrepNow();const g=G.giant;g.rX=best.gx;g.hidden=false;g.off=0;g.offA=0;{const h=giantHandTarget();g.hand.x=h.x;g.hand.y=h.y;}
   const p=giantBarrelPos();g.bar.x=p.x;g.bar.y=p.y;G.zep={x:p.x,y:p.y,vx:0,dir:1,dead:false,ph:0,s:1,boss:true,barrel:true,hp:500*(G.story?Story.hpK():1),max:500*(G.story?Story.hpK():1),flash:0};}
 // une action du géant toutes les deux actions des équipes (comme dans l'épilogue)
-// action du géant : repos 1 fois sur 5 ; sinon une attaque, jamais la même deux fois de suite (golems seulement s'il en reste moins de 3)
+// action du géant : repos 1 fois sur 5 ; sinon une attaque, jamais la même deux fois de suite (golems seulement sous le maximum) ; la toute première est toujours « golems »
 function giantPick(last,al,rest=.2,max=3){if(Math.random()<rest)return'repos';const ks=[['rochers',26],['poing',24],['lianes',18],['golems',al<max?20:0]].filter(([k,w])=>w>0&&k!==last);
   let r=Math.random()*ks.reduce((t,o)=>t+o[1],0),k=ks[0][0];for(const[kk,w]of ks){r-=w;if(r<=0){k=kk;break;}}return k;}
 function giantMoveN(){const g=G.giant;if(!g||g.hidden||g.rise||!G.zep||G.zep.dead||G.replay)return false;
   const a=G.active;if(!a||a.team.golem||G.gLast===G.turnCount)return false;G.gLast=G.turnCount;G.gN=(G.gN||0)+1;if(G.gN<2)return false;G.gN=0;
   if(g.pz){giantStart('poing2','',[],null);return true;}
-  const al=G.golemT?G.golemT.chars.filter(f=>!f.dead).length:3,k=giantPick(G.lastG,al);G.lastG=k;
+  const al=G.golemT?G.golemT.chars.filter(f=>!f.dead).length:4,k=G.lastG==null?'golems':giantPick(G.lastG,al,.2,4);G.lastG=k;
   giantStart(k,G.cfg&&G.cfg.talk===false?'':Story.giantLine(k),[],giantPlanMoves());return true;}
 // portrait (boîte de dialogue, galerie) : la tête réduite, ou une version simple tant que le géant n'est pas généré
 function giantPortraitLite(){if(GV.pl)return GV.pl;const c=mkCanvas(30,28),x=c.getContext('2d'),P=(i,j,col)=>{x.fillStyle=col;x.fillRect(i,j,1,1);};
@@ -3776,6 +3771,7 @@ function render(){
       if(((wx>>2)+Math.floor(G.time*3))%9===0){ctx.fillStyle=WC[1];ctx.fillRect(x,wy+6+((wx*7)%9),2,1);}}}
   // interface au-dessus des personnages
   const showMark=G.state==='banner'&&act&&!act.dead;
+  if(G.giant)drawGiantVines(X,Y);
   for(const c of G.chars){if(!c._vis||c.target)continue;const bx=c._bx,by=c._by;
     const pt=(c.spr&&c.spr.pt)||0,hy=by-9-(c.general?21:0)-pt-(c.scale?Math.round((21+pt)*(c.scale-1)):0),tc=txt(c.hp,c.team.ui);ctx.drawImage(tc,Math.round(c.x-tc.width/2-X),hy);
     if(c.general){const d=txt('DR','#FFB511');ctx.fillStyle='rgba(18,13,10,.75)';ctx.fillRect(Math.round(c.x-d.width/2-X)-2,by-24,d.width+4,d.height+2);ctx.drawImage(d,Math.round(c.x-d.width/2-X),by-23);}
@@ -6292,7 +6288,7 @@ const Story=(()=>{const KEY='gabswar-histoire';let D=null;
         victory:{'arrive en courant':s=>{const h=hv(s),x0=Math.min(...h.map(c=>c.x)),t=s.tb=cineProp('turbine',Math.max(10,x0-240),h[0].y,{facing:1});return[CA.prop(t),CA.cam(()=>({x:x0-100,y:h[0].y})),CA.walk(t,t.x,x0-34,{speed:120,face:1})];},
           'rejoint l\'équipe':s=>[CA.fn(inst=>{const t=s.tb;if(inst||!t)return;light(t.x,t.y-MID,40,'#ffd27a',.7,.8);for(let q=0;q<18;q++)part(t.x+rand(-8,8),t.y-rand(4,20),rand(-60,60),rand(-120,-40),rand(.5,.9),pickR(['#FFB511','#fff3c4','#ffffff']),{g:160});[523,659,784,1047].forEach((f,i)=>SFX.tone(f,f,.14,{type:'triangle',vol:.09,delay:i*.09}));}),CA.wait(1)]}}},
     5:{loc:'Le marché de Noël',cfg:{relief:'noel',tod:'jour',size:'actionnaires',hp:25,seed:20265,season:'hiver',wind:true},heroes:['bleu','dr','vlad','turbine'],vip:{k:'houblon',hp:30,name:'Père Houblonneur',right:true},vipBar:true,
-      foes:{n:10,kind:'zep',hp:25,type:'noob',name:'Mini-zeppelins',baron:50,baronLvl:'bon'},kegs:0,unl:['bouteille','tenebreuse','houleuse','decap','pepite','delorean','chameau','tempete'],start:{chameau:2,tempete:2},gifts:true,spawn:'edges',
+      foes:{n:10,kind:'zep',hp:25,type:'noob',name:'Mini-zeppelins',baron:50,baronLvl:'bon'},kegs:0,unl:['bouteille','placebo','tenebreuse','houleuse','decap','pepite','delorean','chameau','tempete'],start:{chameau:2,tempete:2},gifts:true,spawn:'edges',
       mid:{tour:2,sect:'PENDANT LE COMBAT'},vipLow:{sect:'PENDANT LE COMBAT',grp:'Si le Père Houblonneur est gravement blessé'},
       pre:s=>{s.vip.hidden=true;for(const f of s.foes)f.hidden=true;for(const c of hv(s))c.hidden=true;},
       acts:{intro:{'arrivent au marché de Noël':s=>{const h=hv(s),x0=Math.min(...h.map(c=>c.x))-150,d=h.map((c,i)=>({c,f:x0-i*26,dl:i*.45}));return[CA.cam(()=>mid(h)),CA.par(...d.map(o=>CA.walk(o.c,o.f,o.c.x,{par:true,face:1,speed:70,delay:o.dl}))),CA.wait(Math.max(...d.map(o=>(o.c.x-o.f)/70+o.dl))+.3)];},
@@ -6306,7 +6302,7 @@ const Story=(()=>{const KEY='gabswar-histoire';let D=null;
     epi0:{loc:'La brasserie',cfg:{relief:'taverne',brew:true,tod:'jour',size:'proletaire',hp:25,seed:20261},heroes:['bleu','dr','vlad','turbine'],foes:{n:0,kind:'zep',hp:25,type:'noob',name:'Mini-zeppelins'},kegs:0,unl:['bouteille'],spawn:'lr',acts:{},run:s=>epiOpen(s)},
     epiv:{loc:'Le voyage',cfg:{relief:'vallonne',tod:'jour',size:'actionnaires',hp:25,seed:20334,noLake:true},heroes:['bleu','dr','vlad','turbine'],foes:{n:0,kind:'zep',hp:25,type:'noob',name:'Mini-zeppelins'},kegs:0,unl:['bouteille'],spawn:'lr',acts:{},run:s=>epiTravel(s)},
     epi:{loc:'Les montagnes',cfg:{relief:'montagneux',tod:'soir',size:'actionnaires',wk:.7,hp:25,seed:20354,wind:true,noLake:true},mode:'boss',bossHp:500,giant:true,cluster:true,noCard:true,heroes:['bleu','dr','vlad','turbine'],foes:{n:0,kind:'golem',hp:25,type:'geek',name:'Golems'},kegs:2,
-      unl:['bouteille','tenebreuse','houleuse','decap','pepite','delorean','chameau','tempete','ipanema','pichenette','craft','sousbock','fut'],start:{tenebreuse:2,houleuse:2,pepite:2,delorean:2,chameau:2,tempete:2,ipanema:2,craft:2},gifts:true,fox:true,zep:false,vest:true,spawn:'encircle',
+      unl:['bouteille','placebo','tenebreuse','houleuse','decap','pepite','delorean','chameau','tempete','ipanema','pichenette','craft','sousbock','fut'],start:{tenebreuse:2,houleuse:2,pepite:2,delorean:2,chameau:2,tempete:2,ipanema:2,craft:2},gifts:true,fox:true,zep:false,vest:true,spawn:'encircle',
       introSecs:['LA RENCONTRE AVEC LE VIEUX DE LA MONTAGNE'],
       bossLines:[{at:.8,sect:'DIALOGUES SELON LES PV DU TONNEAU',grp:'À 400 PV'},{at:.6,sect:'DIALOGUES SELON LES PV DU TONNEAU',grp:'À 300 PV'},{at:.4,sect:'DIALOGUES SELON LES PV DU TONNEAU',grp:'À 200 PV'},{at:.2,sect:'DIALOGUES SELON LES PV DU TONNEAU',grp:'À 100 PV'},{at:.05,sect:'DIALOGUES SELON LES PV DU TONNEAU',grp:'À 25 PV'}],
       afterIntro:s=>{for(const c of hv(s)){if(c.tx!=null&&Math.abs(c.x-c.tx)>1){c.x=c.tx;c.y=topY(Math.round(c.tx))-1;c.vx=c.vy=0;c.air=false;}if(feetSolid(c.x,c.y)){c.y=topY(Math.round(c.x))-1;c.vx=c.vy=0;c.air=false;}c.facing=Math.sign(G.giant.x-c.x)||1;}const g=G.giant;if(g&&!g.rise){g.hidden=false;g.off=0;g.offA=0;}},
@@ -6322,7 +6318,7 @@ const Story=(()=>{const KEY='gabswar-histoire';let D=null;
           'Il meurt':s=>[CA.expire(s.zd)],
           'tuyauterie tombe':s=>{const t=s.hc.turbine;return[CA.cam({x:t.x,y:t.y}),CA.drop(SPR.pipe,t.x-t.facing*14,t.y,{rot:.35})];}}}},
     7:{loc:'Le plateau',cfg:{relief:'plat',tod:'jour',size:'actionnaires',hp:25,seed:20267,wind:true},heroes:['bleu','dr','vlad','turbine'],foes:{n:12,kind:'zep',hp:25,type:'bon',name:'Mini-zeppelins'},kegs:0,
-      unl:['bouteille','tenebreuse','houleuse','decap','pepite','delorean','chameau','tempete','ipanema','pichenette'],start:{tempete:2,chameau:2,ipanema:2},gifts:true,fox:true,zep:true,vest:true,spawn:'encircle',count:'mini-zeppelin',
+      unl:['bouteille','placebo','tenebreuse','houleuse','decap','pepite','delorean','chameau','tempete','ipanema','pichenette'],start:{tempete:2,chameau:2,ipanema:2},gifts:true,fox:true,zep:true,vest:true,spawn:'encircle',count:'mini-zeppelin',
       events:{zep:{sect:'PENDANT LE COMBAT',grp:'À l\'apparition du grand zeppelin'},vest:{sect:'PENDANT LE COMBAT',grp:'Si un héros récupère un gilet jaune'},apple:{sect:'PENDANT LE COMBAT',grp:'Si un renard touche un ennemi avec une pomme'}},
       pre:s=>{for(const f of s.foes)f.hidden=true;},
       acts:{intro:{'fait une pichenette':s=>[CA.cam({x:(s.hc.dr.x+s.hc.bleu.x)/2,y:s.hc.bleu.y}),CA.flick(s.hc.dr,s.hc.bleu)],
@@ -6334,7 +6330,7 @@ const Story=(()=>{const KEY='gabswar-histoire';let D=null;
           'Fondu au noir':()=>[CA.fade(1,1)]}},
       vicPre:s=>{const b=s.hc.bleu;if(!b||b.dead||b.hidden){const m=mid(hv(s))||{x:WW/2,y:300},p=s.bpBleu=cineProp('bleu',m.x+40,m.y,{facing:-1});(G.cineProps=G.cineProps||[]).push(p);p.hidden=false;}}},
     8:{loc:'Le fond du ravin',cfg:{relief:'vallonne',tod:'nuit',size:'manager',hp:25,seed:20268,noLake:true},mode:'br',heroes:['bleu'],foes:{n:5,hp:25,type:'bon',name:'Client fou'},kegs:0,
-      unl:['bouteille','tenebreuse','houleuse','decap','pepite','delorean','chameau','tempete','ipanema','pichenette','craft','sousbock'],start:{craft:2,sousbock:2},gifts:true,spawn:'spread',mid:{tour:2,sect:'PENDANT LE COMBAT'},
+      unl:['bouteille','placebo','tenebreuse','houleuse','decap','pepite','delorean','chameau','tempete','ipanema','pichenette','craft','sousbock'],start:{craft:2,sousbock:2},gifts:true,spawn:'spread',mid:{tour:2,sect:'PENDANT LE COMBAT'},
       pre:s=>{for(const f of s.foes)f.hidden=true;const b=s.hc.bleu;b.facing=1;s.fo=s.foes.slice().sort((u,v)=>Math.abs(u.x-b.x)-Math.abs(v.x-b.x));},
       acts:{intro:{'reprend connaissance':s=>{const b=s.hc.bleu;return[CA.cam({x:b.x,y:b.y}),CA.wait(1.2)];},
         'Silence':()=>[CA.wait(.9)],
@@ -6352,7 +6348,7 @@ const Story=(()=>{const KEY='gabswar-histoire';let D=null;
             return[CA.cam({x:b.x+d*50,y:b.y}),...ps.map(p=>CA.prop(p)),CA.par(...ps.map((p,i)=>CA.walk(p,p.x+d*200,p.x,{speed:80,par:true,delay:i*.35,face:-d}))),CA.face(b,ps[0]),CA.wait(200/80+1)];},
           'reste silencieux':()=>[CA.wait(1)],'sourit':()=>[CA.wait(.8)]}}},
     9:{loc:'La forteresse',cfg:{relief:'vallonne',tod:'soir',size:'actionnaires',hp:25,seed:20269,season:'printemps',wind:true,noLake:true,fort:true},mode:'roi',heroes:['bleu','dr','vlad','turbine'],foes:{n:10,kind:'zep',hp:25,type:'bon',name:'Mini-zeppelins',baron:50},kegs:3,
-      unl:['bouteille','tenebreuse','houleuse','decap','pepite','delorean','chameau','tempete','ipanema','pichenette','craft','sousbock','fut'],start:{tenebreuse:2,houleuse:2,pepite:2,delorean:2,chameau:2,tempete:2,ipanema:2,craft:2},gifts:true,fox:true,zep:true,vest:true,spawn:'roi',limit:8,
+      unl:['bouteille','placebo','tenebreuse','houleuse','decap','pepite','delorean','chameau','tempete','ipanema','pichenette','craft','sousbock','fut'],start:{tenebreuse:2,houleuse:2,pepite:2,delorean:2,chameau:2,tempete:2,ipanema:2,craft:2},gifts:true,fox:true,zep:true,vest:true,spawn:'roi',limit:8,
       mids:[{tour:5,sect:'PENDANT LE COMBAT',grp:'À quatre tours restants'},{tour:8,sect:'PENDANT LE COMBAT',grp:'À un tour restant'}],
       pre:s=>{for(const f of s.foes)f.hidden=true;for(const c of hv(s))c.hidden=true;},
       acts:{intro:{'observent l\'immense forteresse':s=>{const K=T.castle,h=hv(s),x0=Math.min(...h.map(c=>c.x))-170;return[CA.cam({x:(K.x0+K.x1)/2,y:K.GY-60}),CA.wait(1.6),CA.cam(()=>mid(h)),CA.par(...h.map((c,i)=>CA.walk(c,x0-i*24,c.x,{par:true,speed:70,face:1,delay:i*.4}))),CA.wait(Math.max(...h.map((c,i)=>(c.x-x0+i*24)/70+i*.4))+.3)];},
@@ -6367,7 +6363,7 @@ const Story=(()=>{const KEY='gabswar-histoire';let D=null;
       vicPre:s=>{const K=T.castle,top=K.spots.reduce((a,p)=>p.y<a.y?p:a,K.spots[0]),bo=s.baronOut,b=s.bp=cineProp('baron',bo&&Math.abs(bo.x-(K.x0+K.x1)/2)<200?bo.x:top.x,bo&&Math.abs(bo.x-(K.x0+K.x1)/2)<200?bo.y:top.y,{facing:-1});
         const sp=shuffle(K.spots.slice(),mulberry32(9)).slice(0,3);s.runz=sp.map(p=>cineProp('zep',p.x,p.y,{facing:1}));(G.cineProps=G.cineProps||[]).push(b,...s.runz);b.hidden=false;for(const z of s.runz)z.hidden=false;}},
     10:{loc:'Les montagnes',cfg:{relief:'montagneux',tod:'jour',size:'actionnaires',hp:25,seed:20270,wind:true,woodKeg:true},mode:'boss',bossHp:160,baronAboard:true,cluster:true,count:'mini-zeppelin',heroes:['bleu','dr','vlad','turbine'],foes:{n:10,kind:'zep',hp:25,type:'bon',name:'Mini-zeppelins'},kegs:3,
-      unl:['bouteille','tenebreuse','houleuse','decap','pepite','delorean','chameau','tempete','ipanema','pichenette','craft','sousbock','fut'],gifts:true,fox:true,zep:true,vest:true,zepGifts:true,spawn:'encircle',
+      unl:['bouteille','placebo','tenebreuse','houleuse','decap','pepite','delorean','chameau','tempete','ipanema','pichenette','craft','sousbock','fut'],gifts:true,fox:true,zep:true,vest:true,zepGifts:true,spawn:'encircle',
       open:{sect:'PENDANT LE COMBAT FINAL',grp:'Au début'},bossLines:[{at:.5,sect:'PENDANT LE COMBAT FINAL',grp:'À mi-combat'},{at:.2,sect:'PENDANT LE COMBAT FINAL',grp:'Lorsque le boss est gravement endommagé'}],
       pre:s=>{for(const f of s.foes)f.hidden=true;},
       acts:{intro:{'immense zeppelin survole':s=>[CA.cam(()=>G.zep?{x:G.zep.x,y:G.zep.y+30}:mid(hv(s))),CA.sfx(()=>engineSnd&&engineSnd()),CA.wait(2)],
@@ -6581,7 +6577,8 @@ const Story=(()=>{const KEY='gabswar-histoire';let D=null;
   function giantMove(){const s=G.story,g=G.giant;if(!s||!s.ch.giant||!g||g.hidden||g.rise||!G.zep||G.zep.dead)return false;
     const a=G.active;if(!a||a.team.id!==0||s.gLast===G.turnCount)return false;s.gLast=G.turnCount;s.gN=(s.gN||0)+1;if(s.gN<(s.ch.giantEvery??2))return false;s.gN=0;
     if(g.pz){giantStart('poing2','',[],null);return true;}
-    const al=s.foes.filter(f=>!f.dead).length,k=giantPick(s.lastG,al,s.ch.giantRest??.2,s.ch.golemMax??3);s.lastG=k;
+    // la première action du Vieux est toujours d'invoquer des golems
+    const al=s.foes.filter(f=>!f.dead).length,k=s.lastG==null?'golems':giantPick(s.lastG,al,s.ch.giantRest??.2,s.ch.golemMax??4);s.lastG=k;
     const S=epiSec('RÉPLIQUES DU VIEUX DE LA MONTAGNE PENDANT LE COMBAT'),L=(S&&S.groups[EPI_GRP[k]])||[],opts=L.filter(i=>i.k==='opt'),says=L.filter(i=>i.k==='say'),hn=heroName();
     const first=!s.flags['gq_'+k];s.flags['gq_'+k]=1;let after=[];
     if(says.length&&(first||Math.random()<.35)){const it=says.map(i=>{const sp=speaker(i.who);return{c:sp.ch,t:hn!=='Le Bleu'?i.t.replace(/Le Bleu/g,hn):i.t};});if(it.every(o=>o.c&&!o.c.dead))after=it;}
@@ -6611,8 +6608,9 @@ const Story=(()=>{const KEY='gabswar-histoire';let D=null;
     function spr(im,x,y,k=1,o={}){if(!im)return;q.save();q.globalAlpha=o.a==null?1:o.a;q.translate(Math.round(x),Math.round(y));if(o.rot)q.rotate(o.rot);if(o.flip)q.scale(-1,1);q.scale(k,k);q.drawImage(im,-Math.round(im.width/2),-im.height);q.restore();}
     const hero=(k,f)=>{const s=heroSprites(k);return f<0?s.l:s.r;};
     // ligne du sol juste au-dessus de la boîte de dialogue, et première ligne visible du canevas (recadré en « cover »)
-    let FL=null;function fit(){const r=cv.getBoundingClientRect(),s=Math.max(r.width/W,r.height/H)||1;return{r,s,oy:(r.height-H*s)/2};}
-    function floor(){const{r,s,oy}=fit();if(!r.height)return FL||130;const b=$('vnBox');let top=null;if(b&&!b.classList.contains('gone')&&!$('vn').hidden){const br=b.getBoundingClientRect();if(br.height>0)top=br.top;}
+    // repère du jeu (lRect) : juste aussi en portrait, quand le jeu est tourné de 90°
+    let FL=null;function fit(){const r=lRect(cv),s=Math.max(r.width/W,r.height/H)||1;return{r,s,oy:(r.height-H*s)/2};}
+    function floor(){const{r,s,oy}=fit();if(!r.height)return FL||130;const b=$('vnBox');let top=null;if(b&&!b.classList.contains('gone')&&!$('vn').hidden){const br=lRect(b);if(br.height>0)top=br.top;}
       if(top==null){if(FL!=null)return FL;top=r.top+r.height*.715;}return FL=Math.min(176,(top-r.top-oy)/s-3);}
     const vTop=()=>{const{s,oy}=fit();return Math.max(0,-oy/s);};
     function loop(t){if(!on)return;raf=requestAnimationFrame(loop);const dt=Math.min(.05,last?(t-last)/1000:0);last=t;
@@ -6826,7 +6824,7 @@ $('stName').value=P.name||'';genUI();diffUI();
     5:{mout:[5,20,40,60,20,3],biere:[7,25,50,50,15,2],garde:[9,25,50,40,10,1],tintin:[9,38,75,30,10,0]},
     8:{mout:[20,.85,3],biere:[25,.70,2],garde:[25,.55,1],tintin:[38,.40,0]},
     9:{mout:14,biere:12,garde:8,tintin:8},
-    epi:{mout:[250,4,.30,1,20,5],biere:[350,3,.25,2,25,4],garde:[500,2,.20,3,25,2],tintin:[750,2,.20,3,38,2]}
+    epi:{mout:[250,4,.30,2,20,5],biere:[350,3,.25,3,25,4],garde:[500,2,.20,4,25,2],tintin:[750,2,.20,4,38,2]}
   };
   function balancedChapter(id){
     const base=CH[id],table=CH_BALANCE[id];if(!table)return base;
