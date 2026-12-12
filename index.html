@@ -13,7 +13,7 @@
 <script>(function(){
   if(!('serviceWorker' in navigator))return;
   if(location.protocol!=='https:'&&location.hostname!=='localhost')return;
-  var BUILD='5bf3a27eaffa';
+  var BUILD='2a8113c914b8';
   // une partie est en cours tant que le jeu affiche l'écran de jeu : on ne recharge jamais pendant une partie
   function playing(){var a=document.getElementById('app');return !!(a&&a.classList.contains('play'));}
   // un seul rechargement par nouvelle version et par session : pas de boucle même si le serveur tarde à se mettre à jour
@@ -490,10 +490,10 @@ kbd{display:inline-block;min-width:22px;padding:0 6px;border-radius:7px;backgrou
     <section class="hpan" id="hp-mod" role="tabpanel" hidden>
       <div class="hgrid">
         <div class="hcard"><b>Classique</b><p>2 à 4 équipes. La dernière debout gagne.</p></div>
-        <div class="hcard"><b>Roi de la brasserie</b><p>La défense doit tenir la brasserie 5 à 10 tours. L'attaque est deux fois plus nombreuse et mieux armée. Le bar soigne.</p></div>
+        <div class="hcard"><b>Roi de la brasserie</b><p>La défense doit tenir la brasserie 5 à 10 tours. L'attaque est deux fois plus nombreuse et mieux armée. Le bar soigne. Si les deux camps tombent en même temps : match nul.</p></div>
         <div class="hcard"><b>Battle royale</b><p>Chacun pour soi avec un client, de 2 à 10 joueurs. Le dernier debout gagne.</p></div>
-        <div class="hcard"><b>Boss : zeppelin</b><p>Un zeppelin géant survole la carte : la première équipe qui l'abat gagne.</p></div>
-        <div class="hcard" id="hGeant" hidden><b>Boss : vieux de la montagne</b><p>Débloqué en terminant l'épilogue. Le géant tient le tonneau sacré derrière sa montagne : l'équipe qui le brise gagne. Toutes les deux actions, il lance des rochers, frappe du poing, fait pousser des lianes ou invoque des golems. Jouable dès une équipe.</p></div>
+        <div class="hcard"><b>Boss : zeppelin</b><p>Un zeppelin géant survole la carte : la première équipe qui l'abat gagne. Si toutes les équipes tombent avant lui, personne ne gagne.</p></div>
+        <div class="hcard" id="hGeant" hidden><b>Boss : vieux de la montagne</b><p>Débloqué en terminant l'épilogue. Le géant tient le tonneau sacré derrière sa montagne : l'équipe qui le brise gagne ; si toutes les équipes tombent avant, personne ne gagne. Toutes les deux actions, il lance des rochers, frappe du poing, fait pousser des lianes ou invoque des golems. Jouable dès une équipe.</p></div>
         <div class="hcard"><b>Kill the Dr.</b><p>Chaque équipe a un Dr. (casquette et cigare), plus costaud. S'il tombe, son équipe a perdu.</p></div>
         <div class="hcard"><b>Horde</b><p>Tous ensemble contre des vagues de mini-zeppelins (3, 4, 6, 10, 15, puis 21). Entre deux vagues : +10 PV et 3 canettes. Tiens le plus de tours possible.</p></div>
         <div class="hcard"><b>Entraînement</b><p>Seul au stand de tir, canettes à volonté, sans bouger : touche un maximum de cibles.</p></div>
@@ -2110,10 +2110,10 @@ const foe=(a,b)=>a!==b&&!(a.side&&a.side===b.side);
 function checkWin(alive){
   if(G.mode==='horde')return alive.some(t=>!t.horde)?null:{horde:true};
   if(G.mode==='entrainement')return alive.length?null:{train:true,noReplay:true};
-  if(G.mode==='geant'){if(G.bossDown)return{team:G.bossDown,boss:true};const al=alive.filter(t=>!t.golem);if(G.teams.filter(t=>!t.golem).length<2)return al.length?null:{team:null};return al.length<=1?{team:al[0]||null}:null;}
+  if(G.mode==='geant'){if(G.bossDown)return{team:G.bossDown,boss:true};return alive.some(t=>!t.golem)?null:{team:null};}
   if(G.mode==='boss'&&G.story){if(G.bossDown)return{team:G.bossDown,boss:true};return alive.some(t=>t.id===0)?null:{team:alive[0]||G.teams[1]};}
-  if(G.mode==='boss'&&G.bossDown)return{team:G.bossDown,boss:true};
-  if(G.mode==='roi'){const d=alive.some(t=>t.side==='def'),at=alive.some(t=>t.side==='att');if(!d)return{side:'att'};if(!at)return{side:'def'};return null;}
+  if(G.mode==='boss'){if(G.bossDown)return{team:G.bossDown,boss:true};return alive.length?null:{team:null};}
+  if(G.mode==='roi'){const d=alive.some(t=>t.side==='def'),at=alive.some(t=>t.side==='att');if(!d&&!at)return{team:null,draw:true};if(!d)return{side:'att'};if(!at)return{side:'def'};return null;}
   if(alive.length<=1)return{team:alive[0]||null};return null;}
 // file d'attente des annonces (foehn, mort subite) pour ne pas les superposer
 const toastQ=[];let toastBusy=false;
@@ -3981,7 +3981,7 @@ function showOver(w){recordGame(w);
   if(w&&w.side){list=G.teams.filter(t=>t.side===w.side);team=list.find(t=>t.chars.some(c=>!c.dead))||list[0];}
   if(team){x.drawImage(team.spr.r,0,0);$('oC').hidden=false;$('oT').textContent='Victory';$('over').style.setProperty('--wc',team.ui);$('over').style.setProperty('--ws',isDark(team.ui)?'2px':'0px');
     $('oS').textContent=w&&w.boss?team.name+(G.mode==='geant'?' brise le tonneau sacré !':' abat le zeppelin géant !'):list?(w.side==='def'?(w.hold?'La brasserie a tenu ! Défense : ':'La brasserie tient ! Défense : '):'La brasserie est tombée ! Attaque : ')+list.map(t=>t.name).join(', '):team.name+' ('+TYPE_LABEL[team.type]+') reste debout.';$('oSl').hidden=false;}
-  else{x.drawImage(sprite(GLASS,LOGO_MAP),1,1);$('oC').hidden=true;$('oT').textContent=G.mode==='geant'?'Defeat':'Égalité';$('over').style.setProperty('--wc','#E5CFC0');$('over').style.setProperty('--ws','0px');$('oS').textContent=G.mode==='geant'?'Le Vieux de la montagne garde son tonneau.':'Plus personne debout.';$('oSl').hidden=true;}
+  else{x.drawImage(sprite(GLASS,LOGO_MAP),1,1);$('oC').hidden=true;$('oT').textContent=G.mode==='geant'||G.mode==='boss'?'Defeat':'Égalité';$('over').style.setProperty('--wc','#E5CFC0');$('over').style.setProperty('--ws','0px');$('oS').textContent=G.mode==='geant'?'Le Vieux de la montagne garde son tonneau.':G.mode==='boss'?'Le zeppelin géant n\u2019a pas été abattu.':w&&w.draw?'Match nul : les deux camps sont tombés.':'Plus personne debout.';$('oSl').hidden=true;}
   {const hum=G.teams.filter(t=>t.type==='human'),wins=list||(team?[team]:[]),lost=!team||(hum.length>0&&!wins.some(t=>t.type==='human'));
     if(lost&&team){$('oC').hidden=true;$('oT').textContent='Defeat';$('over').style.setProperty('--wc','#a8927f');$('over').style.setProperty('--ws','0px');}
     $('over').classList.toggle('lose',lost);const Q=lost?LOSE_Q:WIN_Q;$('oQ').textContent='« '+Q[Math.floor(NR()*Q.length)]+' »';$('oQ').hidden=G.cfg&&G.cfg.talk===false;w._lost=lost;}
