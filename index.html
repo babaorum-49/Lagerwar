@@ -211,6 +211,7 @@ svg{display:block}
     <div class="joy" id="joy" aria-label="Joystick de déplacement"><i id="knob"></i></div>
   </div>
   <div id="rpad">
+    <button type="button" class="cb" id="bPass" aria-label="Passer le tour" title="Passer le tour" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4 5l11 7L4 19z"/><rect x="17" y="5" width="3" height="14" rx="1"/></svg><small>Passer</small></button>
     <button class="cb" id="bShake" aria-label="Secouer la canette (passe le tour, ×2 au prochain)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4.5" width="8" height="15" rx="2.5"/><path d="M10 4.5V3.5h4v1M4 9l-1.5 1.5M4 15l-1.5-1.5M20 9l1.5 1.5M20 15l1.5-1.5"/></svg><small>Secouer</small></button>
     <button id="wbtn" aria-label="Canette en main : changer de canette"><img id="wimg" alt=""><span><small class="wcap">En main</small><span id="wname">Swaf</span><span id="wcnt">∞</span></span><i class="wsw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13l-3.5-3.5"/><path d="M20 15H7l3.5 3.5"/></svg><b>Changer</b></i></button>
     <button class="cb" id="bG" aria-label="Grappin (décapsuleur)"><b id="bGc">2</b><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" transform="rotate(36 12 12)" d="M8 1.5H16Q19 1.5 19 5V8.5Q19 12 16 13L15 14V20Q15 22.5 12 22.5Q9 22.5 9 20V14L8 13Q5 12 5 8.5V5Q5 1.5 8 1.5Z M8 4.8V9H10L12 7.2L14 9H16V4.8Z"/></svg><small>Grappin</small></button>
@@ -477,6 +478,7 @@ kbd{display:inline-block;min-width:22px;padding:0 6px;border-radius:7px;backgrou
         <div class="hcard"><b>Caméra</b><p>Glisser pour explorer, pincer pour zoomer. Bouton carte : vue d'ensemble.</p></div>
         <div class="hcard"><b>Escaliers (brasserie)</b><p>On monte en marchant ; utilise la commande Descendre pour passer dessous ou redescendre. Dans un bâtiment, maintenir cette touche (ou le joystick vers le bas) fait passer à travers le plancher, à l’étage du dessous.</p></div>
         <div class="hcard"><b>Choix du client</b><p>Option : en début de tour, touche un autre verre de ton équipe pour le jouer.</p></div>
+        <div class="hcard"><b>Passer le tour</b><p>Termine ton tour sans lancer ni consommer de munition.</p></div>
         <div class="hcard"><b>Clavier</b><p id="keyboardHelp"><kbd>←</kbd> <kbd>→</kbd> marcher · <kbd>↑</kbd> ou <kbd>Espace</kbd> sauter · <kbd>↓</kbd> ou <kbd>S</kbd> descendre · <kbd>G</kbd> grappin · <kbd>Tab</kbd> canettes · <kbd>F</kbd> secouer · <kbd>C</kbd> recentrer · <kbd>Échap</kbd> pause</p></div>
       </div>
     </section>
@@ -569,7 +571,7 @@ kbd{display:inline-block;min-width:22px;padding:0 6px;border-radius:7px;backgrou
   <div class="card2 sec2"><h2 id="seT"></h2><p id="seS"></p><button class="big" id="seNext">Chapitre suivant</button><button class="alt" id="seAgain">Rejouer</button><button class="alt" id="seMenu">Menu campagne</button></div>
 </div>
 <div id="musPick" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="mpT">
-  <div class="card2 helpc mpc"><header><h2 id="mpT">Musique</h2><button class="alt" id="musClose">Fermer</button></header><div class="mplist" id="musList"></div></div>
+  <div class="card2 helpc mpc"><header><h2 id="mpT">Musique</h2><div class="hbtns"><button type="button" class="alt" id="musToggle">Couper la musique</button><button type="button" class="alt" id="musClose">Fermer</button></div></header><div class="mplist" id="musList"></div></div>
 </div>
 <div id="minis" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="miT">
   <div class="card2 helpc">
@@ -625,7 +627,7 @@ kbd{display:inline-block;min-width:22px;padding:0 6px;border-radius:7px;backgrou
     <div class="hL">
       <div class="brand">
         <canvas id="logo" width="15" height="19"></canvas>
-        <div><h1>Gab's war</h1><span class="hsub">Lager est là</span><p>Soignez le mal par le malt</p></div>
+        <div><h1>Gab's war</h1><span class="hsub">Lager est là</span><p>Soignez le mal par le malt</p><div id="homeLanguages" role="group" aria-label="Langue"><button type="button" data-lang="fr" aria-label="Français" title="Français" aria-pressed="false"><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#244aa5" d="M0 0h8v16H0z"/><path fill="#fff" d="M8 0h8v16H8z"/><path fill="#ed2939" d="M16 0h8v16h-8z"/></svg><span>FR</span></button><button type="button" data-lang="en" aria-label="English" title="English" aria-pressed="false"><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#17356b" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 24 16M24 0 0 16"/><path stroke="#cf243b" stroke-width="1.5" d="m0 0 24 16M24 0 0 16"/><path stroke="#fff" stroke-width="6" d="M12 0v16M0 8h24"/><path stroke="#cf243b" stroke-width="3.5" d="M12 0v16M0 8h24"/></svg><span>EN</span></button><button type="button" data-lang="de" aria-label="Deutsch" title="Deutsch" aria-pressed="false"><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#171717" d="M0 0h24v5.34H0z"/><path fill="#db2029" d="M0 5.33h24v5.34H0z"/><path fill="#ffce32" d="M0 10.66h24V16H0z"/></svg><span>DE</span></button></div></div>
         <button type="button" id="admB" hidden aria-label="Désactiver le mode admin" title="Mode admin"><canvas id="admC" width="16" height="14"></canvas></button>
       </div>
       <button type="button" id="contB" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M9.5 7.2v9.6l7.6-4.8z" fill="var(--jaune)"/></svg><span><b>Continuer</b><small id="contS"></small></span></button>
@@ -750,6 +752,13 @@ const I18N=(()=>{
  for(const [k,v] of Object.entries(raw))dict[norm(k)]=v;
  const choose=(en,de)=>lang==='en'?en:de;
  function add(k,en,de){dict[norm(k)]=[en,de];}
+ add('Coupée','Off','Aus');
+ add('en cours','Playing','Läuft');
+ add('Couper la musique','Mute music','Musik aus');
+ add('Activer la musique','Unmute music','Musik an');
+ add('Passer le tour','Skip turn','Zug überspringen');
+ add('Passer','Skip','Passen');
+ add('Termine ton tour sans lancer ni consommer de munition.','End your turn without firing or using ammo.','Beende deinen Zug ohne Schuss oder Munitionsverbrauch.');
  add('Tir allié','Friendly fire','Eigenbeschuss');
  add('Sans tir allié, les projectiles traversent les alliés ; dégâts de zone à 50 %, recul inchangé.','With friendly fire off, shots pass through allies; area damage is halved, knockback unchanged.','Ohne Eigenbeschuss durchdringen Geschosse Verbündete; halber Flächenschaden, unveränderter Rückstoß.');
  function exact(s){const v=dict[norm(s)];return v?v[lang==='en'?0:1]:null;}
@@ -802,8 +811,9 @@ const I18N=(()=>{
  const attrNames=['title','aria-label','placeholder'];
  function attr(el,a){const cur=el.getAttribute(a);if(cur===null)return;let m=attrs.get(el);if(!m){m={};attrs.set(el,m);}let rec=m[a];if(!rec||cur!==rec.out)rec={src:cur,out:cur};const out=tr(rec.src);rec.out=out;m[a]=rec;if(cur!==out)el.setAttribute(a,out);}
  function scan(root){if(root.nodeType===3){text(root);return;}if(root.nodeType!==1||root.closest(ignored))return;for(const a of attrNames)attr(root,a);const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=walker.nextNode()){if(n.nodeType===3)text(n);else if(!n.closest(ignored))for(const a of attrNames)attr(n,a);}}
- function update(){document.documentElement.lang=lang;const sel=document.getElementById('languageSelect');if(sel)sel.value=lang;const note=document.getElementById('languageNote');if(note)note.hidden=lang==='fr';scan(document.getElementById('app'));}
- function init(){const sel=document.getElementById('languageSelect');sel.addEventListener('change',()=>{lang=supported.includes(sel.value)?sel.value:'fr';try{localStorage.setItem(key,lang);}catch(_){}update();});update();
+ function update(){document.documentElement.lang=lang;const sel=document.getElementById('languageSelect');if(sel)sel.value=lang;document.querySelectorAll('#homeLanguages [data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));const note=document.getElementById('languageNote');if(note)note.hidden=lang==='fr';scan(document.getElementById('app'));}
+ function setLanguage(l){lang=supported.includes(l)?l:'fr';try{localStorage.setItem(key,lang);}catch(_){}update();}
+ function init(){const sel=document.getElementById('languageSelect');sel.addEventListener('change',()=>setLanguage(sel.value));document.querySelectorAll('#homeLanguages [data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));update();
  const ob=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')text(m.target);else if(m.type==='attributes'){if(!m.target.closest(ignored))attr(m.target,m.attributeName);}else for(const n of m.addedNodes)scan(n);}});ob.observe(document.getElementById('app'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrNames});}
  return{tr,add,init,get lang(){return lang;}};
 })();
@@ -3898,7 +3908,7 @@ function update(dt){
         if(c.team.type==='human'&&G.mode!=='entrainement'){const mx=moveX(),dn=wantDown();if(!dn)G.downT=0;if(mx&&!G.rope)walk(c,mx,dt);else if(!G.rope&&!c.air&&dn&&onPlatC(c)){dropDown(c);requestCameraFollow(c);}else if(!G.rope&&!c.air&&dn&&!mx){G.downT=(G.downT||0)+dt;if(G.downT>.35){G.downT=0;if(floorDrop(c)){requestCameraFollow(c);G.pickable=false;}}}}
         if(barOk(c)&&!c.air&&c.x>=T.bar.x0&&c.x<=T.bar.x1&&Math.abs(c.y-T.bar.y)<10&&c.hp<mhp(c)){G.barUsed=true;c.barDone=true;if(c.team.type==='human'&&!G.demo&&!G.replay&&(c.team.bars=(c.team.bars||0)+1)>=3)Troph.unlock('commerce');const h=Math.min(10,mhp(c)-c.hp);c.hp+=h;addText(c.x,c.y-36,'+'+h+' TOURNEE !','#7fdc6a');drunkHit(c);SFX.pickup();light(c.x,c.y-MID,30,'#ffcf6a',.5,.8);for(let q=0;q<10;q++)part(c.x+rand(-5,5),c.y-HH,rand(-12,12),rand(-40,-15),rand(.5,.9),'#fff3c4',{type:'bubble',g:-6});}
         else updateAI(dt);
-        if(G.state==='aim'&&G.timer<=0){cancelRope();G.state='resolve';G.calm=0;G.resolveT=0;G.aim.drag=null;cancelAimPointer();closePanel();}
+        if(G.state==='aim'&&G.timer<=0)finishTurnWithoutShot();
       }
     }else if(G.state==='shake')updShake(dt);
     else if(G.state==='resolve')updateResolve(dt);
@@ -4300,13 +4310,22 @@ function updHud(){
   const w=WK[t.weapon],n=t.ammo[w.k],live=shakeLive(t,w.k);
   setTxt('wname',wName(w));{const cnt=w.grapple?'×'+Math.max(0,ROPE_MAX-(G.ropeN||0)):w.melee&&!flickReady(t)?'Recharge':n===Infinity?'∞':'×'+n;setTxt('wcnt',cnt);const lab='Canette en main : '+wName(w)+' '+cnt+(live?', secouée ×2':'')+'. Changer de canette';if(hudPrev.wlab!==lab){hudPrev.wlab=lab;$('wbtn').setAttribute('aria-label',lab);$('wbtn').classList.toggle('shk',!!live);}}
   {const ik=w.k+(w.bottle&&crafty()?'c':'');if(hudPrev.wimg!==ik){hudPrev.wimg=ik;$('wimg').src=wIcon(w);}}
-  const on=canControl();const cc=on?'':'off';if(hudPrev.ctrl!==cc){hudPrev.ctrl=cc;$('ctrl').className=cc;}
+  const on=canControl();$('bPass').disabled=!canPassTurn();const cc=on?'':'off';if(hudPrev.ctrl!==cc){hudPrev.ctrl=cc;$('ctrl').className=cc;}
   const sh=!canShake(),charged=!!shakeSlots(t)[w.k],shKey=sh+'|'+charged;if(hudPrev.sh!==shKey){hudPrev.sh=shKey;$('bShake').disabled=sh;$('bShake').querySelector('small').textContent=charged?'Secouée':'Secouer';$('bShake').title=charged?'Déjà secouée : lance cette bière avant de la secouer à nouveau.':'Secouer : passe le tour, rayon ×2 au prochain lancer';$('bShake').setAttribute('aria-label',$('bShake').title);}
   {const tr=G.mode==='entrainement';if(hudPrev.trn!==tr){hudPrev.trn=tr;$('bG').hidden=tr;$('bJ').hidden=tr;$('joy').style.visibility=tr?'hidden':'';}const left=Math.max(0,ROPE_MAX-(G.ropeN||0)),eq=t.weapon==='decap'||!!G.rope,gd=tr||!canControl()||(!eq&&(left<=0||G.walkLeft<10)),k=left+(gd?'d':'')+(eq?'e':'');if(hudPrev.gd!==k){hudPrev.gd=k;$('bG').disabled=gd;$('bG').classList.toggle('on',eq);$('bG').classList.toggle('cancel',eq);$('bG').querySelector('small').textContent=eq?'Annuler':'Grappin';$('bGc').textContent=left;$('bG').setAttribute('aria-label','Grappin (décapsuleur) : '+left+' restant'+(left>1?'s':'')+(eq?' — appuyer pour annuler':''));}}
   const hint=!(on&&!G.aim.drag&&!cam.free&&G.turnCount<=6);if(hudPrev.hint!==hint){hudPrev.hint=hint;$('hint').hidden=hint;}
   const bc=!(cam.free&&!overview&&G.state!=='over');if(hudPrev.bc!==bc){hudPrev.bc=bc;$('bCenter').hidden=bc;}
 }
 function canControl(){return G&&!G.demo&&!G.paused&&G.state==='aim'&&G.active&&!G.active.dead&&G.active.hp>0&&G.active.team.type==='human';}
+function canPassTurn(){return !!(canControl()&&!G.replay&&!VN.on&&!G.panel);}
+// Same resolve path as a timeout; allow airborne characters and pending effects to settle.
+function finishTurnWithoutShot(){
+  if(!G||G.state!=='aim')return false;
+  cancelRope();if(G.active&&G.active.team.weapon==='decap')restoreRopeWeapon(G.active.team);
+  G.state='resolve';G.calm=0;G.resolveT=0;G.aim.drag=null;G.aim.power=0;G.pickable=false;
+  cancelAimPointer();closePanel();resetKeys();endJoy();return true;
+}
+function passTurn(){if(!canPassTurn())return false;if(!finishTurnWithoutShot())return false;$('bPass').disabled=true;SFX.select();return true;}
 const flashT={};
 function showFlash(id,t,s,col,ms){const el=$(id);el.style.setProperty('--to',isDark(col)?LIGHT_OL:'transparent');$(id==='banner'?'bnT':'tsT').textContent=t;$(id==='banner'?'bnS':'tsS').textContent=s;el.style.setProperty('--tc',col);el.classList.add('on');clearTimeout(flashT[id]);flashT[id]=setTimeout(()=>el.classList.remove('on'),ms);}
 function openPanel(){if(G&&G.tf)G.tf.panel=true;
@@ -4484,6 +4503,7 @@ joyEl.addEventListener('pointercancel',endJoy);
 joyEl.addEventListener('lostpointercapture',e=>{if(e.pointerId===joy.id)endJoy();});
 $('bJ').addEventListener('pointerdown',e=>{e.preventDefault();if(canControl())jump(G.active,moveX()?Math.sign(moveX())*Math.max(.6,Math.abs(moveX())):0);});
 $('bShake').addEventListener('click',()=>{if(canShake())startShake();});
+$('bPass').addEventListener('click',passTurn);
 function grappleBtn(){if(!canControl()||G.mode==='entrainement'||(G.story&&!G.story.unl.has('decap')))return;const c=G.active,t=c.team;
   if(G.rope){cancelRope();SFX.select();return;}
   if(t.weapon==='decap'){restoreRopeWeapon(t);G.aim.drag=null;ptr.mode=null;SFX.select();return;}
@@ -4649,9 +4669,11 @@ function setAdmin(v){ADMIN=!!v;try{v?localStorage.setItem(ADM_KEY,'1'):localStor
 function admUI(){$('admB').hidden=!ADMIN;}
 function musIdx(){const o=musOpts();if(!SFX.music)return o.length-1;const i=o.findIndex(e=>e[1]&&e[0]===Music.track);return i<0?0:i;}
 function syncMus(){const o=campaignMusic&&SFX.music?([...(MUS_BASE.map(e=>[e[0],e[2]])),...STO_MUS,['manouche','Swing compris'],['jazz5','Take five beers'],['abitw','Another Beer in the Wall']].find(e=>e[0]===Music.track)||[Music.track,Music.track]):null;const label=o?[o[0],true,o[1],o[1]]:musOpts()[musIdx()];$('musT').textContent=label[2];$('musHt').textContent=label[2];$('pMus').textContent='Musique : '+label[3];$('bMus').classList.toggle('mute',!SFX.music);}
-function cycleMus(){if(campaignMusic)return;SFX.init();const O=musOpts(),o=O[(musIdx()+1)%O.length];Music.track=o[0];SFX.music=o[1];syncMus();savePrefs();}
-function openMus(){if(campaignMusic)return;SFX.init();const O=musOpts(),cur=musIdx();$('musList').innerHTML=O.map((o,i)=>`<button type="button" class="mpk${i===cur?' on':''}" data-i="${i}">${escH(o[2])}${i===cur?' <small>en cours</small>':''}</button>`).join('');$('musPick').hidden=false;}
-$('musList').addEventListener('click',e=>{if(campaignMusic)return;const b=e.target.closest('.mpk');if(!b)return;const o=musOpts()[+b.dataset.i];Music.track=o[0];SFX.music=o[1];syncMus();savePrefs();openMus();});
+function cycleMus(){if(campaignMusic)return;SFX.init();const O=musOpts(),o=O[(musIdx()+1)%O.length];if(o[1])Music.track=o[0];SFX.music=o[1];syncMus();savePrefs();}
+function renderMus(){const list=$('musList'),top=list.scrollTop,O=musOpts().filter(o=>o[1]);list.innerHTML=O.map((o,i)=>{const active=SFX.music&&Music.track===o[0];return `<button type="button" class="mpk${active?' on':''}" data-i="${i}" aria-pressed="${active}">${escH(o[2])}${active?' <small>en cours</small>':''}</button>`;}).join('');list.scrollTop=top;const toggle=$('musToggle');toggle.textContent=SFX.music?'Couper la musique':'Activer la musique';toggle.classList.toggle('muted',!SFX.music);}
+function openMus(){if(campaignMusic)return;SFX.init();$('musPick').hidden=false;renderMus();$('musList').scrollTop=0;}
+$('musToggle').addEventListener('click',()=>{if(campaignMusic)return;SFX.init();if(!SFX.music&&!musOpts().some(o=>o[1]&&o[0]===Music.track))Music.track=MUS_BASE[0][0];SFX.music=!SFX.music;syncMus();savePrefs();renderMus();});
+$('musList').addEventListener('click',e=>{if(campaignMusic)return;const b=e.target.closest('.mpk');if(!b)return;const o=musOpts().filter(o=>o[1])[+b.dataset.i];if(!o)return;Music.track=o[0];SFX.music=true;syncMus();savePrefs();renderMus();});
 $('musClose').addEventListener('click',()=>{$('musPick').hidden=true;});
 // le chien (bouvier appenzellois) : visible seulement en mode admin, il le désactive
 {const D=['..KK........KK..','.KKKK......KKKK.','.KKKKKKKKKKKKKK.','KKKKKKKWWKKKKKKK','KKKTKKKWWKKKTKKK','KKEEKKWWWWKKEEKK','KKTTKWWWWWWKTTKK','.KTTWWWWWWWWTTK.','.KTWWWWNNWWWWTK.','..TWWWNNNNWWWT..','..TTWWWWWWWWTT..','...TTWWWWWWTT...','....TTTWWTTT....','......TTTT......'],
@@ -7753,6 +7775,35 @@ html[lang="de"] #vnChB button,html[lang="en"] #vnChB button{white-space:normal;o
 html[lang="de"] #stGrid .stx,html[lang="en"] #stGrid .stx{min-width:0;overflow-wrap:anywhere}
 html[lang="de"] #vnN,html[lang="en"] #vnN{max-width:75%;overflow-wrap:anywhere}
 html[lang="de"] #mcard p,html[lang="en"] #mcard p{overflow-wrap:anywhere}
+</style>
+<style id="qol18-pass-turn">
+/* Mobile: extend the action cluster on its inner side, mirrored for left-handed play. */
+#rpad #bPass small{display:block;font-size:10px;font-weight:800;line-height:1.05;text-align:center}
+#rpad #bPass:disabled{opacity:.32;pointer-events:none}
+@media (pointer:coarse){
+  #rpad{width:242px}
+  #rpad #bPass{right:188px;bottom:2px;width:52px;height:52px;gap:1px}
+  #rpad #bPass svg{width:22px;height:22px}
+  #app[data-ctl-hand=left] #rpad #bPass{right:auto;left:188px}
+}
+@media (pointer:fine){
+  #rpad #bPass small{font-size:clamp(12px,1.55cqh,15px)}
+}
+</style>
+<style id="qol19-music-language">
+#homeLanguages{display:flex;gap:5px;align-items:center;margin-top:8px;flex-wrap:wrap}
+#homeLanguages button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;min-width:48px;padding:4px 7px;border:2px solid #68554a;border-radius:9px;background:#30241e;color:var(--craft);font-size:12px;font-weight:800}
+#homeLanguages button[aria-pressed=true]{background:var(--ink);border-color:var(--jaune);color:var(--jaune)}
+#homeLanguages svg{width:23px;height:16px;border-radius:2px;flex:none;overflow:hidden;box-shadow:0 0 0 1px #fff4}
+#musPick .mpc{width:min(570px,100%);max-height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden;gap:8px}
+#musPick .mpc header{position:relative;top:auto;flex:none;z-index:2;gap:8px;padding:0 0 4px;align-items:center}
+#musPick .hbtns{gap:6px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+#musPick .hbtns button{white-space:nowrap;font-size:14px;padding:0 10px;min-height:40px}
+#musToggle.muted{background:var(--ink);color:var(--jaune)}
+#musPick .mplist{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 2px 4px;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#musPick .mpk{flex:none;min-height:44px}
+@container (max-height:420px){#musPick .mpc{padding:10px 14px;gap:4px}#musPick .mpc header h2{font-size:22px}#homeLanguages{margin-top:5px}#homeLanguages button{min-height:32px;padding:3px 5px}}
+@container (max-width:430px){#musPick .mpc header{flex-wrap:wrap}#musPick .hbtns{margin-left:auto}}
 </style>
 </body>
 </html>
