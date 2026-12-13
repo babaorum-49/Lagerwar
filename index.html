@@ -1394,7 +1394,8 @@ function genWorld(rng,mode='vallonne'){
   const put=(x,y,c)=>{if(x<0||y<0||x>=WW||y>=WH)return;const k=(y*WW+x)*4;d[k]=c[0];d[k+1]=c[1];d[k+2]=c[2];d[k+3]=255;};
   const sput=(x,y,c)=>{if(x<0||y<0||x>=WW||y>=WH)return;mask[y*WW+x]=1;put(x,y,c);};
   // Fondation locale : 12 pixels de terrain existant, sans élargir l'emprise du bâtiment.
-  const foundation=(a,b,base)=>{if(!hard)hard=new Uint8Array(WW*WH);for(let x=Math.max(0,a);x<Math.min(WW,b);x++)for(let y=Math.max(0,base);y<Math.min(WH,base+12);y++)if(mask[y*WW+x])hard[y*WW+x]=1;};
+  const foundationRanges=[];
+  const foundation=(a,b,base)=>{foundationRanges.push({a,b,base});if(!hard)hard=new Uint8Array(WW*WH);for(let x=Math.max(0,a);x<Math.min(WW,b);x++)for(let y=Math.max(0,base);y<Math.min(WH,base+12);y++)if(mask[y*WW+x])hard[y*WW+x]=1;};
   const F5={B:['110','101','110','101','110'],R:['110','101','110','101','101'],A:['010','101','111','101','101'],S:['011','100','010','001','110'],E:['111','100','110','100','111'],I:['111','010','010','010','111'],M:['101','111','111','101','101'],L:['100','100','100','100','111'],T:['111','010','010','010','010'],J:['001','001','001','101','010'],Z:['111','001','010','100','111'],V:['101','101','101','101','010'],N:['110','101','101','101','101'],U:['101','101','101','101','111'],C:['011','100','100','100','011'],O:['010','101','101','101','010'],'0':['111','101','101','101','111'],'1':['010','110','010','010','111'],'2':['111','001','111','100','111'],'3':['111','001','111','001','111'],'4':['101','101','111','001','001'],'5':['111','100','111','001','111'],'6':['111','100','111','101','111'],'7':['111','001','010','010','010'],'8':['111','101','111','101','111'],'9':['111','101','111','001','111'],H:['101','101','111','101','101'],D:['110','101','101','101','110'],' ':['000','000','000','000','000']};
   const text=(str,x,y,c,f)=>str.split('').forEach((ch,ci)=>F5[ch].forEach((row,ry)=>row.split('').forEach((v,rx)=>{if(v==='1')(f||put)(x+ci*4+rx,y+ry,c);})));
   const line=(ax,ay,bx,by,c,f)=>{const n=Math.max(Math.abs(bx-ax),Math.abs(by-ay))||1;for(let i=0;i<=n;i++)(f||put)(Math.round(ax+(bx-ax)*i/n),Math.round(ay+(by-ay)*i/n),c);};
@@ -1945,7 +1946,7 @@ function genWorld(rng,mode='vallonne'){
     // non solide déjà visible, conserver le pixel final à l'identique (sans collision).
     if(wallImg){const wd=wallImg.data;for(let k=0;k<WW*WH;k++){const i=k*4;if(!wd[i+3])continue;if(!mask[k]&&d[i+3]){wd.set(d.subarray(i,i+4),i);continue;}const r=wd[i],g=wd[i+1],b=wd[i+2],l=r*.3+g*.59+b*.11;wd[i]=(r+(l-r)*DS)*(1-A)+HZ[0]*A;wd[i+1]=(g+(l-g)*DS)*(1-A)+HZ[1]*A;wd[i+2]=(b+(l-b)*DS)*(1-A)+HZ[2]*A;}}}
   const cv=mkCanvas(WW,WH),ctx=cv.getContext('2d');ctx.putImageData(img,0,0);
-  return{wallImg,hard,range,ledges:LEDGES,noel:!!(LAC&&LAC.noel),spots,snowLine,topY0:top,castle,bar,plat,mask,goo,img,cv,ctx,dirty:false,houses,wins,chimneys,d0:Infinity,d1:Infinity,d2:-Infinity,d3:-Infinity};
+  return{wallImg,hard,foundationRanges,range,ledges:LEDGES,noel:!!(LAC&&LAC.noel),spots,snowLine,topY0:top,castle,bar,plat,mask,goo,img,cv,ctx,dirty:false,houses,wins,chimneys,d0:Infinity,d1:Infinity,d2:-Infinity,d3:-Infinity};
 }
 
 // Socle profond des terrains sans eau, commun à la campagne et aux parties libres.
@@ -2000,6 +2001,7 @@ function extendLakeEdges(t){
   if(t.wallImg)t.wallImg=new ImageData(pad(t.wallImg.data,4),newW,WH);
   t.img=img;t.cv=mkCanvas(newW,WH);t.ctx=t.cv.getContext('2d');t.ctx.putImageData(img,0,0);
   shiftIntervals(t.houses);shiftIntervals(t.ledges);
+  for(const f of t.foundationRanges||[]){f.a+=p;f.b+=p;}
   for(const ls of [t.spots,t.wins,t.chimneys,CRATES,t.castle&&t.castle.spots,t.range&&t.range.tgt])for(const o of ls||[])shiftPoint(o);
   shiftBounds(t.castle);shiftBounds(t.bar);if(t.range)shiftPoint(t.range.stand);
   WW=newW;
@@ -3053,11 +3055,22 @@ function splitCham(p,x,y,vx,vy,impact){
 
 // ================== EFFETS ==================
 function light(x,y,r,col,d,int){if(G.lights.length<60)G.lights.push({x,y,r,col,t:0,d,int});}
+// Le socle bloque le creusement par une explosion venant du dessus.
+// Le terrain en dehors de son emprise ou atteint par dessous reste destructible.
+function foundationShields(x,y,cx,cy){
+  for(const f of T.foundationRanges||[]){
+    const bottom=f.base+11;
+    if(x<f.a||x>=f.b||y<=bottom||cy>bottom)continue;
+    const q=cx+(x-cx)*(bottom-cy)/(y-cy);
+    if(q>=f.a&&q<f.b&&T.hard&&T.hard[bottom*WW+Math.floor(q)])return true;
+  }
+  return false;
+}
 function carve(cx,cy,r){
   const r2=r*r,rim=(r+2.6)**2,d=T.img.data;
   for(let y=Math.floor(cy-r-3);y<=cy+r+3;y++){if(y<0||y>=WH)continue;for(let x=Math.floor(cx-r-3);x<=cx+r+3;x++){if(x<0||x>=WW)continue;
     const dx=x-cx,dy=y-cy,q=dx*dx+dy*dy,k=y*WW+x;
-    if(T.hard&&T.hard[k])continue;
+    if(T.hard&&T.hard[k]||foundationShields(x,y,cx,cy))continue;
     if(q<=r2){T.mask[k]=0;T.goo[k]=0;d[k*4+3]=0;if(T.plat)T.plat[k]=0;}
     else if(q<=rim&&T.mask[k]){d[k*4]*=.55;d[k*4+1]*=.5;d[k*4+2]*=.48;}}}
   markDirty(cx-r-4,cy-r-4,cx+r+4,cy+r+4);
@@ -3636,7 +3649,7 @@ function simFrom(P,wind){
 function simShot(c,a,p,wind){const lp=launchPos(c,a),v=p*MAXV*G.throwMul;return simFrom({x:lp.x,y:lp.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,owner:c,age:0},wind);}
 // Prédiction de risque indépendante du niveau de précision. Aucune mutation du terrain.
 function blastFallRisk(o,vx,vy,cx,cy,r,damage){
-  let x=o.x,y=o.y-.1;const masked=(xx,yy)=>cfoot(xx,yy,o)&&(Math.hypot(xx-cx,yy-cy)>r||T.hard&&T.hard[Math.floor(yy)*WW+Math.floor(xx)]);
+  let x=o.x,y=o.y-.1;const masked=(xx,yy)=>cfoot(xx,yy,o)&&(Math.hypot(xx-cx,yy-cy)>r||T.hard&&T.hard[Math.floor(yy)*WW+Math.floor(xx)]||foundationShields(Math.floor(xx),Math.floor(yy),cx,cy));
   const dt=.02;
   for(let i=0;i<240;i++){
     vy+=GRAV*dt;let nx=x+vx*dt,ny=y+vy*dt;
