@@ -1,11 +1,18 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="lager-loading">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style id="qol32-startup">
+html.lager-loading,html.lager-loading body{background:#17131c!important}
+html.lager-loading #app{visibility:hidden!important}
+#beerTransition{position:absolute;inset:0;width:100%;height:100%;z-index:10000;pointer-events:auto;touch-action:none;display:block;image-rendering:pixelated}
+#beerTransition[hidden]{display:none!important}
+</style>
+<noscript><style>html.lager-loading #app{visibility:visible!important}</style></noscript>
 <script>
 (function(){var shown=false;
- function show(t){if(shown||window.__gabsOK)return;var e=document.getElementById('introErr'),m=document.getElementById('introErrT');if(!e||!m)return;shown=true;m.textContent=t;e.hidden=false;var p=document.querySelector('#intro .tts');if(p)p.style.display='none';}
+ function show(t){if(shown||window.__gabsOK)return;var e=document.getElementById('introErr'),m=document.getElementById('introErrT');if(!e||!m)return;shown=true;m.textContent=t;e.hidden=false;document.documentElement.classList.remove('lager-loading');var p=document.querySelector('#intro .tts');if(p)p.style.display='none';}
  window.addEventListener('error',function(ev){show('Le jeu n\u2019a pas pu démarrer sur ce navigateur'+(ev&&ev.message?' ('+ev.message+')':'')+'. Ouvrez-le avec Chrome, Firefox ou Safari à jour.');});
  window.addEventListener('load',function(){setTimeout(function(){show('Le jeu n\u2019a pas pu démarrer sur ce navigateur. Ouvrez-le avec Chrome, Firefox ou Safari à jour.');},2500);});
 })();
@@ -721,6 +728,7 @@ kbd{display:inline-block;min-width:22px;padding:0 6px;border-radius:7px;backgrou
   <div id="introErr" class="ierr" hidden><p id="introErrT"></p><a class="ilink" href="https://babaorum-49.github.io/Lagerwar/" target="_blank" rel="noopener">Jouer en ligne</a></div>
   <noscript><style>#intro .tts{display:none}</style><div class="ierr"><p>Cet aperçu bloque le jeu (JavaScript désactivé). Sur iPhone, un fichier de jeu ne peut pas s’ouvrir dans le navigateur : touchez « Jouer en ligne ». Sur Android, ouvrez le fichier avec Chrome ou Firefox.</p><a class="ilink" href="https://babaorum-49.github.io/Lagerwar/" target="_blank" rel="noopener">Jouer en ligne</a></div></noscript>
 </div>
+<canvas id="beerTransition" hidden aria-hidden="true"></canvas>
 </div>
 <style>
 #intro{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqh;background:#231b17;color:#E5CFC0;cursor:pointer;text-align:center;padding:4cqh 6cqw;
@@ -858,6 +866,182 @@ const I18N=(()=>{
  add("nouveau record !","new record!","neuer Rekord!");
  add("Brasserie","Brewery","Brauerei");
  add("Taverne","Tavern","Taverne");
+ add("Psst…","Psst…","Psst…");
+ add("Il existe des mini-jeux cachés quelque part.","There are hidden minigames somewhere.","Irgendwo gibt es versteckte Minispiele.");
+ add("10 parties déjà !","10 games already!","Schon 10 Spiele!");
+ add("Mais as-tu vraiment bien regardé les menus ?","But have you really explored the menus?","Aber hast du dir die Menüs wirklich genau angesehen?");
+ add("Tenez le plus de tours possible : détruisez chaque vague de mini-zeppelins pour faire venir la suivante. Ils ricanent, mais ils ne volent pas.","Survive as many turns as possible: destroy each wave of mini-zeppelins to summon the next. They snicker, but they don't fly.","Halte möglichst viele Runden durch: Vernichte jede Welle von Mini-Zeppelinen, damit die nächste kommt. Sie kichern, aber fliegen nicht.");
+ add("Touche les cibles depuis le comptoir. Canettes à volonté, et les cibles ne ripostent pas.","Hit the targets from the bar. Unlimited cans, and the targets don't shoot back.","Triff die Ziele von der Theke aus. Unbegrenzte Dosen, und die Ziele schießen nicht zurück.");
+ add("Brise le tonneau sacré que tient le géant. Toutes les deux actions, il frappe ou invoque des golems.","Smash the sacred keg held by the giant. Every two actions, he strikes or summons golems.","Zerstöre das heilige Fass des Riesen. Alle zwei Aktionen schlägt er zu oder beschwört Golems.");
+ add("Abats le Dr. adverse, reconnaissable à sa casquette et son cigare, et protège le tien.","Take down the enemy Dr., recognizable by his cap and cigar, and protect yours.","Schalte den gegnerischen Dr. mit Mütze und Zigarre aus und beschütze deinen eigenen.");
+ add("commence la partie !","starts the game!","beginnt das Spiel!");
+ add("vers la droite →","to the right →","nach rechts →");
+ add("← vers la gauche","← to the left","← nach links");
+ add("+1 canette de chaque (La maudite comprise)","+1 can of each (including the cursed one)","+1 Dose jeder Sorte (auch die verfluchte)");
+ add("dernier tour à tenir","last turn to hold","letzte Runde durchhalten");
+ add("équipé","equipped","ausgerüstet");
+ add("déjà utilisé","already used","bereits benutzt");
+ add("le Dr.","the Dr.","der Dr.");
+ add("Même la plus grande tempête finit dans un verre.","Even the greatest storm ends up in a glass.","Selbst der größte Sturm endet im Glas.");
+ add("Certains cherchent la vérité, moi j’ai trouvé la tireuse.","Some seek the truth; I found the beer tap.","Manche suchen die Wahrheit, ich fand den Zapfhahn.");
+ add("La mousse retombe, la gloire demeure.","Foam settles, glory remains.","Der Schaum fällt, der Ruhm bleibt.");
+ add("Je ne suis pas ivre de pouvoir, mais presque.","I'm not drunk on power, but almost.","Ich bin nicht machttrunken, aber fast.");
+ add("Le dernier verre debout écrit l’histoire.","The last glass standing writes history.","Das letzte stehende Glas schreibt Geschichte.");
+ add("La bière coule, le temps passe, ma grandeur demeure.","Beer flows, time passes, my greatness remains.","Bier fließt, Zeit vergeht, meine Größe bleibt.");
+ add("L’univers est vaste, mais ma soif de victoire l’est davantage.","The universe is vast, but my thirst for victory is greater.","Das Universum ist weit, mein Siegesdurst ist größer.");
+ add("On ne naît pas pinte, on le devient.","You're not born a pint; you become one.","Zum Bierglas wird man erst gemacht.");
+ add("La victoire n’est qu’une défaite qui a bien fermenté.","Victory is just defeat that fermented well.","Sieg ist nur eine gut vergorene Niederlage.");
+ add("Au sommet de la sagesse se trouve un décapsuleur.","At the peak of wisdom lies a bottle opener.","Auf dem Gipfel der Weisheit liegt ein Flaschenöffner.");
+ add("La vie est une bière, et je viens d’en boire la lie.","Life is a beer, and I've just drunk the dregs.","Das Leben ist ein Bier, und ich habe gerade den Bodensatz getrunken.");
+ add("Être ou ne plus être… rempli.","To be or not to be… full.","Sein oder nicht mehr … voll sein.");
+ add("Le verre était à moitié plein. Il est maintenant cassé.","The glass was half full. Now it's broken.","Das Glas war halb voll. Jetzt ist es kaputt.");
+ add("J’avais la pression, mais pas le débit.","I had the pressure, but not the flow.","Ich hatte den Druck, aber keinen Durchfluss.");
+ add("Ainsi s’achève ma fermentation.","Thus ends my fermentation.","So endet meine Gärung.");
+ add("Le destin m’a décapsulé.","Fate popped my cap.","Das Schicksal hat mich entkorkt.");
+ add("Même les meilleures bières ont une date de péremption.","Even the best beers have an expiry date.","Auch die besten Biere haben ein Haltbarkeitsdatum.");
+ add("La défaite est un breuvage difficile à avaler.","Defeat is a bitter drink to swallow.","Niederlage ist ein bitterer Trunk.");
+ add("Je ne suis pas mort, je suis consigné.","I'm not dead, I'm returnable.","Ich bin nicht tot, ich bin Mehrweg.");
+ add("Poussière tu étais, calcin tu redeviendras.","Dust you were, glass cullet you shall become.","Staub warst du, Altglas wirst du wieder sein.");
+ add("Le néant a un arrière-goût de houblon.","The void has a hoppy aftertaste.","Das Nichts hat einen hopfigen Nachgeschmack.");
+ add("J’aurais dû rester au frais.","I should have stayed chilled.","Ich hätte kühl bleiben sollen.");
+ add("Tout n’est que mousse et vanité.","All is foam and vanity.","Alles ist Schaum und Eitelkeit.");
+ add("Le fond du verre est parfois le fond du gouffre.","The bottom of the glass is sometimes rock bottom.","Der Glasboden ist manchmal der tiefste Abgrund.");
+ add("Pause (Échap)","Pause (Esc)","Pause (Esc)");
+ add("Vue d’ensemble","Overview","Übersicht");
+ add("Choisir une canette (E)","Choose a can (E)","Dose wählen (E)");
+ add("Glisse vers une canette, relâche pour la choisir","Slide to a can and release to select it","Zur Dose wischen und zum Auswählen loslassen");
+ add("Survole une canette pour voir son effet","Hover over a can to see its effect","Über eine Dose fahren, um ihre Wirkung zu sehen");
+ add("Touche une canette pour voir son effet","Tap a can to see its effect","Tippe auf eine Dose, um ihre Wirkung zu sehen");
+ add("Déjà équipé","Already equipped","Bereits ausgerüstet");
+ add("Plus en stock","Out of stock","Nicht mehr verfügbar");
+ add("Relâche pour la choisir","Release to select","Zum Auswählen loslassen");
+ add("Clique pour la choisir","Click to select","Zum Auswählen klicken");
+ add("Touche-la encore pour la choisir","Tap again to select","Zum Auswählen erneut tippen");
+ add("illimitée","unlimited","unbegrenzt");
+ add("à ramasser","to collect","zum Aufsammeln");
+ add("2 au départ","2 at start","2 zu Beginn");
+ add("1 au départ","1 at start","1 zu Beginn");
+ add("Activé","Enabled","Aktiviert");
+ add("Désactivé","Disabled","Deaktiviert");
+ add("Tout est ouvert. Le chien du menu principal le désactive.","Everything is unlocked. The dog on the main menu disables it.","Alles ist freigeschaltet. Der Hund im Hauptmenü deaktiviert es.");
+ add("Retour à la version normale.","Back to normal mode.","Zurück zum normalen Modus.");
+ add("Forme du verre","Glass shape","Glasform");
+ add("Ajouter une touche","Add a key","Taste hinzufügen");
+ add("Modification annulée.","Change cancelled.","Änderung abgebrochen.");
+ add("Touche non disponible. Choisis une lettre, un chiffre, une flèche, Espace ou Tab.","Key unavailable. Choose a letter, number, arrow, Space or Tab.","Taste nicht verfügbar. Wähle einen Buchstaben, eine Zahl, Pfeiltaste, Leertaste oder Tab.");
+ add("Touches enregistrées.","Keys saved.","Tasten gespeichert.");
+ add("Touches par défaut restaurées.","Default keys restored.","Standardtasten wiederhergestellt.");
+ add("Le tuto s’affichera à la prochaine partie","The tutorial will appear in the next game","Das Tutorial erscheint im nächsten Spiel");
+ add("Horde : il faut au moins une équipe.","Horde: at least one team is required.","Horde: Mindestens ein Team ist nötig.");
+ add("Boss : il faut au moins une équipe.","Boss: at least one team is required.","Boss: Mindestens ein Team ist nötig.");
+ add("Il faut au moins 2 équipes.","At least 2 teams are required.","Mindestens 2 Teams sind nötig.");
+ add("PAS LA VOIX !","NOT THE VOICE!","NICHT DIE STIMME!");
+ add("J’AI ATTENDU ASSEZ LONGTEMPS !","I'VE WAITED LONG ENOUGH!","ICH HABE LANGE GENUG GEWARTET!");
+ add("AU REVOIR !","GOODBYE!","AUF WIEDERSEHEN!");
+ add("DANS LE MILLE !","BULLSEYE!","VOLLTREFFER!");
+ add("A LA TIENNE !","CHEERS!","PROST!");
+ add("A LA TIENNE...","CHEERS...","PROST...");
+ add("PAS CHEZ MOI !","NOT ON MY WATCH!","NICHT MIT MIR!");
+ add("GLISSE POUR LANCER - TOURNE POUR L EFFET","SWIPE TO THROW - CURVE FOR SPIN","WISCHEN ZUM WERFEN - KURVE FÜR DRALL");
+ add("TOUCHE LA BALLE POUR LA RENVOYER","TAP THE BALL TO SWAT IT","BALL ANTIPPEN ZUM ABWEHREN");
+ add("ASTUCE : UN LANCER A EFFET NE PEUT PAS ETRE RENVOYE","TIP: A SPIN SHOT CANNOT BE SWATTED","TIPP: WÜRFE MIT DRALL SIND NICHT ABWEHRBAR");
+ add("Précision","Accuracy","Genauigkeit");
+ add("Copié ! Colle-le où tu veux.","Copied! Paste it wherever you like.","Kopiert! Füge es ein, wo du möchtest.");
+ add("Impossible de partager ici.","Sharing unavailable here.","Teilen ist hier nicht möglich.");
+ add("Nouvelle musique débloquée !","New track unlocked!","Neues Musikstück freigeschaltet!");
+ add("Disponible dans les musiques du menu.","Available in the music menu.","Im Musikmenü verfügbar.");
+ add("Réessayer","Retry","Erneut versuchen");
+ add("Bière parfaite","Perfect beer","Perfektes Bier");
+ add("Pas assez de bière","Not enough beer","Zu wenig Bier");
+ add("Débordement","Overflow","Übergelaufen");
+ add("Plus un gobelet de votre côté.","No cups left on your side.","Keine Becher mehr auf eurer Seite.");
+ add("Continuer l’histoire","Continue the story","Geschichte fortsetzen");
+ add("Invocation des golems","Summoning golems","Golems beschwören");
+ add("Invocation des lianes de houblon","Summoning hop vines","Hopfenranken beschwören");
+ add("Quelques semaines plus tard","A few weeks later","Einige Wochen später");
+ add("Débloqués !","Unlocked!","Freigeschaltet!");
+ add("Musiques de la campagne, mode « Boss : vieux de la montagne » et mode Tintin de la campagne","Campaign tracks, Old Man of the Mountain boss mode and Tintin difficulty","Kampagnenmusik, Bossmodus „Alter vom Berg“ und Tintin-Schwierigkeit");
+ add("Dans les musiques, les modes de jeu et la difficulté de la campagne.","In the music, game mode and campaign difficulty menus.","In den Menüs für Musik, Spielmodi und Kampagnenschwierigkeit.");
+ add("sans perdre de héros ★","without losing a hero ★","ohne Heldenverlust ★");
+ add("mode Tintin terminé","Tintin mode completed","Tintin-Modus abgeschlossen");
+ add("musiques de la campagne, mode « Boss : vieux de la montagne » et mode Tintin débloqués","campaign tracks, Old Man of the Mountain boss mode and Tintin mode unlocked","Kampagnenmusik, Bossmodus „Alter vom Berg“ und Tintin-Modus freigeschaltet");
+ add("bientôt","coming soon","demnächst");
+ add("fais tomber le tonneau sacré","bring down the sacred keg","bringe das heilige Fass zu Fall");
+ add("Recentrer sur le client actif","Center on the active character","Auf aktive Figur zentrieren");
+ add("Girouette : sens du vent","Wind vane: wind direction","Windfahne: Windrichtung");
+ add("Bruitages","Sound effects","Geräusche");
+ add("Bruitages : activer ou couper","Toggle sound effects","Geräusche ein- oder ausschalten");
+ add("Joystick de déplacement","Movement joystick","Bewegungsjoystick");
+ add("Secouer la canette (passe le tour, ×2 au prochain)","Shake the can (skip turn, ×2 next throw)","Dose schütteln (Zug aussetzen, ×2 beim nächsten Wurf)");
+ add("Canette en main : changer de canette","Current can: change can","Aktuelle Dose: Dose wechseln");
+ add("Grappin (décapsuleur)","Grapple (bottle opener)","Greifhaken (Flaschenöffner)");
+ add("Roue des canettes","Can wheel","Dosenrad");
+ add("Décor du terrain","Map scenery","Kartendekor");
+ add("Moment de la journée","Time of day","Tageszeit");
+ add("Rubriques","Sections","Rubriken");
+ add("Quitter le mini-jeu","Quit minigame","Minispiel verlassen");
+ add("Petite turbine","Small turbine","Kleine Turbine");
+ add("Version du Bleu","Rookie version","Version des Neuen");
+ add("Mode admin","Admin mode","Adminmodus");
+ add("Désactiver le mode admin","Disable admin mode","Adminmodus deaktivieren");
+ add("Mode de jeu","Game mode","Spielmodus");
+ add("Moins","Less","Weniger");
+ add("Plus","More","Mehr");
+ add("Moins de tours","Fewer turns","Weniger Runden");
+ add("Plus de tours","More turns","Mehr Runden");
+ add("Moins de PV","Less HP","Weniger LP");
+ add("Plus de PV","More HP","Mehr LP");
+ add("Taille du terrain","Map size","Kartengröße");
+ add("Choix de la musique","Choose music","Musikauswahl");
+ add("Humains","Humans","Menschen");
+ add("Nom de l'équipe","Team name","Teamname");
+ add("Forme du verre de l'équipe","Team glass shape","Glasform des Teams");
+ add("Bonus de l’équipe","Team perk","Team-Bonus");
+ add("Rôle de l'équipe","Team role","Teamrolle");
+ add("Contrôle de l'équipe","Team control","Teamsteuerung");
+ add("modifier","edit","ändern");
+ add("restant","remaining","übrig");
+ add("Débloqué","Unlocked","Freigeschaltet");
+ add("Épilogue terminé","Epilogue completed","Epilog abgeschlossen");
+ add("+1 canette de chaque","+1 can of each","+1 Dose jeder Sorte");
+ add("Dégâts","Damage","Schaden");
+ add("Espace","Space","Leertaste");
+ add("Échap","Esc","Esc");
+ add("éclat","shard","Splitter");
+ add("La maudite comprise","including the cursed one","auch die verfluchte");
+ add("Le jeu n’a pas pu démarrer sur ce navigateur. Ouvrez-le avec Chrome, Firefox ou Safari à jour.","The game could not start in this browser. Open it in an up-to-date Chrome, Firefox or Safari.","Das Spiel konnte in diesem Browser nicht gestartet werden. Öffne es in einer aktuellen Version von Chrome, Firefox oder Safari.");
+ add("4, +1 par éclat de verre","4, +1 per glass shard","4, +1 pro Glassplitter");
+ add("10, mais −3 PV au lanceur","10, but −3 HP to the thrower","10, aber −3 LP für den Werfer");
+ add("7 par mini-canette","7 per mini-can","7 pro Minidose");
+ add("4 aux clients soufflés","4 to characters knocked back","4 für weggestoßene Figuren");
+ add("20 (une fois par client), repousse fort","20 (once per character), strong knockback","20 (einmal pro Figur), starker Rückstoß");
+ // QoL31: campaign replay localisation fixes.
+ add("Chapitre","Chapter","Kapitel");
+ add("Fin","End","Ende");
+ add("Festival de jazz","Jazz festival","Jazzfestival");
+ add("Pale ale — L’adaptable","Pale ale — Adaptable","Pale Ale — Anpassungsfähig");
+ add("Stout — Le tank","Stout — Tank","Stout — Panzer");
+ add("Red ale — Le berserker","Red ale — Berserker","Red Ale — Berserker");
+ add("Blanche — L’acrobate","Blanche — Acrobat","Blanche — Akrobat");
+ add("Grappin / Annuler (G)","Grapple / Cancel (G)","Enterhaken / Abbrechen (G)");
+ add("Ah. Terrible.","Oh. Terrible.","Ach. Furchtbar.");
+ add("ZÉROOO !","ZEROOO!","NUUULL!");
+ add("PICHENETTE !","FINGER FLICK!","FINGERSCHNIPSER!");
+ add("POM !","BONK!","PLONK!");
+ add("HIC","HIC","HICKS");
+ add("I bis","I (bonus)","I (Bonus)");
+ add("III bis","III (bonus)","III (Bonus)");
+ add("VI bis","VI (bonus)","VI (Bonus)");
+ add("BASILE VAUCHER","BASILE VAUCHER","BASILE VAUCHER");
+ add("Impossible.","Impossible.","Unmöglich.");
+ add("Il ne nous reste que quatre tours selon le planning.","According to the schedule, we only have four turns left.","Laut Zeitplan bleiben uns nur noch vier Runden.");
+ add("Une fille ? Très bien. On pratique l'égalité des sexes ici : même boulot, mêmes emmerdes. Et ce sera LE Bleu.","A girl? Very well. We practice gender equality here: same job, same crap. And you'll still be the Rookie.","Ein Mädchen? Na gut. Hier gilt Gleichberechtigung: gleiche Arbeit, gleicher Mist. Und du bleibst der Neue.");
+ add("Enquête sur les zeppelins","Investigate the zeppelins","Ermittle gegen die Zeppeline");
+ add("Foehn","Foehn","Föhn");
+ add("Zeppelins :","Zeppelins:","Zeppeline:");
+ add("Sans perdre de héros","Without losing a hero","Ohne einen Helden zu verlieren");
+ add("Rien pour l’instant.","Nothing yet.","Noch nichts.");
+ add("Le Bleu !","Rookie!","Neuer!");
  const bitmapKey=s=>norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[.!?,;:…]+/g,' ').replace(/\s+/g,' ').trim();
  const bitmapDict=new Map();
  for(const [k,v] of Object.entries(dict))if(!bitmapDict.has(bitmapKey(k)))bitmapDict.set(bitmapKey(k),v);
@@ -866,6 +1050,42 @@ const I18N=(()=>{
  function exact(s){const v=dict[norm(s)];return v?v[lang==='en'?0:1]:null;}
  function tr(value){if(typeof value!=='string'||lang==='fr'||!value.trim())return value;const s=value.trim(),a=exact(s);if(a!==null)return value.replace(s,a);
  let r;
+ // QoL31: campaign tutorial variants and key labels, including custom bindings.
+ const keyText=x=>x.replace(/\bEspace\b/g,choose('Space','Leertaste')).replace(/\bÉchap\b/g,choose('Esc','Esc')).replace(/ ou /g,choose(' or ',' oder '));
+ if(/^[\wÀ-ÿ←↑→↓ /]+$/.test(s)&&s.includes(' / ')&&/\b(?:Espace|Échap)\b/.test(s))return keyText(s);
+ if((r=s.match(/^Ton verre actif est celui qui a le cercle pointillé\. Marche (.+)\.$/))){let a=r[1],m;if((m=a.match(/^avec les touches (.+)$/)))a=choose('with the keys ','mit den Tasten ')+keyText(m[1]);else if((m=a.match(/^en touchant le quart inférieur (gauche|droit) de l’écran : un joystick apparaît sous ton doigt(?: \(ou (.+)\))?$/)))a=choose('by touching the bottom-','durch Tippen ins untere ')+(m[1]==='gauche'?choose('left','linke'):choose('right','rechte'))+choose(' quarter of the screen: a joystick appears under your finger',' Bildschirmviertel: Ein Joystick erscheint unter deinem Finger')+(m[2]?choose(' (or ',' (oder ')+keyText(m[2])+')':'');else if((m=a.match(/^avec le joystick en bas à (gauche|droite)(?: \(ou (.+)\))?$/)))a=choose('with the joystick at bottom ','mit dem Joystick unten ')+(m[1]==='gauche'?choose('left','links'):choose('right','rechts'))+(m[2]?choose(' (or ',' (oder ')+keyText(m[2])+')':'');else return value;return choose('Your active glass is the one with the dotted circle. Move ','Dein aktives Glas ist das mit dem gepunkteten Kreis. Bewege dich ')+a+'.';}
+ if((r=s.match(/^Le bouton Saut \(ou (.+?)\) fait sauter ton verre, en diagonale (.+?)\.$/)))return choose('The Jump button (or ','Die Sprungtaste (oder ')+keyText(r[1])+choose(') makes your glass jump, diagonally while moving.',') lässt dein Glas springen, bei Bewegung diagonal.');
+ if((r=s.match(/^Le bouton « Secouer » \(ou (.+?)\) secoue la canette choisie, Swaf comprise : ton tour se termine et, au prochain tour de ton équipe, son rayon est doublé jusqu’à son prochain lancer\. Impossible de la secouer à nouveau avant de l’avoir lancée\. Touche « Suivant » pour continuer sans secouer\.$/)))return choose('Shake (or ','Schütteln (oder ')+keyText(r[1])+choose(') shakes the selected can, including Swaf: your turn ends and on your team’s next turn its radius is doubled until thrown. You cannot shake it again before throwing it. Tap Next to continue without shaking.',') schüttelt die gewählte Dose, auch Swaf: Dein Zug endet; ab dem nächsten Zug deines Teams ist der Radius bis zum Wurf verdoppelt. Vor dem Wurf kannst du sie nicht erneut schütteln. Tippe auf Weiter, um ohne Schütteln fortzufahren.');
+ if((r=s.match(/^Grappin \/ Annuler \((.+)\)$/)))return choose('Grapple / Cancel (','Enterhaken / Abbrechen (')+keyText(r[1])+')';
+ if((r=s.match(/^(.+?) (∞|×\d+)$/))&&exact(r[1])!==null)return tr(r[1])+' '+r[2];
+ if((r=s.match(/^Zeppelins\s*:\s*(\d+)$/)))return choose('Zeppelins: ','Zeppeline: ')+r[1];
+ // QOL30: dynamic display messages, never translate internal gameplay identifiers.
+ if((r=s.match(/^Ton client actif est celui qui a le cercle pointillé\. Marche (.+)\.$/))){let a=r[1],m;if((m=a.match(/^avec les touches (.+)$/)))a=choose('with the keys ','mit den Tasten ')+m[1].replace(/ ou /g,choose(' or ',' oder '));else if((m=a.match(/^en touchant le quart inférieur (gauche|droit) de l’écran : un joystick apparaît sous ton doigt(.*)$/)))a=choose('by touching the bottom-','durch Tippen auf das untere ')+(m[1]==='gauche'?choose('left','linke'):choose('right','rechte'))+choose(' quarter: a joystick appears under your finger',' Viertel: Ein Joystick erscheint unter deinem Finger')+m[2].replace('ou',choose('or','oder'));else a=a.replace('avec le joystick en bas à gauche',choose('with the bottom-left joystick','mit dem Joystick unten links')).replace('avec le joystick en bas à droite',choose('with the bottom-right joystick','mit dem Joystick unten rechts')).replace('les touches',choose('the keys','die Tasten')).replace(/\bou\b/g,choose('or','oder'));return choose('Your active character has the dotted circle. Move ','Deine aktive Figur hat einen gepunkteten Kreis. Bewege sie ')+a+'.';}
+ if((r=s.match(/^Le bouton Saut \(ou (.+?)\) fait sauter ton client, en diagonale (.+?)\. Le vent dévie les sauts\.$/)))return choose('The Jump button (or ','Die Sprungtaste (oder ')+r[1].replace(/\bEspace\b/g,choose('Space','Leertaste'))+choose(') makes your character jump, diagonally while moving. Wind affects jumps.',') lässt deine Figur springen, bei Bewegung diagonal. Wind beeinflusst Sprünge.');
+ if((r=s.match(/^Touche « Changer » sur le bouton canette en bas à droite \(ou (.+?)\) : la roue s[’']ouvre autour de ton client\. Touche une canette pour lire son effet, touche-la encore pour la choisir\. La Swaf est illimitée\.$/)))return choose('Tap Change on the can button at bottom right (or ','Tippe unten rechts auf den Dosenwechsel (oder ')+r[1]+choose('): the wheel opens around your character. Tap a can to read its effect, tap again to select it. Swaf is unlimited.','): Das Dosenrad öffnet sich um deine Figur. Tippe auf eine Dose, um ihre Wirkung zu lesen, erneut zum Auswählen. Swaf ist unbegrenzt.');
+ if((r=s.match(/^Le bouton « Secouer » \(ou (.+?)\) secoue la canette choisie, Swaf comprise : ton tour se termine et, au prochain tour de ton équipe, son rayon est doublé jusqu[’']à son prochain lancer\. Impossible de la secouer à nouveau avant de l[’']avoir lancée\.$/)))return choose('The Shake button (or ','Die Schütteltaste (oder ')+r[1]+choose(') shakes the selected can, including Swaf: your turn ends and its radius is doubled from your team’s next turn until thrown. You cannot shake it again before throwing it.',') schüttelt die gewählte Dose, auch Swaf: Dein Zug endet, ab dem nächsten Teamzug ist ihr Radius bis zum Wurf verdoppelt. Vor dem Wurf kannst du sie nicht erneut schütteln.');
+ if((r=s.match(/^Prends la forteresse en (\d+) tours?\.$/)))return choose('Capture the fortress in ','Erobere die Festung in ')+r[1]+choose(' turns.',' Runden.');
+ if((r=s.match(/^encore (\d+) tours? à tenir$/)))return choose('hold for ','Noch ')+r[1]+choose(' more turns',' Runden durchhalten');
+ if((r=s.match(/^vague (\d+)$/i)))return choose('Wave ','Welle ')+r[1];
+ if((r=s.match(/^tour (\d+)$/i)))return choose('Turn ','Runde ')+r[1];
+ if((r=s.match(/^(\d+) tours?$/)))return r[1]+choose(+r[1]===1?' turn':' turns',+r[1]===1?' Runde':' Runden');
+ if((r=s.match(/^(\d+) (morts?|cibles?|tirs?|en jeu)$/)))return r[1]+' '+({en:{mort:'dead',morts:'dead',cible:'target',cibles:'targets',tir:'shot',tirs:'shots','en jeu':'in play'},de:{mort:'ausgeschieden',morts:'ausgeschieden',cible:'Ziel',cibles:'Ziele',tir:'Schuss',tirs:'Schüsse','en jeu':'im Spiel'}}[lang][r[2]]);
+ if((r=s.match(/^TOUR DE (.+)$/i)))return choose('TURN: ','AM ZUG: ')+tr(r[1]);
+ if((r=s.match(/^Appuie sur la nouvelle touche pour « (.+) »\. Échap : annuler\.$/)))return choose('Press a new key for “','Drücke eine neue Taste für „')+tr(r[1])+choose('”. Esc: cancel.','“. Esc: abbrechen.');
+ if((r=s.match(/^Touche déjà utilisée pour « (.+) »\. Choisis-en une autre\.$/)))return choose('Key already used for “','Taste bereits für „')+tr(r[1])+choose('”. Choose another.','“ belegt. Wähle eine andere.');
+ if((r=s.match(/^(Nom de l'équipe|Forme du verre de l'équipe|Bonus de l[’']équipe|Rôle de l'équipe|Contrôle de l'équipe) (\d+)$/)))return tr(r[1])+' '+r[2];
+ if((r=s.match(/^Grappin \(décapsuleur\) : (\d+) restants?( — appuyer pour annuler)?$/)))return tr('Grappin (décapsuleur)')+': '+r[1]+choose(' remaining',' übrig')+(r[2]?choose(' — press to cancel',' — zum Abbrechen drücken'):'');
+ if((r=s.match(/^Canette en main : (.+?)\. Changer de canette$/)))return choose('Current can: ','Aktuelle Dose: ')+tr(r[1])+choose('. Change can','. Dose wechseln');
+ if((r=s.match(/^Force (\d+\/3), (.+), pendant tout ce tour\.$/)))return choose('Strength ','Stärke ')+r[1]+', '+tr(r[2])+choose(', throughout this turn.',', während der ganzen Runde.');
+ if((r=s.match(/^Au prochain tour complet : force (\d+\/3), (.+)\.$/)))return choose('Next full round: strength ','Nächste volle Runde: Stärke ')+r[1]+', '+tr(r[2])+'.';
+ if((r=s.match(/^force (\d+\/3) (.+)$/i)))return choose('strength ','Stärke ')+r[1]+' '+r[2];
+ if((r=s.match(/^· (\d+) \/ 10 · 1 client chacun, couleurs au hasard$/)))return '· '+r[1]+choose(' / 10 · 1 character each, random colors',' / 10 · je 1 Figur, zufällige Farben');
+ if((r=s.match(/^(.+?) — modifier$/)))return tr(r[1])+choose(' — edit',' — ändern');
+ if((r=s.match(/^(.+?) \(([^)]+)\)$/))&&exact(r[1])!==null)return tr(r[1])+' ('+tr(r[2])+')';
+ if((r=s.match(/^(.+?) · client (\d+)$/)))return tr(r[1])+choose(' · character ',' · Figur ')+r[2];
+ if((r=s.match(/^Dégâts (.+)$/))&&!r[1].includes('. '))return choose('Damage ','Schaden ')+tr(r[1]);
+ if((r=s.match(/^(.+?) · le Dr\.$/)))return tr(r[1])+' · '+tr('le Dr.');
+ if((r=s.match(/^(.+?) · (\d+) tours?$/)))return tr(r[1])+' · '+r[2]+choose(+r[2]===1?' turn':' turns',+r[2]===1?' Runde':' Runden');
  // QOL28 : textes composés (noms d'équipes, compteurs, avantages du pong).
  if((r=s.match(/^([+−-])\s+(.+)$/))&&exact(r[2])!==null)return r[1]+' '+tr(r[2]);
  if((r=s.match(/^(.+?) quitte la carte par la grande porte$/)))return r[1]+choose(' flies off the map in style',' verlässt die Karte mit einem großen Abgang');
@@ -925,7 +1145,7 @@ const I18N=(()=>{
  if((r=s.match(/^Chapitre (.+) terminé$/)))return choose('Chapter ','Kapitel ')+r[1]+choose(' completed',' abgeschlossen');
  if((r=s.match(/^Débloqué le (.+)$/)))return choose('Unlocked on ','Freigeschaltet am ')+r[1];
  if((r=s.match(/^Objectif : (.+)$/)))return choose('Objective: ','Ziel: ')+tr(r[1]);
- if((r=s.match(/^Musique : (.+)$/)))return choose('Music: ','Musik: ')+r[1];
+ if((r=s.match(/^Musique : (.+)$/)))return choose('Music: ','Musik: ')+(r[1]==='Coupée'?tr(r[1]):r[1]);
  if((r=s.match(/^Client (\d+)$/)))return choose('Customer ','Gast ')+r[1];
  if((r=s.match(/^Chapitre ([IVX]+) · (.+)$/)))return choose('Chapter ','Kapitel ')+r[1]+' · '+tr(r[2]);
  if((r=s.match(/^Épilogue · (.+)$/)))return choose('Epilogue','Epilog')+' · '+tr(r[1]);
@@ -1202,12 +1422,36 @@ function txt(s,col){
 
 // ================== AUDIO : bruitages + musique techno 16 bits originale ==================
 const SFX=(()=>{
-  let ac=null,out=null,mus=null,nb=null,on=true,musOn=true,lastBoom=0,volS=1,volM=1,pm=1;
-  function init(){try{if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=new AC();out=ac.createGain();out.gain.value=.5*volS;out.connect(ac.destination);mus=ac.createGain();mus.gain.value=musOn?.3*volM:0;mus.connect(ac.destination);nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=NR()*2-1;Music.setup(ac,mus,nb);}if(ac.state==='suspended')ac.resume();Music.start();}catch(e){ac=null;}}
-  const ok=()=>ac&&on&&ac.state==='running';
+  let ac=null,out=null,mus=null,nb=null,master=null,on=true,musOn=true,lastBoom=0,volS=1,volM=1,pm=1;
+  // QoL29 : le cycle de vie de la page ne change jamais les préférences du joueur.
+  // Les deux bus (y compris la musique et les ambiances des mini-jeux) passent par ce master.
+  let blurred=false,pageGone=false,frozen=false,foreground=!document.hidden,epoch=0;
+  const visible=()=>!document.hidden&&!blurred&&!pageGone&&!frozen;
+  const active=()=>!!(ac&&foreground&&visible()&&ac.state==='running'&&master&&master.gain.value>0);
+  function gate(v){if(!ac||!master)return;master.gain.cancelScheduledValues(ac.currentTime);master.gain.value=v;}
+  function syncLife(force=false){const want=visible(),changed=want!==foreground;foreground=want;if(!ac||(!changed&&!force))return;
+    const ctx=ac,ticket=++epoch;
+    if(!want){gate(0);try{ctx.suspend().then(()=>{if(ac===ctx&&visible()&&foreground&&ctx.state!=='running')syncLife(true);}).catch(()=>{});}catch(_){}return;}
+    // Un resume explicite après suspend, même si state n'a pas encore changé.
+    // Un retour tardif de Promise ne peut pas réactiver le son en arrière-plan.
+    if(changed||ctx.state!=='running'||!master.gain.value){try{ctx.resume().then(()=>{if(ac!==ctx)return;if(!visible()||!foreground){gate(0);try{ctx.suspend().catch(()=>{});}catch(_){}return;}if(ticket===epoch)gate(1);}).catch(()=>{});}catch(_){}}
+  }
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)blurred=false;syncLife();});
+  window.addEventListener('blur',()=>{blurred=true;syncLife();});
+  window.addEventListener('focus',()=>{blurred=false;syncLife(true);});
+  window.addEventListener('pagehide',()=>{pageGone=true;syncLife();});
+  window.addEventListener('pageshow',()=>{pageGone=false;frozen=false;if(!document.hidden)blurred=false;syncLife(true);});
+  document.addEventListener('freeze',()=>{frozen=true;syncLife();});
+  document.addEventListener('resume',()=>{frozen=false;syncLife(true);});
+  // Certains navigateurs mobiles exigent une nouvelle interaction après un verrouillage.
+  function retryAudio(){if(!ac||document.hidden||pageGone||frozen)return;if(blurred&&document.hasFocus())blurred=false;if(visible()&&!active())syncLife(true);}
+  window.addEventListener('pointerdown',retryAudio,true);
+  window.addEventListener('keydown',retryAudio,true);
+  function init(){if(!visible())return;try{if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=new AC();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);out=ac.createGain();out.gain.value=.5*volS;out.connect(master);mus=ac.createGain();mus.gain.value=musOn?.3*volM:0;mus.connect(master);nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=NR()*2-1;Music.setup(ac,mus,nb);if(ac.state==='running')gate(1);}if(!active())syncLife(true);Music.start();}catch(e){ac=null;master=null;}}
+  const ok=()=>active()&&on;
   function noise(dur,f0,f1,o={}){if(!ok())return;f0*=pm;f1*=pm;const{type='lowpass',q=.8,vol=.5,at=.004,delay=0}=o;const t=ac.currentTime+delay,s=ac.createBufferSource();s.buffer=nb;const f=ac.createBiquadFilter();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(out);s.start(t,NR()*1.4);s.stop(t+dur+.05);}
   function tone(f0,f1,dur,o={}){if(!ok())return;f0*=pm;f1*=pm;const{type='square',vol=.14,delay=0,at=.004}=o;const t=ac.currentTime+delay,os=ac.createOscillator();os.type=type;os.frequency.setValueAtTime(f0,t);os.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+dur);os.connect(g);g.connect(out);os.start(t);os.stop(t+dur+.05);}
-  return{deep(fn,k=.6){const p0=pm;pm=k;try{fn();}finally{pm=p0;}},init,noise,tone,get ac(){return ac;},get mus(){return mus;},get out(){return out;},get nb(){return nb;},get on(){return on;},set on(v){on=v;},get music(){return musOn;},set music(v){musOn=v;if(mus&&ac)mus.gain.setTargetAtTime(v?.3*volM:0,ac.currentTime,.1);},
+  return{deep(fn,k=.6){const p0=pm;pm=k;try{fn();}finally{pm=p0;}},init,noise,tone,get active(){return active();},get ac(){return ac;},get mus(){return mus;},get out(){return out;},get nb(){return nb;},get on(){return on;},set on(v){on=v;},get music(){return musOn;},set music(v){musOn=v;if(mus&&ac)mus.gain.setTargetAtTime(v?.3*volM:0,ac.currentTime,.1);},
     get volS(){return volS;},set volS(v){volS=clamp(v,0,1);if(out&&ac)out.gain.setTargetAtTime(.5*volS,ac.currentTime,.05);},
     get volM(){return volM;},set volM(v){volM=clamp(v,0,1);if(mus&&ac)mus.gain.setTargetAtTime(musOn?.3*volM:0,ac.currentTime,.05);},
     boom(r){const n=performance.now();if(n-lastBoom<40&&r<24)return;lastBoom=n;const s=Math.min(1,r/80);noise(.3+s*1.4,1200+s*800,50,{vol:.4+.45*s});tone(120,28,.25+s*.7,{type:'sine',vol:.45+.3*s});},
@@ -1393,7 +1637,7 @@ const Music=(()=>{
     if((sec===3||sec===4)&&last&&st===0)swell(t,S16*16);
   }
   const EXT={aleluia:playAleluia};BPM.aleluia=152;TGAIN.aleluia=.55;
-  function tick(){if(!ac||!started)return;if(hold){next=ac.currentTime+.05;return;}if(next<ac.currentTime)next=ac.currentTime+.05;while(next<ac.currentTime+.14){(EXT[track]||(track==='epique'?playEpic:track==='polka'?playPolka:playTechno))(step,next);next+=S16;step++;}}
+  function tick(){if(!ac||!started||!SFX.active)return;if(hold){next=ac.currentTime+.05;return;}if(next<ac.currentTime)next=ac.currentTime+.05;while(next<ac.currentTime+.14){(EXT[track]||(track==='epique'?playEpic:track==='polka'?playPolka:playTechno))(step,next);next+=S16;step++;}}
   return{ext(k,bpm,fn){EXT[k]=fn;BPM[k]=bpm;TGAIN[k]=1;},setup,start(){if(!ac||started)return;started=true;next=ac.currentTime+.1;setInterval(tick,25);},
     get hold(){return hold;},set hold(v){hold=!!v;if(ac&&tg)tg.gain.setTargetAtTime(hold?0:TGAIN[track],ac.currentTime,.06);},
     get track(){return track;},set track(v){if(v===track)return;track=v;S16=60/BPM[v]/4;step=0;if(ac){tg.gain.setTargetAtTime(hold?0:TGAIN[v],ac.currentTime,.05);next=ac.currentTime+.15;echo.delayTime.setValueAtTime(S16*3,ac.currentTime);}}};
@@ -2251,6 +2495,7 @@ let ROT=false,AW=innerWidth,AH=innerHeight;
 function initAmmo(k=1){const a={};for(const w of WEAPONS)a[w.k]=(w.bottle||w.melee||w.grapple)?Infinity:((w.apoc||w.fut)?0:(w.equip?2*k:k));return a;}
 let GENSTORY=null;
 function newGame(cfg){
+  $('sumC').hidden=true;$('say').hidden=true;
   if(cfg&&typeof cfg.friendlyFire!=='boolean')cfg.friendlyFire=false;
   $('koFeed').hidden=true;$('koFeed')._key=null;
   const rng=mulberry32(cfg&&cfg.seed!=null?cfg.seed:(Math.random()*2**31)|0);GENSTORY=cfg&&cfg.story!=null?cfg.story:null;BREW=!!(cfg&&cfg.brew);BREWL=!!(cfg&&cfg.brewL);NOLAKE=!!(cfg&&cfg.noLake);FORT=!!(cfg&&cfg.fort);WOODK=!!(cfg&&cfg.woodKeg);SPR.icon.fut=iconURL(WOODK?SPR.woodKeg:SPR.keg);setFutK(cfg&&cfg.futK||1);app.classList.remove('nogr','cine');
@@ -4728,7 +4973,7 @@ const WheelW=(()=>{const el=$('wheel'),items=$('whItems'),tip=$('whTip');let ope
 $('bMap').addEventListener('click',()=>{cancelCameraPointers();resetCameraControl();overview=!overview;zoomGoal=null;zoomAnc=null;if(!overview)zoomK=1;layout();$('bMap').classList.toggle('on',overview);});
 $('bSnd').addEventListener('click',()=>{SFX.on=!SFX.on;$('bSnd').classList.toggle('mute',!SFX.on);savePrefs();});
 $('bMus').addEventListener('click',()=>{SFX.init();SFX.music=!SFX.music;syncMus();savePrefs();});
-function setPause(v){if(!G||G.demo)return;G.paused=v;$('pause').hidden=!v;$('pMus').disabled=!!campaignMusic;$('pMus').title=G.story?'Musique de la campagne imposée par le récit':'';$('pRestart').textContent=G.story?'Recommencer le chapitre':'Nouvelle carte, mêmes équipes';$('pEnd').hidden=G.mode!=='entrainement';$('pSkip').hidden=!(ADMIN&&G.story&&G.state!=='over');resetKeys();endJoy();if(v){G.aim.drag=null;ptr.mode=null;cancelCameraPointers();}}
+function setPause(v){if(!G||G.demo)return;if(v)Story.hideSum();G.paused=v;$('pause').hidden=!v;$('pMus').disabled=!!campaignMusic;$('pMus').title=G.story?'Musique de la campagne imposée par le récit':'';$('pRestart').textContent=G.story?'Recommencer le chapitre':'Nouvelle carte, mêmes équipes';$('pEnd').hidden=G.mode!=='entrainement';$('pSkip').hidden=!(ADMIN&&G.story&&G.state!=='over');resetKeys();endJoy();if(v){G.aim.drag=null;ptr.mode=null;cancelCameraPointers();}}
 $('bPause').addEventListener('click',()=>setPause(true));
 {const start=w=>w.bottle||w.melee||w.grapple?'illimitée':w.apoc?'zeppelin':w.fut?'à ramasser':w.equip?'2 au départ':'1 au départ';
   $('helpArm').innerHTML=WEAPONS.map(w=>`<div class="hcard hw"><img src="${SPR.icon[w.k]}" alt=""><b>${w.name}</b><span class="ct">${start(w)}</span><span class="dg">Dégâts ${w.dtxt}</span><p>${w.eff}</p></div>`).join('');
@@ -5154,7 +5399,7 @@ function recordKill(c,sr){if(!G||G.demo||G.replay||!sr||sr.type!=='human'||c.tea
 // bannières d'indices sur le menu principal : inactivité de 30 s, puis 10 parties jouées
 const Hint=(()=>{const GK='gabswar-parties',BK='gabswar-ban10',el=$('hintBan');let last=performance.now(),kind=null,tid=0;
   const get=k=>{try{return localStorage.getItem(k);}catch(_){return null;}},set=(k,v)=>{try{localStorage.setItem(k,v);}catch(_){}};
-  const menuOn=()=>!app.classList.contains('play')&&$('intro').hidden&&!MINI_ON;
+  const menuOn=()=>!app.classList.contains('play')&&$('intro').hidden&&!MINI_ON&&!$('setup').classList.contains('cfgv')&&!app.querySelector('.ov:not([hidden])');
   function show(k,t,sub,ms){kind=k;$('hbT').textContent=t;$('hbS').textContent=sub;el.classList.add('on');clearTimeout(tid);tid=setTimeout(hide,ms);}
   function hide(){clearTimeout(tid);el.classList.remove('on');kind=null;last=performance.now();}
   for(const ev of['pointerdown','keydown','wheel'])addEventListener(ev,()=>{last=performance.now();if(kind==='idle')hide();},true);
@@ -5163,12 +5408,56 @@ const Hint=(()=>{const GK='gabswar-parties',BK='gabswar-ban10',el=$('hintBan');l
     if((+get(GK)||0)>=10&&!get(BK)){set(BK,'1');show('ten','10 parties déjà !','Mais as-tu vraiment bien regardé les menus ?',10000);return;}
     if(performance.now()-last>30000)show('idle','Psst…','Il existe des mini-jeux cachés quelque part.',12000);},1000);
   return{played(){set(GK,String((+get(GK)||0)+1));hide();}};})();
-function toMenu(){Story.restoreMus();checkSave();setupView('home');Wheel.stop();$('tuto').hidden=true;app.classList.remove('play');$('over').hidden=true;$('pause').hidden=true;closePanel();newGame(null);}
+function toMenu(){Story.hideSum();$('say').hidden=true;Story.restoreMus();checkSave();setupView('home');Wheel.stop();$('tuto').hidden=true;app.classList.remove('play');$('over').hidden=true;$('pause').hidden=true;closePanel();newGame(null);}
 const lx=$('logo').getContext('2d'),LOGO=sprite(GLASS,LOGO_MAP),LOGOB=sprite(GLASS_BLINK,LOGO_MAP);
 let logoBlink=0;
+// QoL32 — transition de navigation uniquement, sans modifier le moteur de combat.
+const BeerTransition=(()=>{
+ const cv=$('beerTransition'),q=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let busy=false,pass=false,raf=0,opened=null;
+ const routes={storyOpen:'storyClose',quickB:'homeB',minisOpen:'minisClose',helpOpen:'helpClose',statsOpen:'statsClose',prefOpen:'prefClose'};
+ const bubbles=Array.from({length:54},(_,i)=>({x:((i*73+19)%997)/997,y:((i*137+41)%991)/991,v:.23+(i%9)*.07,r:1+i%3}));
+ function draw(p,t,opaque=false){
+   const w=Math.max(1,Math.round(app.clientWidth/3)),h=Math.max(1,Math.round(app.clientHeight/3));
+   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}q.clearRect(0,0,w,h);q.imageSmoothingEnabled=false;
+   const foam=Math.max(6,Math.round(h*.085)),y=h-(h+foam+8)*p;
+   const wave=x=>Math.sin(x*.075+t*.021)*2+Math.sin(x*.17-t*.013)*1.2;
+   q.save();q.beginPath();q.moveTo(0,h);q.lineTo(0,y+wave(0));for(let x=0;x<=w;x+=3)q.lineTo(x,y+wave(x));q.lineTo(w,y+wave(w));q.lineTo(w,h);q.closePath();q.clip();
+   q.globalAlpha=opaque?1:.85+.15*Math.max(0,(p-.8)/.2);
+   const g=q.createLinearGradient(0,0,0,h);g.addColorStop(0,'#ffdc68');g.addColorStop(.45,'#fbc13d');g.addColorStop(1,'#df951c');q.fillStyle=g;q.fillRect(0,0,w,h);q.globalAlpha=1;
+   for(const b of bubbles){const bx=Math.round(b.x*w),by=Math.round(h-((b.y+t*.001*b.v)%1)*h);if(by<y+foam)continue;q.strokeStyle='#fff3b99c';q.lineWidth=1;q.strokeRect(bx,by,b.r*2,b.r*2);q.fillStyle='#fffbdaab';q.fillRect(bx+1,by+1,1,1);}
+   q.restore();
+   // Bord de mousse crénelé au-dessus du liquide, petites alvéoles et bulles.
+   for(let x=0;x<w;x+=3){const yy=Math.round(y+wave(x));q.fillStyle='#fff4d7';q.fillRect(x,yy,3,foam);q.fillStyle='#f4dca4';q.fillRect(x,yy+foam-2,3,2);if((x/3)%3===0){q.fillStyle='#fff9e9';q.fillRect(x,yy-2,3,4);}}
+   for(let i=0;i<Math.ceil(w/8);i++){const x=(i*37)%w,yy=y+wave(x)+2+(i*11)%Math.max(2,foam-4);q.fillStyle='#e9d4a480';q.fillRect(x,Math.round(yy),2,2);}
+ }
+ function run(action){if(busy)return false;if(reduce.matches){action();return true;}busy=true;cv.hidden=false;cv.style.opacity='1';draw(0,0);SFX.init();
+   // Utilise le bus bruitages et la suspension audio déjà intégrés en V29.
+   const sound=()=>{if(!busy||!SFX.active||!SFX.on||document.hidden)return;SFX.noise(.35,550,1900,{type:'bandpass',q:.85,vol:.19,at:.045});SFX.noise(.26,3100,1100,{type:'lowpass',vol:.10,at:.04,delay:.04});};
+   if(SFX.active)sound();else setTimeout(sound,45);
+   let start=null,changed=false,covered=false,reveal=0;
+   const finish=()=>{busy=false;pass=false;cv.hidden=true;cv.style.opacity='1';raf=0;};
+   function frame(now){if(start===null)start=now;const dt=now-start;
+     if(!covered){const p=Math.min(1,dt/390);draw(p,dt,p===1);if(p===1)covered=true;}
+     else if(!changed){changed=true;reveal=now;pass=true;try{action();}catch(err){finish();throw err;}finally{pass=false;}draw(1,dt,true);}
+     else{const p=Math.min(1,(now-reveal)/210);cv.style.opacity=String(1-p);if(p>=1){finish();return;}}
+     raf=requestAnimationFrame(frame);
+   }raf=requestAnimationFrame(frame);return true;
+ }
+ // Liste positive : aucun sélecteur, popover, menu de pause, sous-panneau ou liste de musique.
+ app.addEventListener('click',e=>{
+   if(pass)return;if(busy){e.preventDefault();e.stopImmediatePropagation();return;}
+   const b=e.target.closest('button');if(!b||b.disabled||b.hidden||!$('intro').hidden)return;
+   const id=b.id,home=b.closest('#home'),enter=!!home&&Object.hasOwn(routes,id)&&!app.classList.contains('play');
+   const leave=id===opened&&!app.classList.contains('play')&&(id!=='prefClose'||!$('prefMain').hidden);
+   if(!enter&&!leave)return;e.preventDefault();e.stopImmediatePropagation();run(()=>{opened=enter?routes[id]:null;b.click();});
+ },true);
+ window.addEventListener('keydown',e=>{if(busy&&!pass){e.preventDefault();e.stopImmediatePropagation();}},true);
+ return{run,get busy(){return busy;}};
+})();
 // écran d'accueil (couleurs Craft et Noir)
 {const ix=$('introLogo').getContext('2d');ix.drawImage(outlined(GLASS,{K:C.craft,F:C.noire,h:C.craft,E:C.noire},C.noire,C.noire),0,0);
- const go=e=>{if($('intro').hidden)return;if(e&&e.type==='keydown'&&!['Enter',' ','Spacebar'].includes(e.key)&&e.key.length>1)return;if(e&&e.cancelable)e.preventDefault();$('intro').hidden=true;SFX.init();};
+ const go=e=>{if($('intro').hidden)return;if(e&&e.type==='keydown'&&!['Enter',' ','Spacebar'].includes(e.key)&&e.key.length>1)return;if(e&&e.cancelable)e.preventDefault();BeerTransition.run(()=>{$('intro').hidden=true;SFX.init();});};
  $('intro').addEventListener('click',go);$('intro').addEventListener('keydown',go);addEventListener('keydown',e=>{if(!$('intro').hidden)go(e);});}
 function drawLogo(){lx.clearRect(0,0,15,19);lx.drawImage(logoBlink>0?LOGOB:LOGO,0,0);}
 // logo du titre : des bulles de bière montent à chaque touche ; 3 touches de suite ouvrent le beer pong caché
@@ -5209,7 +5498,7 @@ const Mini=(()=>{
     for(let i=texts.length-1;i>=0;i--){const t=texts[i];t.t+=dt;t.y-=dt*18;if(t.t>1)texts.splice(i,1);}}
   function drawFx(){for(const p of parts){x.globalAlpha=Math.min(1,p.l/p.m*1.5);P(p.c,Math.round(p.x),Math.round(p.y),p.sz,p.sz);}x.globalAlpha=1;for(const t of texts){const a=Math.min(1,(1-t.t)*2);if(t.note){x.globalAlpha=a;const nx=Math.round(t.x+Math.sin(t.t*6)*2),ny=Math.round(t.y);P(t.col,nx,ny-6,1,6);P(t.col,nx-2,ny-1,3,2);P(t.col,nx+1,ny-6,1,1);P(t.col,nx+2,ny-5,1,2);x.globalAlpha=1;}else label(t.s,t.x,t.y,t.col,t.k,a);}}
   // ---- son : voix synthétique (formants) et accompagnement
-  const A=()=>SFX.ac&&SFX.ac.state==='running'?SFX.ac:null;
+  const A=()=>SFX.active?SFX.ac:null;
   const mtof=m=>440*Math.pow(2,(m-69)/12);
   const VOW={a:[[800,1,9],[1150,.55,11],[2900,.22,13]],o:[[480,1,9],[820,.55,11],[2830,.18,13]],i:[[300,1,9],[2250,.45,13],[3000,.2,13]],u:[[330,1,9],[720,.4,11],[2530,.15,13]],e:[[420,1,9],[1950,.45,13],[2600,.22,13]]};
   function bus(){const ac=A();if(!ac)return null;if(!voiceBus){voiceBus=ac.createGain();voiceBus.gain.value=2.2;const d=ac.createDelay(),fb=ac.createGain();d.delayTime.value=.19;fb.gain.value=.22;voiceBus.connect(SFX.mus);voiceBus.connect(d);d.connect(fb);fb.connect(d);d.connect(SFX.mus);}return voiceBus;}
@@ -6739,7 +7028,7 @@ const VN=(()=>{let S=null,auto=false,LOG=[],tick=0,closeT=0;const root=$('vn'),b
     if(S.mode==='type'){S.n=S.full.length;tx.textContent=S.full;S.mode='read';$('vnNext').hidden=false;S.at=0;return;}
     if(S.mode==='read'){if(S.pi<S.pages.length-1){S.pi++;page();}else advance();}}
   function skip(){if(!S||S.mode==='choice')return;$('vnCard').style.opacity=0;for(let i=S.i+1;i<S.items.length;i++){const it=S.items[i];if(it.k==='choice'){for(const tw of S.tw)tw.fin();S.tw=[];S.i=i-1;S.mode='idle';advance();return;}if(it.k==='act')it.f(true);else if(it.k==='say')LOG.push({n:it.sp.name,c:it.sp.col,t:it.t});}for(const tw of S.tw)tw.fin();S.tw=[];S.i=S.items.length;end();}
-  function play(items,o,done){o=o||{};if(S)end();$('sumC').hidden=true;S={items,i:-1,done,keepMus:!!o.keepMus,prev:G.state==='cine'?'banner':G.state,tw:[],mode:'idle',w:0};if(o.fresh)LOG=[];
+  function play(items,o,done){o=o||{};if(S)end();Story.hideSum();S={items,i:-1,done,keepMus:!!o.keepMus,prev:G.state==='cine'?'banner':G.state,tw:[],mode:'idle',w:0};if(o.fresh)LOG=[];
     G.state='cine';cancelCameraPointers();resetCameraControl();zoomGoal=null;zoomAnc=null;closePanel();app.classList.add('cine');if(campaignMusic&&!MINI_ON&&!o.keepMus)Story.mus('sto_dlg');clearTimeout(closeT);root.classList.remove('closing');root.hidden=false;box.classList.add('gone');
     $('vnLs').textContent=o.ls||'';$('vnLb').textContent=o.lb||'';$('vnLoc').hidden=!o.lb;$('vnA').classList.toggle('on',auto);PL.hidden=PR.hidden=PE.hidden=true;
     if(o.card){$('vnCs').textContent=o.card.s||'';$('vnCt').textContent=o.card.t||'';$('vnCg').textContent=o.card.g||'';$('vnBlack').style.opacity=1;S.mode='card';S.ct=0;S.cd=3.4;return;}
@@ -7449,7 +7738,7 @@ $('stName').value=P.name||'';genUI();diffUI();
   $('storyClose').addEventListener('click',close);
   $('storyOpen').addEventListener('click',()=>{SFX.init();open();});
   // ---- lancement d'un chapitre ----
-  function start(id){bEnd=null;pEnd=null;Outro.stop();$('sumC').hidden=true;if((id==='epi'||id==='epiv')&&!epiGo)id='epi0';epiGo=false;if(id==='3b'){jzOpen('menu');return;}if(id==='1b'){svOpen('menu',false);return;}if(id==='6b'){pfOpen('menu');return;}const ch=CH[id];if(!ch)return;close();$('stEnd').hidden=true;let M={};try{M=JSON.parse(localStorage.getItem(CFG_KEY)||'{}')||{};}catch(_){}
+  function start(id){bEnd=null;pEnd=null;Outro.stop();hideSum();if((id==='epi'||id==='epiv')&&!epiGo)id='epi0';epiGo=false;if(id==='3b'){jzOpen('menu');return;}if(id==='1b'){svOpen('menu',false);return;}if(id==='6b'){pfOpen('menu');return;}const ch=CH[id];if(!ch)return;close();$('stEnd').hidden=true;let M={};try{M=JSON.parse(localStorage.getItem(CFG_KEY)||'{}')||{};}catch(_){}
     startGame({story:id,friendlyFire:['garde','tintin'].includes(diff()),seed:ch.cfg.seed,brew:!!ch.cfg.brew,futK:ch.cfg.relief==='taverne'?.5:1,brewL:!!ch.cfg.brewL,teams:[{type:'human'},{type:ch.foes.type}],per:1,time:30,hp:ch.cfg.hp,size:ch.cfg.size,wk:ch.cfg.wk||1,tod:ch.cfg.tod,relief:ch.cfg.relief,mode:ch.mode||'classique',noLake:!!ch.cfg.noLake,fort:!!ch.cfg.fort,woodKeg:!!ch.cfg.woodKeg,wind:!!ch.cfg.wind,foehn:true,ivre:true,seasons:false,roulette:false,sudden:false,pick:'non',vib:M.vib,aimHelp:M.aimHelp});}
   // Équilibrage local : valeurs finales, indépendantes du multiplicateur Tintin.
   const CH_BALANCE={
@@ -7527,15 +7816,16 @@ $('stName').value=P.name||'';genUI();diffUI();
     VN.clearLog();if(ch.pre)ch.pre(s);
     const c0=chap(s.n),cd=data()[String(s.n)]||{},items=[];for(const nm of ch.introSecs||['CINÉMATIQUE D\'INTRODUCTION']){const S=sec(s.n,nm);if(S)items.push(...S.items);}
     VN.play(lines(items,ch.acts.intro),{card:ch.noCard?null:{s:'CHAPITRE '+c0.r,t:c0.t,g:cd.tag||''},...vo(s),fresh:true},()=>{for(const c of G.chars)c.hidden=false;G.cineProps=[];if(ch.mini){runMini(s);return;}if(ch.afterIntro)ch.afterIntro(s);if(ch.open)s.pend=ch.open;nextTurn();
-      setTimeout(()=>{if(G&&G.story===s&&!VN.on)showSum(s,12000);},1200);});}
+      clearTimeout(sumDelay);sumDelay=setTimeout(()=>{if(G&&G.story===s&&!VN.on&&!G.paused&&app.classList.contains('play'))showSum(s,12000);},1200);});}
   // encart « résumé du chapitre » : titre et objectif seulement
   function chapSum(s){const ch=s.ch,c0=chap(s.n)||{r:'',t:''},r=STORY_RULE[s.n];
     const L=[['Objectif',ch.limit?'Prends la forteresse en '+ch.limit+' tours.':ch.giant?'Fais tomber le tonneau sacré.':r?r[1]:ch.mini?(ch.mini.desc||''):'Mets tous les adversaires hors de combat.']];
     return{t:(c0.r==='Épilogue'?'Épilogue':'Chapitre '+c0.r)+' · '+c0.t,L};}
-  let sumT=0;
-  function showSum(s,ms){const S=chapSum(s||G.story),el=$('sumC');$('sumT').textContent=S.t;$('sumL').innerHTML=S.L.map(([a,b])=>'<p><i>'+escH(a)+' :</i> '+escH(b)+'</p>').join('');el.hidden=false;clearTimeout(sumT);if(ms)sumT=setTimeout(()=>{el.hidden=true;},ms);}
-  $('sumC').addEventListener('click',()=>{$('sumC').hidden=true;});
-  $('info2').addEventListener('click',()=>{if(!G||!G.story)return;if($('sumC').hidden)showSum(G.story,0);else $('sumC').hidden=true;});
+  let sumT=0,sumDelay=0;
+  function hideSum(){clearTimeout(sumT);clearTimeout(sumDelay);sumT=sumDelay=0;$('sumC').hidden=true;}
+  function showSum(s,ms){if(!G||!G.story||G.paused||!app.classList.contains('play')||VN.on||MINI_ON)return;hideSum();const S=chapSum(s||G.story),el=$('sumC');$('sumT').textContent=S.t;$('sumL').innerHTML=S.L.map(([a,b])=>'<p><i>'+escH(a)+' :</i> '+escH(b)+'</p>').join('');el.hidden=false;clearTimeout(sumT);if(ms)sumT=setTimeout(()=>{el.hidden=true;},ms);}
+  $('sumC').addEventListener('click',hideSum);
+  $('info2').addEventListener('click',()=>{if(!G||!G.story)return;if($('sumC').hidden)showSum(G.story,0);else hideSum();});
   // Père Houblonneur : quand il est blessé, il file au stand de vin chaud (soins illimités tant que le stand tient), sa démarche devient de plus en plus erratique
   function npcMove(){const s=G.story,v=s&&s.vip;if(!v||v.dead||v.hp>=mhp(v)||!s.ch.vipBar||!barStanding())return false;
     if(s.n===5){if(s.lastWineRound===s.tour)return false;s.lastWineRound=s.tour;}
@@ -7591,7 +7881,7 @@ $('stName').value=P.name||'';genUI();diffUI();
     if(G.mode==='horde'){const h=G.teams.find(t=>t.horde),nh=h?h.chars.filter(o=>!o.dead).length:0;return'Vague '+Math.max(1,G.wave||0)+'/'+ch.waves.length+' · '+nh+' mini-zeppelin'+(nh>1?'s':'')+' en jeu';}return'';}
   // ---- fin du chapitre ----
   const TR={1:'bienvenue',2:'ferme',5:'tintin',8:'nuitbleu',9:'guerre',10:'cdi'};
-  function finish(w){$('sumC').hidden=true;const s=G.story,win=!!(w&&((w.team&&w.team.id===0)||(w.side&&w.side===G.teams[0].side))),c0=chap(s.n);$('tuto').hidden=true;G.tuto=null;
+  function finish(w){hideSum();const s=G.story,win=!!(w&&((w.team&&w.team.id===0)||(w.side&&w.side===G.teams[0].side))),c0=chap(s.n);$('tuto').hidden=true;G.tuto=null;
     if(win){const P=load();if(diff()==='tintin'){P.tdone=P.tdone||{};P.tdone[s.n]=Date.now();}else{P.done=P.done||{};P.done[s.n]=Date.now();}if(!s.lost){P.flaw=P.flaw||{};P.flaw[s.n]=true;}save(P);
       if(TR[s.n])Troph.unlock(TR[s.n]);if(s.n===4&&!s.flags.futUsed)Troph.unlock('pitie');
       if(CHAPS.filter(c=>typeof c.id==='number').every(c=>(P.flaw||{})[c.id]))Troph.unlock('goutte');
@@ -7622,7 +7912,7 @@ $('stName').value=P.name||'';genUI();diffUI();
   $('stDiff').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const P=load();P.diff=b.dataset.d;save(P);diffUI();if(!$('story').hidden)open();});
   // chapitre à jouer pour « Continuer » (null si l'histoire n'est pas commencée ou est finie)
   function nextCh(){const D=doneOf(load());if(!CHAPS.some(c=>D[c.id]))return null;const i=CHAPS.findIndex((c,i)=>!D[c.id]&&ready(c.id)&&(i===0||D[CHAPS[i-1].id]));return i<0?null:CHAPS[i];}
-  return{foeType,hpK,maudite,nextCh,altOk,altPlay,giantLine,pfOpen,pfLines,svOpen,svLines,jzOpen,jzBarks,event,npcMove,npcUpdate,meet,openChars,open,close,start,setup,finish,say,tick,tutoList,heroName,data,heroTurn,waveCleared,hud,restoreMus,musics,mus:setMus,musFor:n=>n===10?'epique':n==='epi'?'aleluia':n===6?'push':(['6o','epi0','epiv'].includes(n)?'sto_dlg':'sto_cbt'),giantMove,charLine};})();
+  return{hideSum,showSum,foeType,hpK,maudite,nextCh,altOk,altPlay,giantLine,pfOpen,pfLines,svOpen,svLines,jzOpen,jzBarks,event,npcMove,npcUpdate,meet,openChars,open,close,start,setup,finish,say,tick,tutoList,heroName,data,heroTurn,waveCleared,hud,restoreMus,musics,mus:setMus,musFor:n=>n===10?'epique':n==='epi'?'aleluia':n===6?'push':(['6o','epi0','epiv'].includes(n)?'sto_dlg':'sto_cbt'),giantMove,charLine};})();
 
 window.__game={bossHurt:(t,d)=>bossHurt(t,d,G.zep?G.zep.x:0,G.zep?G.zep.y:0),get WATER(){return WATER;},csol:(x,y)=>csol(x,y),gift:()=>dropGift(),crates:()=>CRATES,breakCrate:c=>breakCrate(c),wpn:k=>WEAPONS.find(w=>w.k===k),Music,barOk:c=>barOk(c),carve:(x,y,r)=>carve(x,y,r),futR:()=>[FUTR,FUTK,KEGRING.length],toMenu:()=>toMenu(),topY:x=>topY(x),get WW(){return WW;},kill:c=>killChar(c),roul:k=>{G.rlForce=k;},tops:d=>{const c=G.active,o=[];for(let i=0;i<=16;i+=2)o.push(topY(c.x+d*i)-Math.round(c.y));return o;},start:c=>startGame(c),fire:(a,p)=>{if(canControl())fire(a,p);},shake:()=>{if(canShake())startShake();},spawnFox:()=>spawnFox(),spawnZep:()=>{spawnZep();G.zep.x=cam.x+view.w/2;},jump:jx=>{if(canControl())jump(G.active,jx);},charScreen:()=>charScreen(G.active),cam,view,joy,get ROT(){return ROT;},get G(){return G;},get T(){return T;},seasonPaint:()=>seasonPaint(),win:i=>gameOver({team:G.teams[i]}),look:(x,y)=>{cam.free=true;cam.x=x-view.w/2;cam.y=y-view.h/2;clampCam();},get WW(){return WW;},set speed(v){speed=v;},get speed(){return speed;},get SFX(){return SFX;},Story,get VN(){return VN;}};
 // QOL24 : scène de titre autonome, aucun état de partie ni sauvegarde modifié.
@@ -7690,7 +7980,7 @@ const TitleScene=(()=>{
     for(const c of flying){const u=Math.max(0,t-c.delay),f=1-Math.exp(-u*2.7),xx=c.ox+(c.tx-c.ox)*f+Math.sin(u*3+c.i)*3,yy=c.oy+(c.ty-c.oy)*f-Math.sin(Math.min(1,u/1.4)*Math.PI)*25+Math.sin(u*2.2+c.i)*4;const rot=c.a*Math.min(1,u*2)+Math.sin(u*3+c.i)*.12;spriteAt(c.im,xx,yy,1.65,rot);}
   }
   function frame(now){if(el.hidden){raf=0;return;}const dt=last?Math.min(.05,(now-last)/1000):0;last=now;update(dt);draw();raf=requestAnimationFrame(frame);}
-  if(reduced){update(0);for(let i=0;i<17;i++)update(.05);draw();}else raf=requestAnimationFrame(frame);
+  update(0);for(let i=0;i<17;i++)update(.05);draw();if(!reduced)raf=requestAnimationFrame(frame);
   return{cast:cast.map(c=>c.key),get running(){return !!raf;},get effects(){return scene.parts.length;}};
 })();
 
@@ -8142,5 +8432,23 @@ html[lang="de"] #mcard p,html[lang="en"] #mcard p{overflow-wrap:anywhere}
 @container (max-height:315px){#home .hL{gap:4px}#home .hL #logo{width:24px}#home .hL .brand{top:0;gap:3px}#home .hL .homeSign{padding:4px 6px}#home .hL .hpills .pill{min-height:35px}#home .hL .hpills #musH,#home .hL #homeLangToggle{min-height:32px}#home .hL #contB{min-height:35px}#home .hL .hpills .pill .mi{width:16px;height:16px}}
 @container (max-width:620px){#home .hL .brand{top:0}#home .hL #contB{margin-top:0}}
 </style>
+<style id="qol33-pixel-sign">
+/* QoL33: bitmap lettering on both existing neon signs; DOM text remains accessible. */
+#intro .introSign h1,#home .hL .brand .homeSign h1,
+#intro .introSign .signWelcome,#home .hL .brand .homeSign .hsub,
+#intro .introSign .fw,#home .hL .brand .homeSign p{position:relative;color:transparent!important;text-shadow:none!important;white-space:nowrap;}
+#intro .introSign h1::after,#home .hL .brand .homeSign h1::after,
+#intro .introSign .signWelcome::after,#home .hL .brand .homeSign .hsub::after,
+#intro .introSign .fw::after,#home .hL .brand .homeSign p::after{content:'';position:absolute;inset:0;pointer-events:none;background-position:center;background-size:contain;background-repeat:no-repeat;image-rendering:pixelated;}
+#intro .introSign h1::after,#home .hL .brand .homeSign h1::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2060%209%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20d%3D%22M3%201h1v1h-1zM2%202h1v1h-1zM2%203h1v1h-1zM2%204h1v1h-1zM1%205h1v1h-1zM1%206h1v1h-1zM1%207h1v1h-1zM2%207h1v1h-1zM3%207h1v1h-1zM4%207h1v1h-1zM5%207h1v1h-1zM9%203h1v1h-1zM10%203h1v1h-1zM11%203h1v1h-1zM12%204h1v1h-1zM8%205h1v1h-1zM9%205h1v1h-1zM10%205h1v1h-1zM11%205h1v1h-1zM7%206h1v1h-1zM11%206h1v1h-1zM8%207h1v1h-1zM9%207h1v1h-1zM10%207h1v1h-1zM11%207h1v1h-1zM15%202h1v1h-1zM16%202h1v1h-1zM17%202h1v1h-1zM18%202h1v1h-1zM14%203h1v1h-1zM18%203h1v1h-1zM14%204h1v1h-1zM18%204h1v1h-1zM14%205h1v1h-1zM15%205h1v1h-1zM16%205h1v1h-1zM17%205h1v1h-1zM17%206h1v1h-1zM14%207h1v1h-1zM15%207h1v1h-1zM16%207h1v1h-1zM21%203h1v1h-1zM22%203h1v1h-1zM23%203h1v1h-1zM20%204h1v1h-1zM24%204h1v1h-1zM19%205h1v1h-1zM20%205h1v1h-1zM21%205h1v1h-1zM22%205h1v1h-1zM23%205h1v1h-1zM19%206h1v1h-1zM20%207h1v1h-1zM21%207h1v1h-1zM22%207h1v1h-1zM23%207h1v1h-1zM26%203h1v1h-1zM28%203h1v1h-1zM29%203h1v1h-1zM26%204h1v1h-1zM27%204h1v1h-1zM30%204h1v1h-1zM25%205h1v1h-1zM25%206h1v1h-1zM25%207h1v1h-1zM36%201h1v1h-1zM40%201h1v1h-1zM35%202h1v1h-1zM39%202h1v1h-1zM35%203h1v1h-1zM39%203h1v1h-1zM35%204h1v1h-1zM37%204h1v1h-1zM39%204h1v1h-1zM34%205h1v1h-1zM36%205h1v1h-1zM38%205h1v1h-1zM34%206h1v1h-1zM35%206h1v1h-1zM37%206h1v1h-1zM38%206h1v1h-1zM34%207h1v1h-1zM38%207h1v1h-1zM42%203h1v1h-1zM43%203h1v1h-1zM44%203h1v1h-1zM45%204h1v1h-1zM41%205h1v1h-1zM42%205h1v1h-1zM43%205h1v1h-1zM44%205h1v1h-1zM40%206h1v1h-1zM44%206h1v1h-1zM41%207h1v1h-1zM42%207h1v1h-1zM43%207h1v1h-1zM44%207h1v1h-1zM47%203h1v1h-1zM49%203h1v1h-1zM50%203h1v1h-1zM47%204h1v1h-1zM48%204h1v1h-1zM51%204h1v1h-1zM46%205h1v1h-1zM46%206h1v1h-1zM46%207h1v1h-1zM54%203h1v1h-1zM55%203h1v1h-1zM56%203h1v1h-1zM57%203h1v1h-1zM53%204h1v1h-1zM53%205h1v1h-1zM54%205h1v1h-1zM55%205h1v1h-1zM56%206h1v1h-1zM52%207h1v1h-1zM53%207h1v1h-1zM54%207h1v1h-1zM55%207h1v1h-1z%22%20fill%3D%22%239d5b12%22%20transform%3D%22translate%280%201%29%22%2F%3E%3Cpath%20d%3D%22M3%201h1v1h-1zM2%202h1v1h-1zM2%203h1v1h-1zM2%204h1v1h-1zM1%205h1v1h-1zM1%206h1v1h-1zM1%207h1v1h-1zM2%207h1v1h-1zM3%207h1v1h-1zM4%207h1v1h-1zM5%207h1v1h-1zM9%203h1v1h-1zM10%203h1v1h-1zM11%203h1v1h-1zM12%204h1v1h-1zM8%205h1v1h-1zM9%205h1v1h-1zM10%205h1v1h-1zM11%205h1v1h-1zM7%206h1v1h-1zM11%206h1v1h-1zM8%207h1v1h-1zM9%207h1v1h-1zM10%207h1v1h-1zM11%207h1v1h-1zM15%202h1v1h-1zM16%202h1v1h-1zM17%202h1v1h-1zM18%202h1v1h-1zM14%203h1v1h-1zM18%203h1v1h-1zM14%204h1v1h-1zM18%204h1v1h-1zM14%205h1v1h-1zM15%205h1v1h-1zM16%205h1v1h-1zM17%205h1v1h-1zM17%206h1v1h-1zM14%207h1v1h-1zM15%207h1v1h-1zM16%207h1v1h-1zM21%203h1v1h-1zM22%203h1v1h-1zM23%203h1v1h-1zM20%204h1v1h-1zM24%204h1v1h-1zM19%205h1v1h-1zM20%205h1v1h-1zM21%205h1v1h-1zM22%205h1v1h-1zM23%205h1v1h-1zM19%206h1v1h-1zM20%207h1v1h-1zM21%207h1v1h-1zM22%207h1v1h-1zM23%207h1v1h-1zM26%203h1v1h-1zM28%203h1v1h-1zM29%203h1v1h-1zM26%204h1v1h-1zM27%204h1v1h-1zM30%204h1v1h-1zM25%205h1v1h-1zM25%206h1v1h-1zM25%207h1v1h-1zM36%201h1v1h-1zM40%201h1v1h-1zM35%202h1v1h-1zM39%202h1v1h-1zM35%203h1v1h-1zM39%203h1v1h-1zM35%204h1v1h-1zM37%204h1v1h-1zM39%204h1v1h-1zM34%205h1v1h-1zM36%205h1v1h-1zM38%205h1v1h-1zM34%206h1v1h-1zM35%206h1v1h-1zM37%206h1v1h-1zM38%206h1v1h-1zM34%207h1v1h-1zM38%207h1v1h-1zM42%203h1v1h-1zM43%203h1v1h-1zM44%203h1v1h-1zM45%204h1v1h-1zM41%205h1v1h-1zM42%205h1v1h-1zM43%205h1v1h-1zM44%205h1v1h-1zM40%206h1v1h-1zM44%206h1v1h-1zM41%207h1v1h-1zM42%207h1v1h-1zM43%207h1v1h-1zM44%207h1v1h-1zM47%203h1v1h-1zM49%203h1v1h-1zM50%203h1v1h-1zM47%204h1v1h-1zM48%204h1v1h-1zM51%204h1v1h-1zM46%205h1v1h-1zM46%206h1v1h-1zM46%207h1v1h-1zM54%203h1v1h-1zM55%203h1v1h-1zM56%203h1v1h-1zM57%203h1v1h-1zM53%204h1v1h-1zM53%205h1v1h-1zM54%205h1v1h-1zM55%205h1v1h-1zM56%206h1v1h-1zM52%207h1v1h-1zM53%207h1v1h-1zM54%207h1v1h-1zM55%207h1v1h-1z%22%20fill%3D%22%23ffd43c%22%2F%3E%3C%2Fsvg%3E");filter:drop-shadow(0 0 4px #ffa72c88);}
+#intro .introSign .signWelcome::after,#home .hL .brand .homeSign .hsub::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20124%209%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20d%3D%22M1%201h1v1h-1zM5%201h1v1h-1zM1%202h1v1h-1zM5%202h1v1h-1zM1%203h1v1h-1zM5%203h1v1h-1zM1%204h1v1h-1zM3%204h1v1h-1zM5%204h1v1h-1zM1%205h1v1h-1zM3%205h1v1h-1zM5%205h1v1h-1zM1%206h1v1h-1zM2%206h1v1h-1zM4%206h1v1h-1zM5%206h1v1h-1zM1%207h1v1h-1zM5%207h1v1h-1zM8%203h1v1h-1zM9%203h1v1h-1zM10%203h1v1h-1zM7%204h1v1h-1zM11%204h1v1h-1zM7%205h1v1h-1zM8%205h1v1h-1zM9%205h1v1h-1zM10%205h1v1h-1zM11%205h1v1h-1zM7%206h1v1h-1zM8%207h1v1h-1zM9%207h1v1h-1zM10%207h1v1h-1zM11%207h1v1h-1zM14%201h1v1h-1zM15%201h1v1h-1zM15%202h1v1h-1zM15%203h1v1h-1zM15%204h1v1h-1zM15%205h1v1h-1zM15%206h1v1h-1zM14%207h1v1h-1zM15%207h1v1h-1zM16%207h1v1h-1zM20%203h1v1h-1zM21%203h1v1h-1zM22%203h1v1h-1zM23%203h1v1h-1zM19%204h1v1h-1zM19%205h1v1h-1zM19%206h1v1h-1zM20%207h1v1h-1zM21%207h1v1h-1zM22%207h1v1h-1zM23%207h1v1h-1zM26%203h1v1h-1zM27%203h1v1h-1zM28%203h1v1h-1zM25%204h1v1h-1zM29%204h1v1h-1zM25%205h1v1h-1zM29%205h1v1h-1zM25%206h1v1h-1zM29%206h1v1h-1zM26%207h1v1h-1zM27%207h1v1h-1zM28%207h1v1h-1zM31%203h1v1h-1zM32%203h1v1h-1zM34%203h1v1h-1zM31%204h1v1h-1zM33%204h1v1h-1zM35%204h1v1h-1zM31%205h1v1h-1zM33%205h1v1h-1zM35%205h1v1h-1zM31%206h1v1h-1zM33%206h1v1h-1zM35%206h1v1h-1zM31%207h1v1h-1zM33%207h1v1h-1zM35%207h1v1h-1zM38%203h1v1h-1zM39%203h1v1h-1zM40%203h1v1h-1zM37%204h1v1h-1zM41%204h1v1h-1zM37%205h1v1h-1zM38%205h1v1h-1zM39%205h1v1h-1zM40%205h1v1h-1zM41%205h1v1h-1zM37%206h1v1h-1zM38%207h1v1h-1zM39%207h1v1h-1zM40%207h1v1h-1zM41%207h1v1h-1zM47%201h1v1h-1zM47%202h1v1h-1zM46%203h1v1h-1zM47%203h1v1h-1zM48%203h1v1h-1zM49%203h1v1h-1zM47%204h1v1h-1zM47%205h1v1h-1zM47%206h1v1h-1zM50%206h1v1h-1zM48%207h1v1h-1zM49%207h1v1h-1zM53%203h1v1h-1zM54%203h1v1h-1zM55%203h1v1h-1zM52%204h1v1h-1zM56%204h1v1h-1zM52%205h1v1h-1zM56%205h1v1h-1zM52%206h1v1h-1zM56%206h1v1h-1zM53%207h1v1h-1zM54%207h1v1h-1zM55%207h1v1h-1zM62%201h1v1h-1zM62%202h1v1h-1zM61%203h1v1h-1zM62%203h1v1h-1zM63%203h1v1h-1zM64%203h1v1h-1zM62%204h1v1h-1zM62%205h1v1h-1zM62%206h1v1h-1zM65%206h1v1h-1zM63%207h1v1h-1zM64%207h1v1h-1zM67%201h1v1h-1zM67%202h1v1h-1zM67%203h1v1h-1zM68%203h1v1h-1zM69%203h1v1h-1zM70%203h1v1h-1zM67%204h1v1h-1zM71%204h1v1h-1zM67%205h1v1h-1zM71%205h1v1h-1zM67%206h1v1h-1zM71%206h1v1h-1zM67%207h1v1h-1zM71%207h1v1h-1zM74%203h1v1h-1zM75%203h1v1h-1zM76%203h1v1h-1zM73%204h1v1h-1zM77%204h1v1h-1zM73%205h1v1h-1zM74%205h1v1h-1zM75%205h1v1h-1zM76%205h1v1h-1zM77%205h1v1h-1zM73%206h1v1h-1zM74%207h1v1h-1zM75%207h1v1h-1zM76%207h1v1h-1zM77%207h1v1h-1zM82%201h1v1h-1zM83%201h1v1h-1zM84%201h1v1h-1zM85%201h1v1h-1zM82%202h1v1h-1zM86%202h1v1h-1zM82%203h1v1h-1zM86%203h1v1h-1zM82%204h1v1h-1zM83%204h1v1h-1zM84%204h1v1h-1zM85%204h1v1h-1zM82%205h1v1h-1zM86%205h1v1h-1zM82%206h1v1h-1zM86%206h1v1h-1zM82%207h1v1h-1zM83%207h1v1h-1zM84%207h1v1h-1zM85%207h1v1h-1zM88%203h1v1h-1zM90%203h1v1h-1zM91%203h1v1h-1zM88%204h1v1h-1zM89%204h1v1h-1zM92%204h1v1h-1zM88%205h1v1h-1zM88%206h1v1h-1zM88%207h1v1h-1zM95%203h1v1h-1zM96%203h1v1h-1zM97%203h1v1h-1zM94%204h1v1h-1zM98%204h1v1h-1zM94%205h1v1h-1zM95%205h1v1h-1zM96%205h1v1h-1zM97%205h1v1h-1zM98%205h1v1h-1zM94%206h1v1h-1zM95%207h1v1h-1zM96%207h1v1h-1zM97%207h1v1h-1zM98%207h1v1h-1zM100%203h1v1h-1zM104%203h1v1h-1zM100%204h1v1h-1zM104%204h1v1h-1zM100%205h1v1h-1zM102%205h1v1h-1zM104%205h1v1h-1zM100%206h1v1h-1zM102%206h1v1h-1zM104%206h1v1h-1zM101%207h1v1h-1zM103%207h1v1h-1zM107%203h1v1h-1zM108%203h1v1h-1zM109%203h1v1h-1zM106%204h1v1h-1zM110%204h1v1h-1zM106%205h1v1h-1zM107%205h1v1h-1zM108%205h1v1h-1zM109%205h1v1h-1zM110%205h1v1h-1zM106%206h1v1h-1zM107%207h1v1h-1zM108%207h1v1h-1zM109%207h1v1h-1zM110%207h1v1h-1zM112%203h1v1h-1zM114%203h1v1h-1zM115%203h1v1h-1zM112%204h1v1h-1zM113%204h1v1h-1zM116%204h1v1h-1zM112%205h1v1h-1zM112%206h1v1h-1zM112%207h1v1h-1zM118%203h1v1h-1zM122%203h1v1h-1zM118%204h1v1h-1zM122%204h1v1h-1zM119%205h1v1h-1zM120%205h1v1h-1zM121%205h1v1h-1zM122%205h1v1h-1zM122%206h1v1h-1zM119%207h1v1h-1zM120%207h1v1h-1zM121%207h1v1h-1z%22%20fill%3D%22%23f1ddcd%22%2F%3E%3C%2Fsvg%3E");}
+#intro .introSign .fw::after,#home .hL .brand .homeSign p::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2075%209%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20d%3D%22M3%201h1v1h-1zM4%201h1v1h-1zM5%201h1v1h-1zM6%201h1v1h-1zM7%201h1v1h-1zM2%202h1v1h-1zM2%203h1v1h-1zM2%204h1v1h-1zM3%204h1v1h-1zM4%204h1v1h-1zM5%204h1v1h-1zM1%205h1v1h-1zM1%206h1v1h-1zM1%207h1v1h-1zM11%201h1v1h-1zM9%203h1v1h-1zM10%203h1v1h-1zM10%204h1v1h-1zM9%205h1v1h-1zM9%206h1v1h-1zM8%207h1v1h-1zM9%207h1v1h-1zM10%207h1v1h-1zM15%202h1v1h-1zM16%202h1v1h-1zM17%202h1v1h-1zM18%202h1v1h-1zM14%203h1v1h-1zM18%203h1v1h-1zM14%204h1v1h-1zM18%204h1v1h-1zM14%205h1v1h-1zM15%205h1v1h-1zM16%205h1v1h-1zM17%205h1v1h-1zM17%206h1v1h-1zM14%207h1v1h-1zM15%207h1v1h-1zM16%207h1v1h-1zM21%201h1v1h-1zM20%202h1v1h-1zM20%203h1v1h-1zM21%203h1v1h-1zM22%203h1v1h-1zM23%203h1v1h-1zM20%204h1v1h-1zM24%204h1v1h-1zM19%205h1v1h-1zM23%205h1v1h-1zM19%206h1v1h-1zM23%206h1v1h-1zM19%207h1v1h-1zM23%207h1v1h-1zM28%201h1v1h-1zM27%202h1v1h-1zM26%203h1v1h-1zM27%203h1v1h-1zM28%203h1v1h-1zM29%203h1v1h-1zM27%204h1v1h-1zM26%205h1v1h-1zM26%206h1v1h-1zM29%206h1v1h-1zM27%207h1v1h-1zM28%207h1v1h-1zM35%203h1v1h-1zM39%203h1v1h-1zM35%204h1v1h-1zM39%204h1v1h-1zM34%205h1v1h-1zM36%205h1v1h-1zM38%205h1v1h-1zM34%206h1v1h-1zM36%206h1v1h-1zM38%206h1v1h-1zM35%207h1v1h-1zM37%207h1v1h-1zM44%201h1v1h-1zM42%203h1v1h-1zM43%203h1v1h-1zM43%204h1v1h-1zM42%205h1v1h-1zM42%206h1v1h-1zM41%207h1v1h-1zM42%207h1v1h-1zM43%207h1v1h-1zM49%201h1v1h-1zM48%202h1v1h-1zM47%203h1v1h-1zM48%203h1v1h-1zM49%203h1v1h-1zM50%203h1v1h-1zM48%204h1v1h-1zM47%205h1v1h-1zM47%206h1v1h-1zM50%206h1v1h-1zM48%207h1v1h-1zM49%207h1v1h-1zM54%201h1v1h-1zM53%202h1v1h-1zM53%203h1v1h-1zM54%203h1v1h-1zM55%203h1v1h-1zM56%203h1v1h-1zM53%204h1v1h-1zM57%204h1v1h-1zM52%205h1v1h-1zM56%205h1v1h-1zM52%206h1v1h-1zM56%206h1v1h-1zM52%207h1v1h-1zM56%207h1v1h-1zM62%203h1v1h-1zM66%203h1v1h-1zM62%204h1v1h-1zM66%204h1v1h-1zM61%205h1v1h-1zM65%205h1v1h-1zM61%206h1v1h-1zM64%206h1v1h-1zM65%206h1v1h-1zM62%207h1v1h-1zM63%207h1v1h-1zM65%207h1v1h-1zM69%203h1v1h-1zM70%203h1v1h-1zM71%203h1v1h-1zM72%203h1v1h-1zM68%204h1v1h-1zM68%205h1v1h-1zM69%205h1v1h-1zM70%205h1v1h-1zM71%206h1v1h-1zM67%207h1v1h-1zM68%207h1v1h-1zM69%207h1v1h-1zM70%207h1v1h-1z%22%20fill%3D%22%23ffd43c%22%2F%3E%3C%2Fsvg%3E");filter:drop-shadow(0 0 3px #ffa72c66);}
+/* Preserve the sign dimensions, outline and crest; change only the neon rule to stepped colours. */
+.lagerSign .signRule{background:linear-gradient(90deg,transparent 0 3%,#397a81 3% 8%,#6ff7ff 8% 29%,#a1e5e8 29% 39%,#e5cfc0 39% 61%,#f5a2c7 61% 71%,#fb62b4 71% 92%,#80344f 92% 97%,transparent 97%);}
+</style>
+<style id="qol30-campaign-overlays">
+#app:not(.play) #sumC,#app:not(.play) #say,#app:has(#pause:not([hidden])) #sumC,#app:has(#prefs:not([hidden])) #sumC,#app:has(#help:not([hidden])) #sumC,#app:has(#pause:not([hidden])) #say,#app:has(#prefs:not([hidden])) #say,#app:has(#help:not([hidden])) #say{display:none!important;pointer-events:none!important}
+</style>
+<script>document.documentElement.classList.remove('lager-loading');</script>
 </body>
 </html>
