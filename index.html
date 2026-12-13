@@ -1846,6 +1846,30 @@ function genWorld(rng,mode='vallonne'){
   return{hard,range,ledges:LEDGES,noel:!!(LAC&&LAC.noel),spots,snowLine,topY0:top,castle,bar,plat,mask,goo,img,cv,ctx,dirty:false,houses,wins,chimneys,d0:Infinity,d1:Infinity,d2:-Infinity,d3:-Infinity};
 }
 
+// Partie libre avec lac : ajouter de la pleine eau dans le monde physique,
+// sans comprimer les terres ni déplacer les bâtiments par rapport au relief.
+const LAKE_MARGIN=120;
+function extendLakeEdges(t){
+  const oldW=WW,p=LAKE_MARGIN,newW=oldW+2*p;
+  const pad=(a,bpp=1)=>{
+    if(!a)return null;
+    const b=new a.constructor(newW*WH*bpp);
+    for(let y=0;y<WH;y++)b.set(a.subarray(y*oldW*bpp,(y+1)*oldW*bpp),(y*newW+p)*bpp);
+    return b;
+  };
+  const shiftPoint=o=>{if(o)o.x+=p;};
+  const shiftBounds=o=>{if(o){o.x0+=p;o.x1+=p;}};
+  const shiftIntervals=ls=>{for(const a of ls||[]){a[0]+=p;a[1]+=p;}};
+  const img=new ImageData(pad(t.img.data,4),newW,WH);
+  t.mask=pad(t.mask);t.goo=pad(t.goo);t.plat=pad(t.plat);t.hard=pad(t.hard);
+  t.img=img;t.cv=mkCanvas(newW,WH);t.ctx=t.cv.getContext('2d');t.ctx.putImageData(img,0,0);
+  shiftIntervals(t.houses);shiftIntervals(t.ledges);
+  for(const ls of [t.spots,t.wins,t.chimneys,CRATES,t.castle&&t.castle.spots,t.range&&t.range.tgt])for(const o of ls||[])shiftPoint(o);
+  shiftBounds(t.castle);shiftBounds(t.bar);if(t.range)shiftPoint(t.range.stand);
+  WW=newW;
+  return t;
+}
+
 // Fond en couches de pixel art : ciel tramé, Alpes éclairées + Léman avec reflets, côte de Lavaux au loin
 const BGPAD=360,bgX=(X,p)=>X>=0?X*p:X;   // marge des fonds de chaque côté (vue d'ensemble, écrans larges)
 function genLayers(rng){
@@ -1967,7 +1991,9 @@ function newGame(cfg){
   MAXHP=cfg?clamp(cfg.hp||25,25,100):25;
   TODC=TOD[(cfg&&cfg.tod)||menuTod]||TOD.jour;
   WATER=WATER0; // niveau de référence fixe : le terrain ne dépend jamais de la partie précédente
-  T=genWorld(rng,cfg&&cfg.mode==='roi'?'roi':cfg&&cfg.mode==='entrainement'?'tir':(cfg&&cfg.relief)||'vallonne');BGL=genLayers(rng);clouds=genClouds(rng);if(T.bar)T.bar.n0=barCount(T.bar);
+  T=genWorld(rng,cfg&&cfg.mode==='roi'?'roi':cfg&&cfg.mode==='entrainement'?'tir':(cfg&&cfg.relief)||'vallonne');
+  if(cfg&&cfg.story==null&&!cfg.noLake)T=extendLakeEdges(T);
+  BGL=genLayers(rng);clouds=genClouds(rng);if(T.bar)T.bar.n0=barCount(T.bar);
   birds=TODC.birds?Array.from({length:5},()=>({x:rand(0,WW),y:rand(40,150),v:rand(10,18),ph:rand(0,6)})):[];
   WATER=WATER0;if(cfg&&cfg.noLake)WATER=WH+60;
   G={story:null,cineFx:[],cfg,demo:!cfg,mode:cfg&&MODE_NAME[cfg.mode]?cfg.mode:'classique',bossDown:null,stats:{},src:null,turnDmg:0,rngS:(Math.random()*2**31)|0,rope:null,ropeUsed:false,ropeN:0,pickable:false,round:0,foehn:null,slowT:0,snap:null,snapReq:false,sudden:false,barUsed:false,teams:[],chars:[],projs:[],parts:[],texts:[],flashes:[],lights:[],bolts:[],pending:[],apples:[],kegs:[],vests:[],gifts:[],zones:[],turnStart:null,season:cfg&&cfg.seasons!==false?pickR(['automne','hiver','ete','printemps']):null,se:0,slip:0,walkMul:1,throwMul:1,heat:0,wx:[],bugs:[],sDone:new Uint8Array(WW),walkLeft:WALKMAX,fox:null,zep:null,time:0,wind:cfg?0:.3,turnTeam:-1,active:null,state:cfg?'banner':'menu',stateT:0,timer:0,turnCount:0,bonus:false,aim:{angle:-.8,power:0,drag:null},ai:null,calm:0,resolveT:0,lastTick:0,panel:false,paused:false,turnStatus:null,white:0,shakeT:0,
