@@ -20,6 +20,16 @@ html.lager-loading #app{visibility:hidden!important}
 <title>Lager Wars</title>
 <meta name="claude:search" content="Gab's war - Lager est là : jeu d'artillerie 2D au tour par tour, façon Worms, en pixel art avec effets de lumière et flou de profondeur (style HD-2D). Des verres à pied noirs au visage clin d'œil se lancent des canettes à effets (explosions, foudre, poison, flaque collante, téléportation, sous-munitions), peuvent secouer une canette pour doubler son effet, et ramassent les pommes laissées par des renards, sur une carte procédurale de vignobles en terrasses au bord d'un lac avec un zeppelin à abattre. Joystick tactile, visée au lance-pierre, musique techno 16 bits, à plusieurs sur un écran ou contre une IA.">
 <meta name="theme-color" content="#120d0a">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+#lwSaveTools{margin-top:.65em;padding:.55em 0;border-top:1px solid #ffffff32}
+#lwSaveTools .lwSaveActions{display:flex;gap:.45em;flex-wrap:wrap;margin:.4em 0}
+#lwSaveTools .lwSaveActions button{flex:1 1 8em;min-height:2.65em}
+#lwSaveStatus:empty{display:none}
+#lwSaveDownload{color:#7a3d12;font-weight:800;text-decoration:underline}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -446,6 +456,14 @@ kbd{display:inline-block;min-width:22px;padding:0 6px;border-radius:7px;backgrou
     <button type="button" class="helpb" id="handlingOpen">Maniabilité</button>
     <button type="button" class="helpb" id="keyboardOpen">Touches Clavier</button>
     <button type="button" class="helpb" id="tutoReset">Revoir le tuto à la prochaine partie</button>
+    <section id="lwSaveTools" aria-labelledby="lwSaveLabel">
+      <strong id="lwSaveLabel">Sauvegarde</strong>
+      <p class="hnote" id="lwSaveHelp">Campagne, trophées, statistiques, réglages et dernière partie rapide sauvegardée.</p>
+      <div class="lwSaveActions"><button type="button" class="alt" id="lwExport">Exporter</button><button type="button" class="alt" id="lwImport">Importer</button></div>
+      <input type="file" id="lwSaveFile" accept=".json,application/json" hidden>
+      <p id="lwSaveStatus" class="hnote" role="status" aria-live="polite"></p>
+      <a id="lwSaveDownload" hidden>Télécharger le fichier</a>
+    </section>
     </div>
     <div id="handlingPane" hidden>
       <p class="hnote">Commandes de combat · réglages mémorisés pour toutes les parties.</p>
@@ -641,6 +659,11 @@ kbd{display:inline-block;min-width:22px;padding:0 6px;border-radius:7px;backgrou
       <div class="hpills"><button type="button" class="pill" id="helpOpen" aria-label="Commandes et règles" title="Commandes et règles"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span>Règles</span></button><button type="button" class="pill" id="statsOpen" aria-label="Stats et trophées" title="Stats et trophées"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v7a5 5 0 0 1-10 0V4ZM7 6H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4M12 16v4m-5 0h10"/></svg><span>Trophées</span></button><button type="button" class="pill" id="prefOpen" aria-label="Paramètres" title="Paramètres"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7l2 2.4 3-.1.9 2.9 2.6 1.5-.8 3.1.8 2.5-2.6 1.5-.9 2.9-3-.1-2 2.4-2-2.4-3 .1-.9-2.9-2.6-1.5.8-3.1-.8-2.5L6.1 8 7 5.1l3 .1Z"/><circle cx="12" cy="12" r="3"/></svg><span>Réglages</span></button><button type="button" class="pill" id="musH" aria-label="Musique"><svg class="mico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M9 8.6l11-2" stroke="currentColor" stroke-width="2.6"/><ellipse cx="6" cy="17.4" rx="3.4" ry="2.7" fill="currentColor"/><ellipse cx="17" cy="15.4" rx="3.4" ry="2.7" fill="currentColor"/></svg><span id="musHt">Musique</span></button><div id="homeLanguages"><button type="button" id="homeLangToggle" aria-label="Langue" title="Langue" aria-expanded="false" aria-controls="homeLangChoices"></button><div id="homeLangChoices" role="group" aria-label="Langue" hidden><button type="button" data-lang="fr" aria-label="Français" title="Français" aria-pressed="false"><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#244aa5" d="M0 0h8v16H0z"/><path fill="#fff" d="M8 0h8v16H8z"/><path fill="#ed2939" d="M16 0h8v16h-8z"/></svg><span>FR</span></button><button type="button" data-lang="en" aria-label="English" title="English" aria-pressed="false"><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#17356b" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 24 16M24 0 0 16"/><path stroke="#cf243b" stroke-width="1.5" d="m0 0 24 16M24 0 0 16"/><path stroke="#fff" stroke-width="6" d="M12 0v16M0 8h24"/><path stroke="#cf243b" stroke-width="3.5" d="M12 0v16M0 8h24"/></svg><span>EN</span></button><button type="button" data-lang="de" aria-label="Deutsch" title="Deutsch" aria-pressed="false"><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#171717" d="M0 0h24v5.34H0z"/><path fill="#db2029" d="M0 5.33h24v5.34H0z"/><path fill="#ffce32" d="M0 10.66h24V16H0z"/></svg><span>DE</span></button></div></div></div>
     </div>
     <div class="hR">
+      <aside id="lwWelcome" hidden aria-labelledby="lwWelcomeTitle">
+        <strong id="lwWelcomeTitle">Ta progression est sauvegardée</strong>
+        <p id="lwWelcomeText">Le jeu enregistre ta progression dans ce navigateur, sans compte. Pour en garder une copie ou changer d’appareil, utilise <b>Réglages → Sauvegarde</b> pour exporter ou importer un fichier.</p>
+        <button type="button" id="lwWelcomeOK" class="alt">Compris</button>
+      </aside>
       <button type="button" class="tile" id="storyOpen"><b>Campagne</b></button>
       <button type="button" class="tile" id="quickB"><b>Partie rapide</b></button>
       <button type="button" class="tile" id="minisOpen" hidden><b>Mini-jeux</b></button>
@@ -1043,10 +1066,11 @@ const I18N=(()=>{
  add("Rien pour l’instant.","Nothing yet.","Noch nichts.");
  add("Le Bleu !","Rookie!","Neuer!");
  const bitmapKey=s=>norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[.!?,;:…]+/g,' ').replace(/\s+/g,' ').trim();
- const bitmapDict=new Map();
- for(const [k,v] of Object.entries(dict))if(!bitmapDict.has(bitmapKey(k)))bitmapDict.set(bitmapKey(k),v);
- for(const [k,v] of Object.entries({"À toi de jouer": ["Your turn", "Du bist dran"], "Le bar de la brasserie": ["The brewery bar", "Die Brauereibar"], "JAUGE": ["GAUGE", "PEGEL"], "MOUSSE": ["FOAM", "SCHAUM"], "BIERE": ["BEER", "BIER"], "APPUIE AU BON ANGLE": ["TAP AT THE RIGHT ANGLE", "IM RICHTIGEN WINKEL TIPPEN"], "RELACHE A LA JAUGE": ["RELEASE AT THE MARK", "AN DER MARKE LOSLASSEN"], "MAINTIENS POUR VERSER": ["HOLD TO POUR", "ZUM ZAPFEN HALTEN"], "FINALEMENT...": ["ON SECOND THOUGHT...", "DOCH LIEBER..."], "LE RADIN": ["THE CHEAPSKATE", "DER GEIZHALS"], "LE BELGE": ["THE BELGIAN", "DER BELGIER"], "L’ALLEMAND": ["THE GERMAN", "DER DEUTSCHE"], "LE PRESSE": ["THE HURRIED ONE", "DER EILIGE"], "LE COPAIN DU PATRON": ["THE BOSS'S MATE", "DER KUMPEL VOM CHEF"], "LE CRITIQUE GASTRONOMIQUE": ["THE FOOD CRITIC", "DER GASTROKRITIKER"], "L’INDECIS": ["THE INDECISIVE ONE", "DER UNENTSCHLOSSENE"], "LE TOURISTE": ["THE TOURIST", "DER TOURIST"], "UN RADIN": ["A CHEAPSKATE", "EIN GEIZHALS"], "UN BELGE": ["A BELGIAN", "EIN BELGIER"], "UN ALLEMAND": ["A GERMAN", "EIN DEUTSCHER"], "UN CLIENT PRESSE": ["A HURRIED CUSTOMER", "EIN EILIGER GAST"], "UN COPAIN DU PATRON": ["THE BOSS'S MATE", "EIN KUMPEL VOM CHEF"], "UN CRITIQUE GASTRONOMIQUE": ["A FOOD CRITIC", "EIN GASTROKRITIKER"], "UN INDECIS": ["AN INDECISIVE GUEST", "EIN UNENTSCHLOSSENER"], "UN TOURISTE": ["A TOURIST", "EIN TOURIST"], "UN CLIENT LAMBDA": ["A REGULAR CUSTOMER", "EIN NORMALER GAST"], "PLEIN A RAS BORD, PRESQUE PAS DE MOUSSE": ["TO THE BRIM, HARDLY ANY FOAM", "RANDVOLL, KAUM SCHAUM"], "BEAUCOUP DE MOUSSE": ["LOTS OF FOAM", "VIEL SCHAUM"], "MOUSSE DE TROIS DOIGTS, PILE": ["EXACTLY THREE FINGERS OF FOAM", "GENAU DREI FINGER SCHAUM"], "VITE, J’AI UN TRAIN !": ["QUICK, I HAVE A TRAIN!", "SCHNELL, MEIN ZUG!"], "JE CONNAIS LE DR. ! VITE !": ["I KNOW DR.! HURRY!", "ICH KENNE DR.! SCHNELL!"], "SON AVIS COMPTE DOUBLE": ["THEIR OPINION COUNTS DOUBLE", "SEIN URTEIL ZÄHLT DOPPELT"], "EUH... UNE BLONDE ?": ["UH... A LAGER?", "ÄH... EIN HELLES?"], "UNE BIERE ? AVEC DE LA BIERE ?": ["A BEER? WITH BEER IN IT?", "EIN BIER? MIT BIER DRIN?"], "DEBORDE": ["OVERFLOW", "ÜBERGELAUFEN"], "PARFAIT": ["PERFECT", "PERFEKT"], "TRES BIEN": ["GREAT", "SEHR GUT"], "BIEN": ["GOOD", "GUT"], "BOF": ["MEH", "NA JA"], "RATE": ["MISSED", "DANEBEN"], "BEL ANGLE": ["NICE ANGLE", "GUTER WINKEL"], "PAS MAL": ["NOT BAD", "NICHT SCHLECHT"], "TROP DROIT": ["TOO UPRIGHT", "ZU STEIL"], "TROP PENCHE": ["TOO TILTED", "ZU SCHRÄG"], "HIC !": ["HIC!", "HICKS!"], "MEDIEV-ALE": ["MEDIEV-ALE", "MITTEL-ALE"], "Tirage de maître !": ["Masterful pour!", "Meisterhaft gezapft!"], "Pinte de concours !": ["Award-winning pint!", "Ein preisverdächtiges Bier!"], "Le Dr. en verserait une larme.": ["Even Dr. would shed a tear.", "Da würde selbst Dr. eine Träne vergießen."], "Ça, c’est une belle mousse.": ["Now that's a good head.", "Das ist mal eine Schaumkrone."], "Superbe tirage.": ["Excellent pour.", "Hervorragend gezapft."], "Le barde va en faire une chanson.": ["The bard will write a song about it.", "Der Barde wird ein Lied daraus machen."], "Servie dans les règles de l’art.": ["Served by the book.", "Nach allen Regeln der Kunst gezapft."], "Mousse crémeuse, niveau impeccable.": ["Creamy head, perfect level.", "Cremiger Schaum, perfekter Füllstand."], "Très bon tirage.": ["Very good pour.", "Sehr gut gezapft."], "Le client est ravi.": ["The customer is delighted.", "Der Gast ist begeistert."], "Presque digne du Dr.": ["Almost worthy of Dr.", "Fast eines Dr. würdig."], "Belle pinte, à un cheveu du parfait.": ["Lovely pint, almost perfect.", "Tolles Bier, fast perfekt."], "Un poil trop de mousse.": ["A touch too much foam.", "Ein Hauch zu viel Schaum."], "Correct, mais la mousse déborde de la zone.": ["Okay, but the foam exceeds the mark.", "Okay, aber der Schaum ist über der Marke."], "Il manque un doigt de mousse.": ["A finger of foam is missing.", "Ein Fingerbreit Schaum fehlt."], "Le col est un peu maigre.": ["The head is a little thin.", "Die Schaumkrone ist etwas dünn."], "Un doigt de plus et c’était bon.": ["One finger more and it'd be fine.", "Ein Fingerbreit mehr wäre gut."], "Un peu juste, le niveau.": ["A little underfilled.", "Etwas zu wenig eingefüllt."], "Un peu trop rempli.": ["A little overfilled.", "Etwas zu voll."], "Le niveau dépasse, attention.": ["Above the mark, careful.", "Über der Marke, Vorsicht."], "Correct, sans plus.": ["Fine, nothing special.", "Okay, mehr nicht."], "C’est un cappuccino ?": ["Is this a cappuccino?", "Ist das ein Cappuccino?"], "La mousse, ça se mange ?": ["Do I eat the foam?", "Soll ich den Schaum essen?"], "Pas de col, pas de classe.": ["No head, no class.", "Kein Schaum, kein Stil."], "Plate comme le Léman sans vent.": ["Flat as Lake Geneva on a calm day.", "Flach wie der Genfersee bei Windstille."], "Il va faire soif.": ["Someone's staying thirsty.", "Da bleibt man durstig."], "Il manque un étage.": ["A whole floor is missing.", "Da fehlt ein ganzes Stockwerk."], "Ras-bord : à boire à la paille.": ["Filled to the brim: use a straw.", "Randvoll: bitte mit Strohhalm."], "Généreux, mais pas dans les règles.": ["Generous, but not by the book.", "Großzügig, aber nicht nach Vorschrift."], "Bof. Le client hésite.": ["Meh. The customer hesitates.", "Na ja. Der Gast zögert."], "Plus de mousse que de bière !": ["More foam than beer!", "Mehr Schaum als Bier!"], "Un verre de mousse, merci bien.": ["A glass of foam, how lovely.", "Ein Glas Schaum, vielen Dank."], "Elle a perdu son chapeau, et sa dignité.": ["It's lost its head and its dignity.", "Es hat seine Krone und seine Würde verloren."], "Une bière sans mousse ? Sacrilège.": ["Beer without foam? Sacrilege.", "Bier ohne Schaum? Sakrileg."], "On a dit une pinte, pas un shot.": ["A pint, not a shot!", "Ein großes Bier, kein Shot!"], "C’est une dégustation ?": ["Is this a tasting sample?", "Ist das eine Kostprobe?"], "Même mon cheval sert mieux.": ["Even my horse pours better.", "Sogar mein Pferd zapft besser."], "C’est un fond de verre ?": ["Is that just the dregs?", "Ist das der Rest im Glas?"], "Rends ton tablier.": ["Hand in your apron.", "Gib deine Schürze ab."], "Ça déborde !": ["It's overflowing!", "Es läuft über!"], "Le comptoir a soif aussi.": ["The bar is thirsty too.", "Die Theke hat auch Durst."], "On ne nettoie pas, on boit.": ["We're here to drink, not clean.", "Wir trinken hier, wir putzen nicht."], "Une serpillière, vite !": ["Get a mop, quick!", "Schnell, einen Wischmopp!"]})){add(k,...v);bitmapDict.set(bitmapKey(k),v);}
- function bitmap(s){if(lang==='fr')return s;const a=tr(s);if(a!==s)return a;const v=bitmapDict.get(bitmapKey(s));return v?v[lang==='en'?0:1]:s;}
+ // V34.2 : table des textes pixel construite au premier texte pixel affiché en anglais ou en allemand (jamais en français)
+ let bitmapDict=null;const bitmapSrc=Object.entries(dict),bitmapExtra=[];
+ const bitmapTable=()=>{if(!bitmapDict){bitmapDict=new Map();for(const [k,v] of bitmapSrc)if(!bitmapDict.has(bitmapKey(k)))bitmapDict.set(bitmapKey(k),v);for(const [k,v] of bitmapExtra)bitmapDict.set(bitmapKey(k),v);}return bitmapDict;};
+ for(const [k,v] of Object.entries({"À toi de jouer": ["Your turn", "Du bist dran"], "Le bar de la brasserie": ["The brewery bar", "Die Brauereibar"], "JAUGE": ["GAUGE", "PEGEL"], "MOUSSE": ["FOAM", "SCHAUM"], "BIERE": ["BEER", "BIER"], "APPUIE AU BON ANGLE": ["TAP AT THE RIGHT ANGLE", "IM RICHTIGEN WINKEL TIPPEN"], "RELACHE A LA JAUGE": ["RELEASE AT THE MARK", "AN DER MARKE LOSLASSEN"], "MAINTIENS POUR VERSER": ["HOLD TO POUR", "ZUM ZAPFEN HALTEN"], "FINALEMENT...": ["ON SECOND THOUGHT...", "DOCH LIEBER..."], "LE RADIN": ["THE CHEAPSKATE", "DER GEIZHALS"], "LE BELGE": ["THE BELGIAN", "DER BELGIER"], "L’ALLEMAND": ["THE GERMAN", "DER DEUTSCHE"], "LE PRESSE": ["THE HURRIED ONE", "DER EILIGE"], "LE COPAIN DU PATRON": ["THE BOSS'S MATE", "DER KUMPEL VOM CHEF"], "LE CRITIQUE GASTRONOMIQUE": ["THE FOOD CRITIC", "DER GASTROKRITIKER"], "L’INDECIS": ["THE INDECISIVE ONE", "DER UNENTSCHLOSSENE"], "LE TOURISTE": ["THE TOURIST", "DER TOURIST"], "UN RADIN": ["A CHEAPSKATE", "EIN GEIZHALS"], "UN BELGE": ["A BELGIAN", "EIN BELGIER"], "UN ALLEMAND": ["A GERMAN", "EIN DEUTSCHER"], "UN CLIENT PRESSE": ["A HURRIED CUSTOMER", "EIN EILIGER GAST"], "UN COPAIN DU PATRON": ["THE BOSS'S MATE", "EIN KUMPEL VOM CHEF"], "UN CRITIQUE GASTRONOMIQUE": ["A FOOD CRITIC", "EIN GASTROKRITIKER"], "UN INDECIS": ["AN INDECISIVE GUEST", "EIN UNENTSCHLOSSENER"], "UN TOURISTE": ["A TOURIST", "EIN TOURIST"], "UN CLIENT LAMBDA": ["A REGULAR CUSTOMER", "EIN NORMALER GAST"], "PLEIN A RAS BORD, PRESQUE PAS DE MOUSSE": ["TO THE BRIM, HARDLY ANY FOAM", "RANDVOLL, KAUM SCHAUM"], "BEAUCOUP DE MOUSSE": ["LOTS OF FOAM", "VIEL SCHAUM"], "MOUSSE DE TROIS DOIGTS, PILE": ["EXACTLY THREE FINGERS OF FOAM", "GENAU DREI FINGER SCHAUM"], "VITE, J’AI UN TRAIN !": ["QUICK, I HAVE A TRAIN!", "SCHNELL, MEIN ZUG!"], "JE CONNAIS LE DR. ! VITE !": ["I KNOW DR.! HURRY!", "ICH KENNE DR.! SCHNELL!"], "SON AVIS COMPTE DOUBLE": ["THEIR OPINION COUNTS DOUBLE", "SEIN URTEIL ZÄHLT DOPPELT"], "EUH... UNE BLONDE ?": ["UH... A LAGER?", "ÄH... EIN HELLES?"], "UNE BIERE ? AVEC DE LA BIERE ?": ["A BEER? WITH BEER IN IT?", "EIN BIER? MIT BIER DRIN?"], "DEBORDE": ["OVERFLOW", "ÜBERGELAUFEN"], "PARFAIT": ["PERFECT", "PERFEKT"], "TRES BIEN": ["GREAT", "SEHR GUT"], "BIEN": ["GOOD", "GUT"], "BOF": ["MEH", "NA JA"], "RATE": ["MISSED", "DANEBEN"], "BEL ANGLE": ["NICE ANGLE", "GUTER WINKEL"], "PAS MAL": ["NOT BAD", "NICHT SCHLECHT"], "TROP DROIT": ["TOO UPRIGHT", "ZU STEIL"], "TROP PENCHE": ["TOO TILTED", "ZU SCHRÄG"], "HIC !": ["HIC!", "HICKS!"], "MEDIEV-ALE": ["MEDIEV-ALE", "MITTEL-ALE"], "Tirage de maître !": ["Masterful pour!", "Meisterhaft gezapft!"], "Pinte de concours !": ["Award-winning pint!", "Ein preisverdächtiges Bier!"], "Le Dr. en verserait une larme.": ["Even Dr. would shed a tear.", "Da würde selbst Dr. eine Träne vergießen."], "Ça, c’est une belle mousse.": ["Now that's a good head.", "Das ist mal eine Schaumkrone."], "Superbe tirage.": ["Excellent pour.", "Hervorragend gezapft."], "Le barde va en faire une chanson.": ["The bard will write a song about it.", "Der Barde wird ein Lied daraus machen."], "Servie dans les règles de l’art.": ["Served by the book.", "Nach allen Regeln der Kunst gezapft."], "Mousse crémeuse, niveau impeccable.": ["Creamy head, perfect level.", "Cremiger Schaum, perfekter Füllstand."], "Très bon tirage.": ["Very good pour.", "Sehr gut gezapft."], "Le client est ravi.": ["The customer is delighted.", "Der Gast ist begeistert."], "Presque digne du Dr.": ["Almost worthy of Dr.", "Fast eines Dr. würdig."], "Belle pinte, à un cheveu du parfait.": ["Lovely pint, almost perfect.", "Tolles Bier, fast perfekt."], "Un poil trop de mousse.": ["A touch too much foam.", "Ein Hauch zu viel Schaum."], "Correct, mais la mousse déborde de la zone.": ["Okay, but the foam exceeds the mark.", "Okay, aber der Schaum ist über der Marke."], "Il manque un doigt de mousse.": ["A finger of foam is missing.", "Ein Fingerbreit Schaum fehlt."], "Le col est un peu maigre.": ["The head is a little thin.", "Die Schaumkrone ist etwas dünn."], "Un doigt de plus et c’était bon.": ["One finger more and it'd be fine.", "Ein Fingerbreit mehr wäre gut."], "Un peu juste, le niveau.": ["A little underfilled.", "Etwas zu wenig eingefüllt."], "Un peu trop rempli.": ["A little overfilled.", "Etwas zu voll."], "Le niveau dépasse, attention.": ["Above the mark, careful.", "Über der Marke, Vorsicht."], "Correct, sans plus.": ["Fine, nothing special.", "Okay, mehr nicht."], "C’est un cappuccino ?": ["Is this a cappuccino?", "Ist das ein Cappuccino?"], "La mousse, ça se mange ?": ["Do I eat the foam?", "Soll ich den Schaum essen?"], "Pas de col, pas de classe.": ["No head, no class.", "Kein Schaum, kein Stil."], "Plate comme le Léman sans vent.": ["Flat as Lake Geneva on a calm day.", "Flach wie der Genfersee bei Windstille."], "Il va faire soif.": ["Someone's staying thirsty.", "Da bleibt man durstig."], "Il manque un étage.": ["A whole floor is missing.", "Da fehlt ein ganzes Stockwerk."], "Ras-bord : à boire à la paille.": ["Filled to the brim: use a straw.", "Randvoll: bitte mit Strohhalm."], "Généreux, mais pas dans les règles.": ["Generous, but not by the book.", "Großzügig, aber nicht nach Vorschrift."], "Bof. Le client hésite.": ["Meh. The customer hesitates.", "Na ja. Der Gast zögert."], "Plus de mousse que de bière !": ["More foam than beer!", "Mehr Schaum als Bier!"], "Un verre de mousse, merci bien.": ["A glass of foam, how lovely.", "Ein Glas Schaum, vielen Dank."], "Elle a perdu son chapeau, et sa dignité.": ["It's lost its head and its dignity.", "Es hat seine Krone und seine Würde verloren."], "Une bière sans mousse ? Sacrilège.": ["Beer without foam? Sacrilege.", "Bier ohne Schaum? Sakrileg."], "On a dit une pinte, pas un shot.": ["A pint, not a shot!", "Ein großes Bier, kein Shot!"], "C’est une dégustation ?": ["Is this a tasting sample?", "Ist das eine Kostprobe?"], "Même mon cheval sert mieux.": ["Even my horse pours better.", "Sogar mein Pferd zapft besser."], "C’est un fond de verre ?": ["Is that just the dregs?", "Ist das der Rest im Glas?"], "Rends ton tablier.": ["Hand in your apron.", "Gib deine Schürze ab."], "Ça déborde !": ["It's overflowing!", "Es läuft über!"], "Le comptoir a soif aussi.": ["The bar is thirsty too.", "Die Theke hat auch Durst."], "On ne nettoie pas, on boit.": ["We're here to drink, not clean.", "Wir trinken hier, wir putzen nicht."], "Une serpillière, vite !": ["Get a mop, quick!", "Schnell, einen Wischmopp!"]})){add(k,...v);bitmapExtra.push([k,v]);}
+ function bitmap(s){if(lang==='fr')return s;const a=tr(s);if(a!==s)return a;const v=bitmapTable().get(bitmapKey(s));return v?v[lang==='en'?0:1]:s;}
  function exact(s){const v=dict[norm(s)];return v?v[lang==='en'?0:1]:null;}
  function tr(value){if(typeof value!=='string'||lang==='fr'||!value.trim())return value;const s=value.trim(),a=exact(s);if(a!==null)return value.replace(s,a);
  let r;
@@ -1411,13 +1435,16 @@ const FONT={"'":'010010000000000','’':'010010000000000',':':'000010000010000',
 'A':'010101111101101','B':'110101110101110','C':'011100100100011','D':'110101101101110','E':'111100110100111','F':'111100110100100','G':'011100101101011','H':'101101111101101','I':'111010010010111','J':'001001001101010','K':'101101110101101','L':'100100100100111','M':'101111111101101','N':'110101101101101','O':'010101101101010','P':'110101110100100','Q':'010101101110011','R':'110101110101101','S':'011100010001110','T':'111010010010010','U':'101101101101111','V':'101101101101010','W':'101101111111101','X':'101101010101101','Y':'101101010010010','Z':'111001010100111'};
 const txtCache=new Map();
 const isDark=c=>{const[r,g,b]=hexRgb(c);return .2126*r+.7152*g+.0722*b<55;},LIGHT_OL='#E5CFC0';
+const txtRaw=new Map();
 function txt(s,col){
+  const k0=s+'|'+col+'|'+I18N.lang,c0=txtRaw.get(k0);if(c0)return c0;
+  if(txtRaw.size>500)txtRaw.clear();
   s=I18N.bitmap(String(s)).normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
-  const key=s+'|'+col;let c=txtCache.get(key);if(c)return c;
+  const key=s+'|'+col;let c=txtCache.get(key);if(c){txtRaw.set(k0,c);return c;}
   c=mkCanvas(s.length*4+1,7);const x=c.getContext('2d');
   const draw=(ox,oy,cl)=>{x.fillStyle=cl;for(let i=0;i<s.length;i++){const g=FONT[s[i]]||FONT[' '];for(let k=0;k<15;k++)if(g[k]==='1')x.fillRect(1+ox+i*4+(k%3),1+oy+((k/3)|0),1,1);}};
   const ol=isDark(col)?LIGHT_OL:INK;for(const [ox,oy] of [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,-1],[-1,1],[1,1]])draw(ox,oy,ol);
-  draw(0,0,col);if(txtCache.size>500)txtCache.clear();txtCache.set(key,c);return c;
+  draw(0,0,col);if(txtCache.size>500)txtCache.clear();txtCache.set(key,c);txtRaw.set(k0,c);return c;
 }
 
 // ================== AUDIO : bruitages + musique techno 16 bits originale ==================
@@ -2706,8 +2733,14 @@ const wName=w=>w.bottle&&crafty()?'Cidre':w.name,wIcon=w=>w.bottle&&crafty()?SPR
 function rouletteKeys(){return Object.keys(RL_EV).filter(k=>!dryQuick()||k!=='mousse');}
 function pickEvent(){const ks=rouletteKeys().filter(k=>k!==G.rlLast);return ks[Math.floor(Math.random()*ks.length)];}
 function rouletteNewRound(){if(!G.cfg||!G.cfg.roulette||G.demo||G.replay||G.mode==='entrainement')return;G.ev=G.ev||{};for(const k in G.ev)if(G.ev[k]>0)G.ev[k]--;G.rlPend=rouletteKeys().includes(G.rlForce)?G.rlForce:pickEvent();G.rlForce=null;}
+const TURN_READ_SECONDS=2.15;
+function revealTurn(){
+  if(G.rlPend){startRoulette();return;}
+  G.state='banner';G.stateT=TURN_READ_SECONDS;
+  if(G.wheelFlash){showFlash('banner',...G.wheelFlash,2080);G.wheelFlash=null;}
+}
 function startRoulette(){const ks=rouletteKeys(),k=ks.includes(G.rlPend)?G.rlPend:pickEvent();G.rlPend=null;G.state='roulette';
-  Wheel.start({title:'Roulette du tour',segs:ks.map(e=>({n:RL_EV[e].n,col:RL_EV[e].col,ico:e})),target:ks.indexOf(k),desc:RL_EV[k].d,hold:2.2,onLand:()=>applyEvent(k),onDone:()=>{if(!G||G.state!=='roulette')return;if(k==='qc')startQC();else enterAim();}});}
+  Wheel.start({title:'Roulette du tour',segs:ks.map(e=>({n:RL_EV[e].n,col:RL_EV[e].col,ico:e})),target:ks.indexOf(k),desc:RL_EV[k].d,hold:2.2,onLand:()=>applyEvent(k),onDone:()=>{if(!G||G.state!=='roulette')return;if(k==='qc')G.qcPend=true;revealTurn();}});}
 function applyEvent(k){const E=RL_EV[k];G.ev=G.ev||{};G.rlLast=k;if(k==='qc')G.qcCount=(G.qcCount||0)+1;{const sn=Stats.mark('rlSeen',k);if(Object.keys(RL_EV).every(x=>sn[x]))Troph.unlock('toutfout');}if(E.dur)G.ev[k]=E.dur;const teams=G.teams.filter(t=>!t.horde&&!t.dummy);
   if(k==='happy'){G.ev.greve=0;for(let i=0;i<7;i++)G.pending.push({t:.15+i*.22,fn:dropGift});}
   if(k==='greve')G.ev.happy=0;
@@ -2775,53 +2808,74 @@ const Wheel=(()=>{let W=null;const ov=$('roul'),cv=$('whCv'),x=cv.getContext('2d
         q.beginPath();q.moveTo(0,.12*u);q.lineTo(-.09*u,.3*u);q.lineTo(.09*u,.3*u);q.closePath();q.fill();for(const xx of[-.17,0,.17]){q.fillRect(xx*u-s*.015,.5*u,s*.03,.22*u);}hl(-.2,-.35,.3);break;
       default:C(0,0,.6);fs();}
     q.restore();}
-  function pix(q,im,s){const k=s/Math.max(im.width,im.height);q.save();q.imageSmoothingEnabled=false;q.drawImage(im,-im.width*k/2,-im.height*k/2,im.width*k,im.height*k);q.restore();}
   const ivory=(r0,r1)=>{const g=x.createRadialGradient(0,0,r0,0,0,r1);g.addColorStop(0,IVO[2]);g.addColorStop(.35,IVO[0]);g.addColorStop(.7,IVO[1]);g.addColorStop(1,IVO[2]);return g;};
-  function draw(){size();const S=cv.width,c=S/2,R=S*.335,seg=W.seg,t=W.t;x.clearRect(0,0,S,S);x.save();x.translate(c,c+S*.045);x.lineJoin='round';
+  function pix(q,im,s){const k=s/Math.max(im.width,im.height);q.save();q.imageSmoothingEnabled=false;q.drawImage(im,-im.width*k/2,-im.height*k/2,im.width*k,im.height*k);q.restore();}
+  // V34.2 : les éléments à ombre portée de la roue (halo, symboles des quartiers, cône de houblon) sont dessinés une seule fois dans des calques,
+  // puis recopiés à chaque image : une ombre floue coûte cher à recalculer. Le reste est dessiné comme avant.
+  function layers(S){
+    const key=S+'|'+W.n+'|'+W.target;if(W.lay&&W.lay.key===key)return W.lay;
+    const R=S*.335,R1=S*.445,seg=W.seg;let g;
+    // calque dont l'origine (centre de la roue) tombe sur la même fraction de pixel que dans la roue (copie nette) ; k = échelle de résolution
+    const Tx=S/2,Ty=S/2+S*.045;
+    const mk=(x0,y0,x1,y1,k=1)=>{if(k===1){x0=Math.floor(Tx+x0)-Tx;y0=Math.floor(Ty+y0)-Ty;}const w=Math.ceil((x1-x0)*k)+1,h=Math.ceil((y1-y0)*k)+1,c2=mkCanvas(w,h),q=c2.getContext('2d');q.scale(k,k);q.translate(-x0,-y0);q.lineJoin='round';return{c:c2,q,k,x0,y0,w:w/k,h:h/k};};
+    const sq=(r,k)=>mk(-r,-r,r,r,k);
+    // halo de la bordure : ombre seule (la forme est dessinée hors du calque), demi-résolution car très floue
+    const glow=sq(S*.56,.5),qg=glow.q,OFF=S*4;qg.save();qg.shadowColor='rgba(240,160,60,.75)';qg.shadowBlur=S*.05*.5;qg.shadowOffsetX=-OFF*.5;qg.beginPath();
+    {const NB=30;for(let i=0;i<=NB*4;i++){const a=i/(NB*4)*TAU,r=R1*(.955+.035*Math.sin(a*NB)+.012*Math.sin(a*7));qg.lineTo(OFF+Math.cos(a)*r,Math.sin(a)*r);}}qg.closePath();qg.fillStyle='#000';qg.fill();qg.restore();
+    // symboles (sauf celui du quartier gagnant, redessiné à chaque image)
+    const discB=sq(R+S*.04),qb=discB.q;
+    for(let i=0;i<W.n;i++){if(i!==W.target)icon(qb,i,S,R,1);}
+    // sélecteur en cône de houblon (l'inclinaison est appliquée à chaque image)
+    const h=R*.46,w=R*.3,cy=-R*.96-h/2,cone=mk(-R*.36-S*.03,cy-h*.95-S*.03,R*.36+S*.03,cy+h*.55+S*.04),qc=cone.q;
+    qc.beginPath();qc.moveTo(0,cy-h*.45);qc.quadraticCurveTo(R*.02,cy-h*.75,R*.1,cy-h*.82);qc.lineWidth=S*.012;qc.strokeStyle='#3a5a1a';qc.stroke();
+    qc.save();qc.translate(R*.13,cy-h*.78);qc.rotate(-.5);qc.beginPath();qc.moveTo(-R*.06,0);qc.quadraticCurveTo(0,-R*.07,R*.07,0);qc.quadraticCurveTo(0,R*.07,-R*.06,0);qc.closePath();
+    g=qc.createLinearGradient(0,-R*.06,0,R*.06);g.addColorStop(0,'#8cc84a');g.addColorStop(1,'#3f7a22');qc.fillStyle=g;qc.fill();qc.lineWidth=S*.004;qc.strokeStyle='#1e3a10';qc.stroke();qc.beginPath();qc.moveTo(-R*.05,0);qc.lineTo(R*.06,0);qc.stroke();qc.restore();
+    qc.shadowColor='rgba(0,0,0,.5)';qc.shadowBlur=S*.015;qc.shadowOffsetY=S*.006;
+    qc.beginPath();qc.moveTo(0,cy-h*.5);qc.bezierCurveTo(w*.7,cy-h*.5,w*.62,cy+h*.1,0,cy+h*.52);qc.bezierCurveTo(-w*.62,cy+h*.1,-w*.7,cy-h*.5,0,cy-h*.5);qc.fillStyle='#4f8a28';qc.fill();qc.shadowColor='transparent';
+    {const rows=5;for(let k=rows-1;k>=0;k--){const u=(k+.5)/rows,yy=cy-h*.5+h*u*.92,wk=w*(1-u*.72),nb=k%2?2:3,bw=wk/(nb-.4),bh=h/3.4;
+      for(let j=0;j<nb;j++){const cx=(j-(nb-1)/2)*bw*.78,top=yy-bh*.5;qc.beginPath();qc.moveTo(cx,top);qc.bezierCurveTo(cx+bw*.62,top+bh*.05,cx+bw*.48,yy+bh*.25,cx,yy+bh*.55);qc.bezierCurveTo(cx-bw*.48,yy+bh*.25,cx-bw*.62,top+bh*.05,cx,top);qc.closePath();
+        g=qc.createLinearGradient(cx-bw*.5,top,cx+bw*.5,yy+bh*.5);g.addColorStop(0,'#c8ec7a');g.addColorStop(.5,'#82c044');g.addColorStop(1,'#3f7a22');qc.fillStyle=g;qc.fill();qc.lineWidth=S*.004;qc.strokeStyle='#1e3a10';qc.stroke();
+        qc.beginPath();qc.moveTo(cx,top+bh*.2);qc.lineTo(cx,yy+bh*.4);qc.lineWidth=S*.0025;qc.strokeStyle='rgba(30,58,16,.55)';qc.stroke();}}}
+    W.lay={key,glow,discB,cone,pivot:cy-h*.62};
+    return W.lay;}
+  function put(o){if(o.k===1)x.drawImage(o.c,o.x0,o.y0);else x.drawImage(o.c,o.x0,o.y0,o.w,o.h);}
+  function icon(q,i,S,R,big){const Sg=W.segs[i],sz=Math.min(R*.34,2*R*.6*Math.sin(W.seg/2)*.86)*big;
+    q.save();q.rotate((i+.5)*W.seg);q.translate(R*.6,0);q.rotate(Math.PI/2);q.shadowColor='rgba(0,0,0,.45)';q.shadowBlur=S*.012;q.shadowOffsetY=S*.006;if(Sg.img)pix(q,Sg.img,sz*1.05);else glyph(q,Sg.ico,sz);q.restore();}
+  function draw(){size();const S=cv.width,c=S/2,R=S*.335,seg=W.seg,t=W.t,L=layers(S);let g;x.clearRect(0,0,S,S);x.save();x.translate(c,c+S*.045);x.lineJoin='round';
     // tour couleur bière : ambre tourbillonnant, liseré de mousse, bulles
     const R1=S*.445,edge=k=>{x.beginPath();const NB=30;for(let i=0;i<=NB*4;i++){const a=i/(NB*4)*TAU,r=R1*k*(.955+.035*Math.sin(a*NB+t*3)+.012*Math.sin(a*7-t*2));x.lineTo(Math.cos(a)*r,Math.sin(a)*r);}x.closePath();};
-    x.save();x.shadowColor='rgba(240,160,60,.75)';x.shadowBlur=S*.05;g=x.createRadialGradient(0,0,R1*.85,0,0,R1);g.addColorStop(0,'#e9d2a6');g.addColorStop(1,'#fff4dc');x.fillStyle=g;edge(1);x.fill();x.restore();
+    put(L.glow);g=x.createRadialGradient(0,0,R1*.85,0,0,R1);g.addColorStop(0,'#e9d2a6');g.addColorStop(1,'#fff4dc');x.fillStyle=g;edge(1);x.fill();
     g=x.createRadialGradient(0,0,R*.95,0,0,R1*.97);g.addColorStop(0,'#2a1206');g.addColorStop(.45,'#7a3e10');g.addColorStop(.8,'#c27a22');g.addColorStop(1,'#e8a540');x.fillStyle=g;edge(.972);x.fill();
     x.save();x.beginPath();x.arc(0,0,R1*.95,0,TAU);x.clip();
     for(let i=0;i<22;i++){const rr=R*1.1+(R1-R*1.1)*((i*.37)%1),a=i/22*TAU+t*(i%2?.5:-.35),len=.5+(i%4)*.18;x.beginPath();x.arc(0,0,rr,a,a+len);x.lineWidth=S*(.006+(i%3)*.004);x.strokeStyle=i%3?'rgba(255,208,120,.5)':'rgba(40,16,2,.55)';x.stroke();}
     for(let i=0;i<20;i++){const a=i*2.4+t*.35,rr=R*1.12+(R1*.93-R*1.14)*((i*.61+t*.06)%1),tw=.5+.5*Math.sin(t*4+i*1.7);x.globalAlpha=.4+.5*tw;x.strokeStyle='#fff3d6';x.lineWidth=S*.003;x.beginPath();x.arc(Math.cos(a)*rr,Math.sin(a)*rr,S*(.004+.003*(i%3)),0,TAU);x.stroke();}x.globalAlpha=1;x.restore();
-    // quartiers en dégradé, symboles gravés
+    // quartiers, quartier gagnant, symboles et rayons
     x.save();x.rotate(W.rot);
     for(let i=0;i<W.n;i++){const Sg=W.segs[i],base=Sg.img?Sg.col:(W.n%2&&i===W.n-1?SEGC3:SEGC[i%2]);g=x.createRadialGradient(0,0,S*.05,0,0,R);g.addColorStop(0,shade(base,.45));g.addColorStop(.75,base);g.addColorStop(1,shade(base,1.25));
       x.beginPath();x.moveTo(0,0);x.arc(0,0,R,i*seg,(i+1)*seg);x.closePath();x.fillStyle=g;x.fill();}
     x.beginPath();x.arc(0,0,R*.985,0,TAU);x.lineWidth=S*.02;x.strokeStyle='rgba(30,8,20,.35)';x.stroke();
     if(W.landed){const i=W.target,p=.25+.2*Math.sin(t*10);x.beginPath();x.moveTo(0,0);x.arc(0,0,R,i*seg,(i+1)*seg);x.closePath();x.fillStyle=`rgba(255,244,210,${p})`;x.fill();}
-    for(let i=0;i<W.n;i++){const Sg=W.segs[i],big=W.landed&&i===W.target?1+.12*Math.sin(Math.min(1,(t-W.tl)*3)*Math.PI*.5):1,sz=Math.min(R*.34,2*R*.6*Math.sin(seg/2)*.86)*big;
-      x.save();x.rotate((i+.5)*seg);x.translate(R*.6,0);x.rotate(Math.PI/2);x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=S*.012;x.shadowOffsetY=S*.006;if(Sg.img)pix(x,Sg.img,sz*1.05);else glyph(x,Sg.ico,sz);x.restore();}
-    // rayons et anneau couleur ivoire
+    if(W.target>=0&&W.target<W.n)icon(x,W.target,S,R,W.landed?1+.12*Math.sin(Math.min(1,(t-W.tl)*3)*Math.PI*.5):1);
+    put(L.discB);
+    // rayons ivoire
     for(let i=0;i<W.n;i++){x.save();x.rotate(i*seg);x.beginPath();x.moveTo(S*.07,-S*.008);x.lineTo(R,-S*.014);x.lineTo(R,S*.014);x.lineTo(S*.07,S*.008);x.closePath();
       g=x.createLinearGradient(0,-S*.014,0,S*.014);g.addColorStop(0,IVO[0]);g.addColorStop(.6,IVO[1]);g.addColorStop(1,IVO[2]);x.fillStyle=g;x.fill();x.lineWidth=S*.004;x.strokeStyle=INK2;x.stroke();x.restore();}
     x.restore();
     x.beginPath();x.arc(0,0,R*1.085,0,TAU);x.arc(0,0,R*.985,0,TAU,true);x.fillStyle=ivory(R*.985,R*1.085);x.fill('evenodd');x.lineWidth=S*.005;x.strokeStyle=INK2;x.beginPath();x.arc(0,0,R*1.085,0,TAU);x.stroke();x.beginPath();x.arc(0,0,R*.985,0,TAU);x.stroke();
-    x.save();x.rotate(W.rot);for(let i=0;i<W.n;i++){const a=i*seg;x.beginPath();x.arc(Math.cos(a)*R*1.035,Math.sin(a)*R*1.035,S*.017,0,TAU);x.fillStyle=ivory(0,S*.02);x.fillStyle=IVO[0];x.fill();x.lineWidth=S*.004;x.strokeStyle=INK2;x.stroke();}x.restore();
+    x.save();x.rotate(W.rot);for(let i=0;i<W.n;i++){const a=i*seg;x.beginPath();x.arc(Math.cos(a)*R*1.035,Math.sin(a)*R*1.035,S*.017,0,TAU);x.fillStyle=IVO[0];x.fill();x.lineWidth=S*.004;x.strokeStyle=INK2;x.stroke();}x.restore();
     // étincelles à l'arrêt
     for(const p of W.sp){const rr=R*(p.r+.4),px=Math.cos(p.a)*rr,py=Math.sin(p.a)*rr;x.globalAlpha=Math.max(0,p.l);x.fillStyle='#fff6c8';x.beginPath();x.arc(px,py,S*.008*(.5+p.l),0,TAU);x.fill();}x.globalAlpha=1;
     // moyeu : capsule ivoire et petit verre
-    const k=21,hr=S*.085;x.beginPath();for(let i=0;i<=k*2;i++){const a=i/(k*2)*TAU,r=i%2?hr*.86:hr;x.lineTo(Math.cos(a)*r,Math.sin(a)*r);}x.closePath();x.fillStyle=ivory(0,hr);x.fill();x.lineWidth=S*.005;x.strokeStyle=INK2;x.stroke();
-    x.beginPath();x.arc(0,0,hr*.68,0,TAU);g=x.createRadialGradient(-hr*.2,-hr*.25,hr*.05,0,0,hr*.7);g.addColorStop(0,'#9a5a1c');g.addColorStop(1,'#2a1406');x.fillStyle=g;x.fill();x.stroke();
-    if(typeof LOGO!=='undefined')pix(x,LOGO,hr*1.05);
+    {const k=21,hr=S*.085;x.beginPath();for(let i=0;i<=k*2;i++){const a=i/(k*2)*TAU,r=i%2?hr*.86:hr;x.lineTo(Math.cos(a)*r,Math.sin(a)*r);}x.closePath();x.fillStyle=ivory(0,hr);x.fill();x.lineWidth=S*.005;x.strokeStyle=INK2;x.stroke();
+      x.beginPath();x.arc(0,0,hr*.68,0,TAU);g=x.createRadialGradient(-hr*.2,-hr*.25,hr*.05,0,0,hr*.7);g.addColorStop(0,'#9a5a1c');g.addColorStop(1,'#2a1406');x.fillStyle=g;x.fill();x.stroke();
+      if(typeof LOGO!=='undefined')pix(x,LOGO,hr*1.05);}
     // sélecteur en cône de houblon, qui claque sur les picots
-    {const h=R*.46,w=R*.3,cy=-R*.96-h/2;x.save();x.translate(0,cy-h*.62);x.rotate(-W.flap*.2);x.translate(0,-(cy-h*.62));
-      x.beginPath();x.moveTo(0,cy-h*.45);x.quadraticCurveTo(R*.02,cy-h*.75,R*.1,cy-h*.82);x.lineWidth=S*.012;x.strokeStyle='#3a5a1a';x.stroke();
-      x.save();x.translate(R*.13,cy-h*.78);x.rotate(-.5);x.beginPath();x.moveTo(-R*.06,0);x.quadraticCurveTo(0,-R*.07,R*.07,0);x.quadraticCurveTo(0,R*.07,-R*.06,0);x.closePath();
-      g=x.createLinearGradient(0,-R*.06,0,R*.06);g.addColorStop(0,'#8cc84a');g.addColorStop(1,'#3f7a22');x.fillStyle=g;x.fill();x.lineWidth=S*.004;x.strokeStyle='#1e3a10';x.stroke();x.beginPath();x.moveTo(-R*.05,0);x.lineTo(R*.06,0);x.stroke();x.restore();
-      x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=S*.015;x.shadowOffsetY=S*.006;
-      x.beginPath();x.moveTo(0,cy-h*.5);x.bezierCurveTo(w*.7,cy-h*.5,w*.62,cy+h*.1,0,cy+h*.52);x.bezierCurveTo(-w*.62,cy+h*.1,-w*.7,cy-h*.5,0,cy-h*.5);x.fillStyle='#4f8a28';x.fill();x.shadowColor='transparent';
-      const rows=5;for(let k=rows-1;k>=0;k--){const u=(k+.5)/rows,yy=cy-h*.5+h*u*.92,wk=w*(1-u*.72),nb=k%2?2:3,bw=wk/(nb-.4),bh=h/3.4;
-        for(let j=0;j<nb;j++){const cx=(j-(nb-1)/2)*bw*.78,top=yy-bh*.5;x.beginPath();x.moveTo(cx,top);x.bezierCurveTo(cx+bw*.62,top+bh*.05,cx+bw*.48,yy+bh*.25,cx,yy+bh*.55);x.bezierCurveTo(cx-bw*.48,yy+bh*.25,cx-bw*.62,top+bh*.05,cx,top);x.closePath();
-          g=x.createLinearGradient(cx-bw*.5,top,cx+bw*.5,yy+bh*.5);g.addColorStop(0,'#c8ec7a');g.addColorStop(.5,'#82c044');g.addColorStop(1,'#3f7a22');x.fillStyle=g;x.fill();x.lineWidth=S*.004;x.strokeStyle='#1e3a10';x.stroke();
-          x.beginPath();x.moveTo(cx,top+bh*.2);x.lineTo(cx,yy+bh*.4);x.lineWidth=S*.0025;x.strokeStyle='rgba(30,58,16,.55)';x.stroke();}}
-      x.restore();}
+    x.save();x.translate(0,L.pivot);x.rotate(-W.flap*.2);x.translate(0,-L.pivot);put(L.cone);x.restore();
     x.restore();}
   return{start,stop,update,glyph,get on(){return !!W;}};})();
-function startTeamWheel(){const el=G.teams.filter(t=>!t.horde&&!t.dummy&&!t.golem),st=G.teams[G.startTeam],f=G.wheelFlash;
+function startTeamWheel(){const el=G.teams.filter(t=>!t.horde&&!t.dummy&&!t.golem),st=G.teams[G.startTeam];
   Wheel.start({title:'Qui commence ?',segs:el.map(t=>({n:t.name,col:t.ui,img:t.spr&&t.spr.r})),target:Math.max(0,el.indexOf(st)),desc:'commence la partie !',hold:1.6,
-    onDone:()=>{if(!G||G.state!=='wheel')return;showFlash('banner',f[0],f[1],f[2],1150);G.state='banner';G.stateT=1.25;}});}
+    onDone:()=>{if(G&&G.state==='wheel')revealTurn();}});}
 // ===== Contrôle qualité : petit inspecteur vampire en blouse de labo =====
 const QC_MAP={K:'#1a1016',C:'#120a10',R:'#8a1020',F:'#d3e3cb',E:'#e0262e',M:'#5a0a12',T:'#ffffff',W:'#f2f2ee',w:'#c4c6c0',B:'#8a5a2a',P:'#fff6e0',S:'#2a2230',G:'#9ad0ff'};
 const QC_R0=['....KKKKKK....','...KKKKKKKK...','...KKKFFKKK...','...KFFFFFFK...','..CKFGEFGEKC..','..CCFFFFFFCC..','..CCFFMMFFCC..','..CCRFTTFRCC..','..CRWWWWWWRC..','.CRWWwWWwWWRC.','.CRWWwWBBBBRC.','.CRWWwWBPPBRC.','.CRWWwWBPPBRC.','.CRWWwWBBBBRC.','.CRWWWWWWWWRC.','CCRWWWWWWWWRCC','CCRWWwWWwWWRCC','C..WWWWWWWW..C','....SS..SS....','...SSS..SSS...'];
@@ -2912,9 +2966,11 @@ function nextTurn(){
   const greve=evOn('greve');if(evOn('happy')&&!bonus)for(let i=0;i<2;i++)G.pending.push({t:.3+i*.35,fn:dropGift});
   if(!greve&&G.mode!=='entrainement'&&!bonus&&G.turnCount>2&&(!sch||sch.vest)&&G.vests.length<3&&Math.random()<.14)dropVest();
   if(!greve&&G.mode!=='entrainement'&&!bonus&&G.turnCount>1&&(!sch||sch.gifts)){const rolls=G.mode==='roi'?2:1,mx=G.mode==='roi'?8:4;for(let r=0;r<rolls;r++)if(G.gifts.length<mx&&Math.random()<.55)dropGift();}
-  G.state='banner';G.stateT=bonus?.7:1.25;G.ai=null;G.aim.drag=null;G.aim.power=0;G.aim.angle=c.facing>0?-.75:-Math.PI+.75;
-  if(G.startWheel){G.startWheel=false;G.wheelFlash=[team.name,sub,team.ui];G.state='wheel';startTeamWheel();}
-  else if(!bonus)showFlash('banner',(G.story&&c.name)||team.name,sub,team.ui,1150);
+  G.ai=null;G.aim.drag=null;G.aim.power=0;G.aim.angle=c.facing>0?-.75:-Math.PI+.75;
+  G.wheelFlash=bonus?null:[(G.story&&c.name)||team.name,sub,team.ui];
+  if(G.startWheel){G.startWheel=false;G.state='wheel';startTeamWheel();}
+  else if(bonus&&!G.rlPend){G.state='banner';G.stateT=.7;}
+  else revealTurn();
   saveGame();
   SFX.turn();
 }
@@ -2926,7 +2982,6 @@ function endTurn(){
   if(G.replay){finishReplay();return;}
   const c=G.active,s=G.turnStatus;
   if(c&&s){if(s.imprecis>0&&c.st.imprecis>0)c.st.imprecis--;if(s.lent>0&&c.st.lent>0)c.st.lent--;}
-  if(G.story&&c&&G.shotC===c&&!c.dead&&!(G.turnDmg>0)&&!G.turnKills)Story.charLine(c,'rate',.7);
   G.turnStatus=null;nextTurn();
 }
 function gameOver(w){
@@ -2961,6 +3016,7 @@ function startReplay(){const S=G.snap;G0=G;W0=worldSnap();
 function finishReplay(){if(!G||!G.replay||!G0)return;app.classList.remove('replay');$('replayB').hidden=true;G=G0;G0=null;if(W0){worldLoad(W0);W0=null;}G.state='over';hudPrev={};buildBars();showOver(G.winner);SFX.win();}
 // hasard rejouable de la simulation (graine propre à la partie)
 function grng(){let t=(G.rngS=(G.rngS+0x6D2B79F5)|0);t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;}
+const readBeforeSwitch=new WeakMap();
 function updateResolve(dt){
   G.resolveT+=dt;
   const busy=G.projs.length>0||G.pending.length>0||G.chars.some(c=>!c.dead&&(c.air||Math.abs(c.sv||0)>4));
@@ -2971,6 +3027,16 @@ function updateResolve(dt){
   G.calm+=dt;if(G.calm<.6)return;
   const dying=G.chars.filter(c=>!c.dead&&c.hp<=0);
   if(dying.length){dying.forEach(c=>killChar(c));G.calm=.05;return;}
+  if(!G.replay&&!G.demo){
+    const c=G.active,now=performance.now();let hold=readBeforeSwitch.get(G);
+    if(!hold||hold.turn!==G.turnCount){
+      if(G.story&&c&&G.shotC===c&&!c.dead&&!(G.turnDmg>0)&&!G.turnKills)Story.charLine(c,'rate',.7);
+      const line=G.say;
+      hold={turn:G.turnCount,until:line&&(line.keep||!line.c.dead)?Math.min(line.until,now+1200):now};
+      readBeforeSwitch.set(G,hold);
+    }
+    if(now<hold.until)return;
+  }
   endTurn();
 }
 // Secouer : passe le tour, la canette aura un rayon doublé au prochain tour de l'équipe
@@ -3991,8 +4057,8 @@ function destroyZep(team){
 function part(x,y,vx,vy,life,col,o={}){if(G.parts.length>700)return;G.parts.push({x,y,vx,vy,life,max:life,col,size:o.size||1,g:o.g??GRAV*.8,stick:!!o.stick,type:o.type||'pix',c1:o.c1,col2:o.col2,ph:Math.random()*6});}
 const TAUNTS=['Espèce de panaché !','T\u2019es complètement éventé !','Du balai, sans-alcool !','Mange ta canette !','Tu vas finir en recyclage !','Adieu, demi-portion !','Je vais te décapsuler !','Prends ça dans le goulot !','Tu manques de pression !','Crève, fond de verre !','Tiens, désaltère-toi !','Santé, mais pas la tienne !','Par le pouvoir du houblon !','Sainte mousse, protège-moi !','On ne plaisante pas avec l\u2019apéro !','Un petit verre pour la route !','Qui sème le malt récolte la tempête !','Je suis complètement pressionné !','Ceci n\u2019est pas une dégustation !','À boire ou à mourir !','Hasta la pils, baby !','Que la mousse soit avec toi !','Houston, on a un problème de pression !','Pour le malt et la patrie !'];
 let lastTaunt=-1;const BARON_Z={baronZ:true,get x(){return G.zep?G.zep.x:0;},get y(){return G.zep?G.zep.y+46:0;},team:{ui:'#2a2630'},dead:false};
-function say(c){if(G.story&&Story.charLine(c,'tir'))return;let i;do{i=Math.floor(NR()*TAUNTS.length);}while(i===lastTaunt&&TAUNTS.length>1);lastTaunt=i;G.say={c,txt:TAUNTS[i],until:performance.now()+2300};hudPrev.say=null;}
-function updSay(){const el=$('say'),S=G&&G.say;if(!S||performance.now()>S.until||(S.c.dead&&!S.keep)||G.replay||G.state==='over'){if(!el.hidden){el.hidden=true;}if(S&&performance.now()>S.until)G.say=null;return;}
+function say(c){if(G.story&&Story.charLine(c,'tir'))return;let i;do{i=Math.floor(NR()*TAUNTS.length);}while(i===lastTaunt&&TAUNTS.length>1);lastTaunt=i;G.say={c,txt:TAUNTS[i],until:performance.now()+3200};hudPrev.say=null;}
+function updSay(){const el=$('say'),S=G&&G.say;if(Wheel.on||!S||performance.now()>S.until||(S.c.dead&&!S.keep)||G.replay||G.state==='over'){if(!el.hidden){el.hidden=true;}if(S&&performance.now()>S.until)G.say=null;return;}
   if(hudPrev.say!==S.txt){hudPrev.say=S.txt;el.textContent=S.txt;el.style.setProperty('--tc',S.c.team.ui);}el.hidden=false;const p=charScreen(S.c);el.style.left=clamp(p.x,90,view.w*view.scale-90)+'px';el.style.top=Math.max(70,p.y-26*view.scale)+'px';}
 // ---------- tutoriel de la première partie (mémorisé sur l'appareil)
 const TUTO_KEY='gabswar-tuto-v1';
@@ -4283,7 +4349,7 @@ function updateAI(dt){
 
 // ================== BOUCLE ==================
 function update(dt){
-  G.time+=dt;if(G.cfg&&!G.demo&&app.classList.contains('play'))addPlay(dt);
+  drainWheelNotices();G.time+=dt;if(G.cfg&&!G.demo&&app.classList.contains('play'))addPlay(dt);
   for(const cl of clouds)cl.x+=(cl.v*.4+G.wind*10)*dt;
   for(const b of birds){b.x+=b.v*dt;b.ph+=dt*7;if(b.x>WW+80)b.x=-80;}
   if(T.chimneys)for(const ch of T.chimneys){ch.t=(ch.t||Math.random())-dt;if(ch.t>0)continue;ch.t=ch.big?.22:.9+Math.random();if(ch.deco?!(T.img.data[((ch.y+2)*WW+ch.x)*4+3]>0):!solid(ch.x,ch.y+2))continue;
@@ -4295,8 +4361,8 @@ function update(dt){
     updateProjs(dt);
     for(const c of G.chars)c.walking=false;
     if(G.state==='banner'){G.stateT-=dt;if(G.stateT<=0){if(G.rlPend)startRoulette();else if(G.qcPend){G.qcPend=false;startQC();}else enterAim();}}
-    else if(G.state==='roulette'){if(Wheel.on)Wheel.update(dt);else enterAim();}
-    else if(G.state==='wheel'){if(Wheel.on)Wheel.update(dt);else{G.state='banner';G.stateT=.3;}}
+    else if(G.state==='roulette'){if(Wheel.on)Wheel.update(dt);else revealTurn();}
+    else if(G.state==='wheel'){if(Wheel.on)Wheel.update(dt);else revealTurn();}
     else if(G.state==='qc')updQC(dt);
     else if(G.state==='cine')VN.update(dt);
     else if(G.state==='npc')Story.npcUpdate(dt);
@@ -4728,8 +4794,21 @@ function finishTurnWithoutShot(){
   cancelAimPointer();closePanel();resetKeys();endJoy();return true;
 }
 function passTurn(){if(!canPassTurn())return false;if(!finishTurnWithoutShot())return false;$('bPass').disabled=true;SFX.select();return true;}
-const flashT={};
-function showFlash(id,t,s,col,ms){const el=$(id);el.style.setProperty('--to',isDark(col)?LIGHT_OL:'transparent');$(id==='banner'?'bnT':'tsT').textContent=t;$(id==='banner'?'bnS':'tsS').textContent=s;el.style.setProperty('--tc',col);el.classList.add('on');clearTimeout(flashT[id]);flashT[id]=setTimeout(()=>el.classList.remove('on'),ms);}
+const flashT={},wheelNotices=new WeakMap();
+function wheelBlocksToast(){return Wheel.on||G.state==='wheel'||G.state==='roulette'||G.state==='banner';}
+function drainWheelNotices(){
+  if(!G||G.demo||G.replay||G.paused||wheelBlocksToast()||$('toast').classList.contains('on'))return;
+  const q=wheelNotices.get(G);
+  if(q&&q.length)drawFlash('toast',...q.shift());
+}
+function showFlash(id,t,s,col,ms){
+  if(id==='toast'&&G&&!G.demo&&(wheelBlocksToast()||wheelNotices.get(G)?.length)){
+    if(!wheelNotices.has(G))wheelNotices.set(G,[]);
+    wheelNotices.get(G).push([t,s,col,ms]);return;
+  }
+  drawFlash(id,t,s,col,ms);
+}
+function drawFlash(id,t,s,col,ms){const el=$(id);el.style.setProperty('--to',isDark(col)?LIGHT_OL:'transparent');$(id==='banner'?'bnT':'tsT').textContent=t;$(id==='banner'?'bnS':'tsS').textContent=s;el.style.setProperty('--tc',col);el.classList.add('on');clearTimeout(flashT[id]);flashT[id]=setTimeout(()=>el.classList.remove('on'),ms);}
 function openPanel(){if(G&&G.tf)G.tf.panel=true;
   if(!canControl())return;const t=G.active.team;
   const c=G.active;$('wgrid').innerHTML=WEAPONS.filter(w=>!w.grapple&&wUnl(w,t)).map(w=>{const n=t.ammo[w.k],live=shakeLive(t,w.k),off=!weaponReady(t,w.k)||(w.equip&&c.glider)||(w.grapple&&G.ropeUsed);return`<button class="wc${t.weapon===w.k?' sel':''}" data-k="${w.k}"${off?' disabled':''}><img src="${wIcon(w)}" alt=""><span class="n">${wName(w)}${live?' · ×2':''}${w.equip&&c.glider?' · équipé':''}${w.grapple&&G.ropeUsed?' · déjà utilisé':''}</span><span class="q">${w.melee&&!flickReady(t)?'Recharge':n===Infinity?'∞':'×'+n}</span><span class="d">${w.eff}</span></button>`;}).join('');
@@ -5209,6 +5288,7 @@ $('cfg').addEventListener('submit',playCfg);$('play').addEventListener('click',p
 // ---------- sauvegarde de la partie en cours (IndexedDB, sur l'appareil)
 // version du jeu calculée automatiquement à partir du code : une sauvegarde n'est reprise que si le jeu n'a pas changé depuis
 const GAME_VER=(()=>{let h=0x811c9dc5;for(const sc of document.querySelectorAll('script')){const t=sc.textContent;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}}return h.toString(36);})();
+const QUICK_COMPAT=['1x15g0f','nkio0l'];/* empreintes V33 et V34 : même format de partie rapide */const quickVersionOK=v=>v===GAME_VER||QUICK_COMPAT.includes(v);
 const SaveDB=(()=>{let db=null;const open=()=>new Promise((res,rej)=>{if(db)return res(db);if(!window.indexedDB)return rej(new Error('idb'));const r=indexedDB.open('gabswar',1);r.onupgradeneeded=()=>{r.result.createObjectStore('s');};r.onsuccess=()=>{db=r.result;res(db);};r.onerror=()=>rej(r.error);});
   const tx=(mode,fn)=>open().then(d=>new Promise((res,rej)=>{const t=d.transaction('s',mode),q=fn(t.objectStore('s'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);}));
   return{put:(k,v)=>tx('readwrite',st=>st.put(v,k)),get:k=>tx('readonly',st=>st.get(k)),del:k=>tx('readwrite',st=>st.delete(k))};})();
@@ -5229,8 +5309,8 @@ function contTarget(){let last='';try{last=localStorage.getItem(LAST_KEY)||'';}c
   if(ch&&(last==='story'||!saveInfo))return{k:'story',ch};if(saveInfo)return{k:'quick'};return null;}
 function updCont(){const b=$('contB'),c=contTarget();b.hidden=!c;if(!c)return;
   $('contS').textContent=c.k==='quick'?MODE_NAME[saveInfo.mode||'classique']+' · tour '+(saveInfo.round||1):'Campagne · '+(c.ch.r==='Épilogue'?'Épilogue':'Chapitre '+c.ch.r);}
-function checkSave(){SaveDB.get('game').then(r=>{if(r&&r.ver!==GAME_VER){SaveDB.del('game').catch(()=>{});r=null;}saveInfo=r&&r.G?{mode:r.G.mode,round:r.G.round}:null;updCont();}).catch(()=>{saveInfo=null;updCont();});}
-function resumeGame(){SaveDB.get('game').then(rec=>{if(!rec||!rec.G||rec.ver!==GAME_VER){checkSave();return;}
+function checkSave(){SaveDB.get('game').then(r=>{if(r&&!quickVersionOK(r.ver)){SaveDB.del('game').catch(()=>{});r=null;}saveInfo=r&&r.G?{mode:r.G.mode,round:r.G.round}:null;updCont();}).catch(()=>{saveInfo=null;updCont();});}
+function resumeGame(){SaveDB.get('game').then(rec=>{if(!rec||!rec.G||!quickVersionOK(rec.ver)){checkSave();return;}
   SFX.init();tryLandscape();hudPrev={};app.classList.add('play');$('over').hidden=true;$('pause').hidden=true;closePanel();input.left=input.right=false;endJoy();ptr.mode=null;
   WW=rec.WW;MAXHP=rec.MAXHP;WATER=rec.WATER;const g=rec.G;TODC=TOD[g.cfg.tod]||TOD.jour;
   // variables du monde hors de G et T : caisses (ancienne sauvegarde sans caisses : aucune n'est recréée) et réglages tirés de la config
@@ -5240,8 +5320,8 @@ function resumeGame(){SaveDB.get('game').then(rec=>{if(!rec||!rec.G||rec.ver!==G
   birds=TODC.birds?Array.from({length:5},()=>({x:rand(0,WW),y:rand(40,150),v:rand(10,18),ph:rand(0,6)})):[];
   G=g;G.teams.forEach(t=>t.spr=sprOf(t));if(G.giant){giantPrepNow();const q=G.giant;q.ridge=giantRidge({x:q.rX!=null?q.rX:q.x,y:q.y,f:q.f});}G.snap=null;G.snapReq=false;G.replay=false;G.ai=null;G.say=null;G.tuto=null;
   overview=false;zoomK=1;zoomGoal=null;zoomAnc=null;cancelCameraPointers();resetCameraControl();$('bMap').classList.remove('on');layout();buildBars();
-  const c=G.active;G.state='banner';G.stateT=1.25;G.aim.drag=null;G.aim.power=0;cam.x=c.x-view.w/2;cam.y=c.y-view.h*.55;clampCam();
-  showFlash('banner',c.team.name,'Partie reprise · '+(c.team.type==='human'?'à toi de jouer':TYPE_LABEL[c.team.type]),c.team.ui,1400);
+  const c=G.active;G.state='banner';G.stateT=TURN_READ_SECONDS;G.aim.drag=null;G.aim.power=0;cam.x=c.x-view.w/2;cam.y=c.y-view.h*.55;clampCam();
+  showFlash('banner',c.team.name,'Partie reprise · '+(c.team.type==='human'?'à toi de jouer':TYPE_LABEL[c.team.type]),c.team.ui,2080);
 }).catch(()=>{});}
 function startGame(c){if(c&&!c.story)Story.restoreMus();Hint.played();try{if(c)localStorage.setItem(LAST_KEY,c.story!=null?'story':'quick');}catch(_){}$('tuto').hidden=true;hudPrev={};app.classList.add('play');$('over').hidden=true;$('pause').hidden=true;closePanel();resetKeys();endJoy();ptr.mode=null;Wheel.stop();newGame(c);G.t0=Date.now();{const nh=G.demo?0:G.teams.filter(t=>t.type==='human').length;if(nh>=2)setTimeout(()=>Troph.unlock('ami'),1200);if(nh>=4)setTimeout(()=>Troph.unlock('jeudi'),1300);}}
 // ================== STATISTIQUES ET TROPHÉES ==================
@@ -6056,10 +6136,13 @@ const Mini=(()=>{
   const HEART_S=sprite(HEART,{K:INK,R:'#e74536'}),HEART_E=sprite(HEART,{K:'#5a4a40',R:'#3a2c24'});
   // mode histoire (chapitre VI) : salle de brassage, mini-zeppelins à la place des canettes
   let bgBr=null,ZEPI=null,story=null;
-  function brewBg(){const c=mkCanvas(W,H),b=c.getContext('2d'),Q=(cl,i,j,w=1,h=1)=>{b.fillStyle=cl;b.fillRect(i,j,w,h);};
+  function brewBg(){const c=mkCanvas(W,H),b=c.getContext('2d');let qcol=null;const Q=(cl,i,j,w=1,h=1)=>{if(cl!==qcol){b.fillStyle=cl;qcol=cl;}b.fillRect(i,j,w,h);};
     // murs de brique et carrelage
-    for(let j=0;j<H;j++)for(let i=0;i<W;i++){const row=Math.floor(j/5),off=row%2?6:0;Q(j%5===4||((i+off)%12===11)?'#6a3424':(((i*7+row*13)%23===0)?'#a85a3a':'#8e4a30'),i,j);}
-    for(let j=98;j<150;j++)for(let i=0;i<W;i++)Q((i%10===0||j%10===8)?'#9aa6a8':((i+j)%17===0?'#e2ecec':'#cfdcdc'),i,j);Q('#6a7678',0,97,W,1);
+    {const im=b.createImageData(W,H),d=im.data,px=(i,j,q)=>{const k=(j*W+i)*4;d[k]=q[0];d[k+1]=q[1];d[k+2]=q[2];d[k+3]=255;},[B1,B2,B3,T1,T2,T3]=['#6a3424','#a85a3a','#8e4a30','#9aa6a8','#e2ecec','#cfdcdc'].map(hexRgb);
+      for(let j=0;j<H;j++)for(let i=0;i<W;i++){const row=Math.floor(j/5),off=row%2?6:0;px(i,j,j%5===4||((i+off)%12===11)?B1:(((i*7+row*13)%23===0)?B2:B3));}
+      for(let j=98;j<150;j++)for(let i=0;i<W;i++)px(i,j,(i%10===0||j%10===8)?T1:((i+j)%17===0?T2:T3));
+      b.putImageData(im,0,0);}
+    Q('#6a7678',0,97,W,1);
     // fenêtres hautes
     for(const wx of[18,262]){Q('#3a2416',wx,10,40,30);Q('#9ad0f0',wx+2,12,36,26);Q('#c8ecff',wx+4,14,10,8);Q('#3a2416',wx+19,12,2,26);Q('#3a2416',wx+2,24,36,2);}
     // tuyauteries le long du plafond
@@ -7663,7 +7746,7 @@ const Story=(()=>{const KEY='gabswar-histoire';let D=null;
   function charLine(c,kind,p){const s=G&&G.story;if(!s||VN.on||G.replay||!c)return false;const k=c.baron||c.baronZ?'baron':c.hero;if(!k||!RND_SEC[k])return false;if(p!=null&&Math.random()>p)return false;const now=performance.now();
     if(kind==='touche'){if(G.say&&now<G.say.until-600)return false;if(c._tl&&now-c._tl<3500)return false;c._tl=now;}
     const L=(rndData()[RND_SEC[k]]||{})[RND_GRP[kind]]||[];if(!L.length)return false;
-    let t=pickR(L);const hn=heroName();if(hn!=='Le Bleu')t=t.replace(/Le Bleu/g,hn);G.say={c,txt:t,until:now+2400,keep:kind!=='touche'};hudPrev.say=null;return true;}
+    let t=pickR(L);const hn=heroName();if(hn!=='Le Bleu')t=t.replace(/Le Bleu/g,hn);G.say={c,txt:t,until:now+3400,keep:kind!=='touche'};hudPrev.say=null;return true;}
   // ---- interlocuteurs ----
   function speaker(who){const s=G&&G.story,n=who.replace(/, au loin$/,''),hn=heroName();
     const propOf=k=>(G.cineProps||[]).find(p=>p.key===k&&!p.hidden);
@@ -8450,5 +8533,206 @@ html[lang="de"] #mcard p,html[lang="en"] #mcard p{overflow-wrap:anywhere}
 #app:not(.play) #sumC,#app:not(.play) #say,#app:has(#pause:not([hidden])) #sumC,#app:has(#prefs:not([hidden])) #sumC,#app:has(#help:not([hidden])) #sumC,#app:has(#pause:not([hidden])) #say,#app:has(#prefs:not([hidden])) #say,#app:has(#help:not([hidden])) #say{display:none!important;pointer-events:none!important}
 </style>
 <script>document.documentElement.classList.remove('lager-loading');</script>
+<style id="lw-v34">
+#app:has(#roul:not([hidden])) :is(#toast,#banner,#say){visibility:hidden}
+#home:has(#lwWelcome:not([hidden])){height:auto;min-height:0}
+#home:has(#lwWelcome:not([hidden])) .hR .tile{flex:none;min-height:clamp(46px,18cqh,76px)}
+#lwWelcome[hidden]{display:none}
+#lwWelcome{position:relative;align-self:stretch;flex:none;padding:8px 11px;background:#291e1d;color:#fff1d5;border:2px solid #ffd34a;border-radius:14px;box-shadow:0 3px 0 #130c0a;text-align:left;font-size:clamp(12px,2.6cqh,15px);line-height:1.27}
+#lwWelcome::after{content:'';position:absolute;height:9px;width:9px;left:23px;bottom:-7px;transform:rotate(45deg);background:#291e1d;border:solid #ffd34a;border-width:0 2px 2px 0}
+#lwWelcome strong{color:#ffdc70;font-size:1.12em}
+#lwWelcome p{margin:4px 0 6px}
+#lwWelcome button{min-height:32px;padding:3px 12px;background:var(--jaune);color:var(--ink);border-color:var(--ink)}
+/* V34.1 : nom de l'équipe active lisible sur écran tactile (fond sombre comme sur PC) */
+#hud #who{background:rgba(26,19,15,.88);color:var(--paper)}
+/* V34.2 : pendant la roue « Qui commence ? », le cadre du haut ne dévoile pas l'équipe tirée */
+#app:has(#roul:not([hidden])) #who{visibility:hidden}
+#app:has(#lwWelcome:not([hidden])) #hintBan{display:none}
+</style>
+<script id="lw-save-and-pwa">
+(() => {
+'use strict';
+const by=id=>document.getElementById(id), exp=by('lwExport'), imp=by('lwImport'), picker=by('lwSaveFile'), status=by('lwSaveStatus'), download=by('lwSaveDownload');
+const strings=['gabswar-language-v1','gabswar-last','gabswar-concert-last'];
+const counters=['gabswar-ban10','gabswar-parties','gabswar-tuto-v1','gabswar-horde-best-tours','gabswar-mini-concert','gabswar-mini-ninja','gabswar-mini-pinte','gabswar-mini-pong'];
+const objects=['bataille-lavaux-cfg-v1','gabswar-prefs-v1','gabswar-histoire','gabswar-stats','gabswar-trophees','gabswar-mini-seen','gabswar-mini-alt'];
+const keys=[...strings,...counters,...objects], allowed=new Set(keys);
+// parties rapides des versions précédentes au même format (V33, V34)
+const oldBuilds=['1x15g0f','nkio0l'];
+const text={
+ fr:['Sauvegarde','Exporter','Importer','Télécharger le fichier','Campagne, trophées, statistiques, réglages et dernière partie rapide sauvegardée.','Importe depuis le menu principal, après avoir quitté la partie.','Fichier prêt. Si le téléchargement ne démarre pas, utilise le lien.','Fichier de sauvegarde invalide ou non pris en charge.','Impossible d’accéder à la sauvegarde locale.','Remplacer la sauvegarde de cet appareil et relancer le jeu ? Exporte d’abord ta sauvegarde actuelle si tu veux la garder.','La partie rapide du fichier vient d’une autre version et ne sera pas restaurée.'],
+ en:['Save data','Export','Import','Download file','Campaign, trophies, stats, settings and last saved quick match.','Return to the main menu before importing.','File ready. If the download does not start, use the link.','Invalid or unsupported save file.','Could not access local save data.','Replace the save on this device and reload? Export your current save first if you want to keep it.','The quick match is from another version and will not be restored.'],
+ de:['Spielstand','Exportieren','Importieren','Datei herunterladen','Kampagne, Trophäen, Statistiken, Einstellungen und das letzte gespeicherte Schnellspiel.','Vor dem Import zum Hauptmenü zurückkehren.','Datei bereit. Wenn der Download nicht startet, verwende den Link.','Ungültige oder nicht unterstützte Speicherdatei.','Auf den lokalen Spielstand konnte nicht zugegriffen werden.','Spielstand auf diesem Gerät ersetzen und neu laden? Exportiere den aktuellen Spielstand zuerst, wenn du ihn behalten möchtest.','Das Schnellspiel stammt aus einer anderen Version und wird nicht wiederhergestellt.']
+};
+const tr=i=>(text[document.documentElement.lang]||text.fr)[i];
+function localize(){[[by('lwSaveLabel'),0],[exp,1],[imp,2],[download,3],[by('lwSaveHelp'),4]].forEach(([el,i])=>{if(el.textContent!==tr(i))el.textContent=tr(i);});exp.setAttribute('aria-label',tr(1)+' · '+tr(0));imp.setAttribute('aria-label',tr(2)+' · '+tr(0));}
+localize();new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const msg=i=>status.textContent=i===null?'':tr(i);
+const invalid=()=>{throw new Error('invalid-save');};
+const plain=o=>o!==null&&typeof o==='object'&&Object.getPrototypeOf(o)===Object.prototype;
+const prop=k=>typeof k==='string'&&!['__proto__','constructor','prototype'].includes(k)&&k.length<300&&!/[<>]/.test(k);
+const safeString=s=>s.length<=500000&&!s.includes('<');
+const byteLimit=25*1024*1024;
+const types={Uint8Array,Uint8ClampedArray,Uint16Array,Uint32Array,Int8Array,Int16Array,Int32Array,Float32Array,Float64Array};
+function b64(u){let s='';for(let i=0;i<u.length;i+=16384)s+=String.fromCharCode(...u.subarray(i,i+16384));return btoa(s);}
+function bytes(s){if(typeof s!=='string'||s.length>byteLimit)invalid();return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
+function encode(root){
+ const nodes=[], ids=new Map();
+ function visit(v){
+  if(v===undefined)return ['u'];
+  if(typeof v==='number'&&(!Number.isFinite(v)||Object.is(v,-0)))return ['n',Object.is(v,-0)?'-0':String(v)];
+  if(v===null||typeof v==='string'||typeof v==='boolean'||typeof v==='number')return v;
+  if(ids.has(v))return ['r',ids.get(v)];
+  if(typeof v!=='object')invalid();
+  const i=nodes.length;ids.set(v,i);nodes.push(null);
+  let n;
+  if(v instanceof ImageData)n=['i',v.width,v.height,b64(v.data)];
+  else if(ArrayBuffer.isView(v)&&Object.hasOwn(types,v.constructor.name))n=['t',v.constructor.name,b64(new Uint8Array(v.buffer,v.byteOffset,v.byteLength))];
+  else if(v instanceof ArrayBuffer)n=['b',b64(new Uint8Array(v))];
+  else if(v instanceof Set)n=['s',Array.from(v,visit)];
+  else if(v instanceof Map)n=['m',Array.from(v,([k,x])=>[visit(k),visit(x)])];
+  else if(Array.isArray(v)||plain(v))n=[Array.isArray(v)?'a':'o',Object.entries(v).map(([k,x])=>[k,visit(x)]),Array.isArray(v)?v.length:0];
+  else invalid();
+  nodes[i]=n;return ['r',i];
+ }
+ return {root:visit(root),nodes};
+}
+function decode(g){
+ if(!plain(g)||!Array.isArray(g.nodes)||g.nodes.length>50000)invalid();
+ const built=new Map();
+ function read(v,depth=0){
+  if(depth>120)invalid();
+  if(v===null||typeof v==='boolean'||(typeof v==='number'&&Number.isFinite(v)))return v;
+  if(typeof v==='string'){if(!safeString(v))invalid();return v;}
+  if(!Array.isArray(v))invalid();
+  if(v[0]==='u'&&v.length===1)return undefined;
+  if(v[0]==='n'&&v.length===2&&['Infinity','-Infinity','NaN','-0'].includes(v[1]))return Number(v[1]);
+  const i=v[1];if(v[0]!=='r'||v.length!==2||!Number.isInteger(i)||i<0||i>=g.nodes.length)invalid();
+  if(built.has(i))return built.get(i);
+  const n=g.nodes[i];if(!Array.isArray(n))invalid();let a;
+  switch(n[0]){
+   case 'i':{const w=n[1],h=n[2];if(!Number.isInteger(w)||w<1||w>10000||h!==460||w*h*4>byteLimit)invalid();
+    const pix=bytes(n[3]);if(pix.byteLength!==w*h*4)invalid();a=new ImageData(new Uint8ClampedArray(pix.buffer),w,h);break;}
+   case 't':if(!Object.hasOwn(types,n[1]))invalid();a=new types[n[1]](bytes(n[2]).buffer);break;
+   case 'b':a=bytes(n[1]).buffer;break;
+   case 'a':if(!Number.isInteger(n[2])||n[2]<0||n[2]>50000)invalid();a=new Array(n[2]);break;
+   case 'o':a={};break;
+   case 's':a=new Set();break;
+   case 'm':a=new Map();break;
+   default:invalid();
+  }
+  built.set(i,a);
+  if(['o','a','s','m'].includes(n[0])){
+   if(!Array.isArray(n[1])||n[1].length>50000)invalid();
+   for(const p of n[1]){
+    if(n[0]==='s'){a.add(read(p,depth+1));continue;}
+    if(!Array.isArray(p)||p.length!==2)invalid();
+    if(n[0]==='m'){a.set(read(p[0],depth+1),read(p[1],depth+1));continue;}
+    if(!prop(p[0])||Object.hasOwn(a,p[0])||(n[0]==='a'&&(!/^\d+$/.test(p[0])||+p[0]>=a.length)))invalid();
+    Object.defineProperty(a,p[0],{value:read(p[1],depth+1),enumerable:true,writable:true,configurable:true});
+   }
+  }
+  return a;
+ }
+ return read(g.root);
+}
+// V33 computes its quick-save fingerprint as the main inline script executes.
+// Appending this script after it preserves the existing fingerprint and saved match.
+function runningVersion(){let h=0x811c9dc5;for(const s of document.scripts){const t=s.textContent;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}if(t.includes('const GAME_VER=(()=>'))return h.toString(36);}return null;}
+function quickOp(write,value){return new Promise((resolve,reject)=>{
+ const req=indexedDB.open('gabswar',1);
+ req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('s'))req.result.createObjectStore('s');};
+ req.onerror=()=>reject(req.error);
+ req.onsuccess=()=>{const db=req.result;try{
+  const tx=db.transaction('s',write?'readwrite':'readonly'),st=tx.objectStore('s'),q=write?(value?st.put(value,'game'):st.delete('game')):st.get('game');
+  tx.oncomplete=()=>{db.close();resolve(q.result);};tx.onabort=tx.onerror=()=>{db.close();reject(tx.error||q.error);};
+ }catch(e){db.close();reject(e);}};
+});}
+function scalarTree(x,depth=0){
+ if(depth>35)invalid();
+ if(x===null||typeof x==='boolean'||(typeof x==='number'&&Number.isFinite(x)))return;
+ if(typeof x==='string'){if(!safeString(x))invalid();return;}
+ if(!Array.isArray(x)&&!plain(x))invalid();
+ for(const [k,v] of Object.entries(x)){if(!prop(k))invalid();scalarTree(v,depth+1);}
+}
+function statsTree(x){for(const [k,v] of Object.entries(x)){if(!/^[a-zA-Z0-9_-]{1,80}$/.test(k))invalid();if(plain(v))statsTree(v);else if(typeof v!=='number'||!Number.isFinite(v))invalid();}}
+function cleanLocal(local){
+ if(!plain(local))invalid();
+ for(const [k,v] of Object.entries(local)){
+  if(!allowed.has(k)||typeof v!=='string'||v.length>500000)invalid();
+  if(counters.includes(k)&&!/^(?:\d+(?:\.\d+)?)(?:e[+-]?\d+)?$/i.test(v))invalid();
+  if(k===strings[0]&&!/^(fr|en|de)$/.test(v))invalid();
+  if(k===strings[1]&&!/^(story|quick)$/.test(v))invalid();
+  if(k===strings[2]&&!/^(pilsta|djadja|sabbath)$/.test(v))invalid();
+  if(objects.includes(k)){const x=JSON.parse(v);if(!plain(x))invalid();scalarTree(x);
+   if(k==='gabswar-stats'||k==='gabswar-trophees')statsTree(x);
+   if(k===objects[0]&&(!Array.isArray(x.teams)||x.teams.length<4||x.teams.length>16||!x.teams.every(plain)))invalid();
+   if(k==='gabswar-histoire'&&x.name!=null&&typeof x.name!=='string')invalid();
+  }
+ }
+}
+function validQuick(r,build){
+ if(!plain(r)||r.v!==1||r.ver!==build||!Number.isFinite(r.date)||!Number.isInteger(r.WW)||!plain(r.G)||!plain(r.G.cfg)||!plain(r.T)||!(r.T.img instanceof ImageData)||r.T.img.width!==r.WW||!(r.T.mask instanceof Uint8Array)||r.T.mask.length!==r.WW*460||!(r.T.goo instanceof Uint8Array)||r.T.goo.length!==r.WW*460||!Array.isArray(r.G.teams)||!r.G.teams.length||!plain(r.G.active))invalid();
+ if(r.G.teams.some(t=>!plain(t)||typeof t.ui!=='string'||!/^#[0-9a-f]{3,8}$/i.test(t.ui)))invalid();
+ return r;
+}
+function readLocal(){return Object.fromEntries(keys.flatMap(k=>{const v=localStorage.getItem(k);return v===null?[]:[[k,v]];}));}
+function replaceLocal(o){for(const k of keys){if(Object.hasOwn(o,k))localStorage.setItem(k,o[k]);else localStorage.removeItem(k);}}
+let busy=false,objectURL=null;
+function lock(on){busy=on;exp.disabled=on;imp.disabled=on;}
+exp.addEventListener('click',async()=>{
+ if(busy)return;lock(true);msg(null);
+ try{
+  const local=readLocal(),build=runningVersion(),old=await quickOp(false);
+  const quick=old&&(old.ver===build||oldBuilds.includes(old.ver))?encode(old):null;
+  const blob=new Blob([JSON.stringify({format:'lager-wars-save',version:1,build:quick?old.ver:build,exportedAt:new Date().toISOString(),local,quick})],{type:'application/json'});
+  if(blob.size>byteLimit)invalid();
+  if(objectURL)URL.revokeObjectURL(objectURL);
+  objectURL=URL.createObjectURL(blob);download.href=objectURL;
+  download.download='lager-wars-'+new Date().toISOString().slice(0,10)+'.json';download.hidden=false;
+  download.click();msg(7-1);
+ }catch(e){msg(8);}finally{lock(false);}
+});
+const inGame=()=>by('app').classList.contains('play')||!by('mini').hidden;
+imp.addEventListener('click',()=>{if(!busy){msg(null);if(inGame()){msg(5);return;}picker.value='';picker.click();}});
+picker.addEventListener('change',async()=>{
+ const f=picker.files[0];if(!f||busy)return;lock(true);msg(null);
+ try{
+  if(f.size<1||f.size>byteLimit)invalid();
+  const b=JSON.parse(await f.text());
+  if(!plain(b)||b.format!=='lager-wars-save'||b.version!==1||typeof b.build!=='string'||!(/^[a-z0-9]{1,10}$/).test(b.build)||!Object.hasOwn(b,'quick'))invalid();
+  cleanLocal(b.local);
+  const q=b.quick===null?null:validQuick(decode(b.quick),b.build), mismatch=q!==null&&b.build!==runningVersion()&&!oldBuilds.includes(b.build);
+  if(inGame()){msg(5);return;}
+  if(!window.confirm(tr(9)+(mismatch?'\n\n'+tr(10):'')))return;
+  const before=readLocal();
+  try{replaceLocal(b.local);await quickOp(true,mismatch?null:q);}
+  catch(e){try{replaceLocal(before);}catch(_){}msg(8);return;}
+  location.reload();
+ }catch(e){msg(7);}finally{lock(false);}
+});
+const welcome=by('lwWelcome'),intro=by('intro'),welcomeKey='lagerwars-save-tip-v1';
+let welcomeSeen=false;try{welcomeSeen=localStorage.getItem(welcomeKey)==='1';}catch(_){}
+const welcomeLabels={
+ en:['Your progress is saved','The game saves your progress in this browser, without an account. To keep a copy or switch devices, go to Settings → Save data to export or import a file.','Got it'],
+ de:['Dein Fortschritt wird gespeichert','Das Spiel speichert deinen Fortschritt in diesem Browser, ohne Konto. Unter Einstellungen → Spielstand kannst du eine Datei exportieren oder importieren.','Verstanden']
+};
+const french=[by('lwWelcomeTitle').textContent,by('lwWelcomeText').textContent,by('lwWelcomeOK').textContent];
+function welcomeLanguage(){const a=welcomeLabels[document.documentElement.lang]||french;['lwWelcomeTitle','lwWelcomeText','lwWelcomeOK'].forEach((id,i)=>{if(by(id).textContent!==a[i])by(id).textContent=a[i];});}
+new MutationObserver(welcomeLanguage).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+welcomeLanguage();
+function tryWelcome(){
+ if(welcomeSeen||!intro.hidden||by('setup').classList.contains('cfgv')||by('app').classList.contains('play'))return;
+ welcomeSeen=true;welcome.hidden=false;try{localStorage.setItem(welcomeKey,'1');}catch(_){}
+}
+new MutationObserver(tryWelcome).observe(intro,{attributes:true,attributeFilter:['hidden']});
+tryWelcome();
+by('lwWelcomeOK').addEventListener('click',()=>{welcome.hidden=true;by('quickB').focus({preventScroll:true});});
+if((location.protocol==='https:'||location.protocol==='http:')&&window.isSecureContext&&'serviceWorker' in navigator){
+ const connect=()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(e=>console.warn('Lager Wars : mode hors ligne indisponible',e));
+ if(document.readyState==='complete')connect();else window.addEventListener('load',connect,{once:true});
+}
+})();
+</script>
 </body>
 </html>
