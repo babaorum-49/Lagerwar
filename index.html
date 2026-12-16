@@ -143,6 +143,8 @@ svg{display:block}
 #tord .r img{position:relative;width:64%;height:64%;object-fit:contain;image-rendering:pixelated}
 #tord .r.now{width:calc(46px*var(--os,1));height:calc(46px*var(--os,1));box-shadow:0 0 0 2px var(--ink),0 0 0 5px var(--jaune)}
 #tord .r.gt img{width:76%;height:76%}
+/* V34.31 : sur ordinateur, verres un peu plus grands dans les ronds */
+@media (hover:hover) and (pointer:fine){#tord .r img{width:72%;height:72%}#tord .r.gt img{width:80%;height:80%}}
 #tord .n{position:absolute;left:-6px;top:-4px;width:calc(15px*var(--os,1));height:calc(15px*var(--os,1));border-radius:50%;background:var(--ink);color:var(--jaune);font-size:calc(9px*var(--os,1));display:grid;place-items:center}
 #tord .ar{font-size:calc(10px*var(--os,1));line-height:1;height:calc(9px*var(--os,1));text-shadow:0 1px 0 var(--ink)}
 #tord .more{font-size:calc(11px*var(--os,1));background:var(--ink);border-radius:8px;padding:2px 6px}
@@ -1289,11 +1291,11 @@ html[lang="de"] #mcard p,html[lang="en"] #mcard p{overflow-wrap:anywhere}
 #app:has(#pause:not([hidden])) #koFeed,#app:has(#prefs:not([hidden])) #koFeed,#app:has(#help:not([hidden])) #koFeed{visibility:hidden}
 /* ==== Annonces après les roues, bulle « Ta progression est sauvegardée », corrections V34.1/V34.2 ==== */
 #app:has(#roul:not([hidden])) :is(#toast,#banner,#say){visibility:hidden}
-#home:has(#lwWelcome:not([hidden])){height:auto;min-height:0}
-#home:has(#lwWelcome:not([hidden])) .hR .tile{flex:none;min-height:clamp(46px,18cqh,76px)}
+/* V34.33 : la bulle est posée par-dessus le haut de la colonne des tuiles, sans changer leur taille */
+#home .hR{position:relative}
 #lwWelcome[hidden]{display:none}
-#lwWelcome{position:relative;align-self:stretch;flex:none;padding:8px 11px;background:#291e1d;color:#fff1d5;border:2px solid #ffd34a;border-radius:14px;box-shadow:0 3px 0 #130c0a;text-align:left;font-size:clamp(12px,2.6cqh,15px);line-height:1.27}
-#lwWelcome::after{content:'';position:absolute;height:9px;width:9px;left:23px;bottom:-7px;transform:rotate(45deg);background:#291e1d;border:solid #ffd34a;border-width:0 2px 2px 0}
+#lwWelcome{position:absolute;z-index:4;left:0;right:0;top:calc(50% + 2px);bottom:5px;min-height:max-content;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:8px 11px;background:#291e1d;color:#fff1d5;border:2px solid #ffd34a;border-radius:14px;box-shadow:0 3px 0 #130c0a;text-align:left;font-size:clamp(12px,2.6cqh,15px);line-height:1.27}
+#lwWelcome::after{content:'';position:absolute;height:9px;width:9px;left:23px;top:-7px;transform:rotate(45deg);background:#291e1d;border:solid #ffd34a;border-width:2px 0 0 2px}
 #lwWelcome strong{color:#ffdc70;font-size:1.12em}
 #lwWelcome p{margin:4px 0 6px}
 #lwWelcome button{min-height:32px;padding:3px 12px;background:var(--jaune);color:var(--ink);border-color:var(--ink)}
@@ -1302,12 +1304,6 @@ html[lang="de"] #mcard p,html[lang="en"] #mcard p{overflow-wrap:anywhere}
 /* V34.2 : pendant la roue « Qui commence ? », le cadre du haut ne dévoile pas l'équipe tirée */
 #app:has(#roul:not([hidden])) #who{visibility:hidden}
 #app:has(#lwWelcome:not([hidden])) #hintBan{display:none}
-@container (min-width:480px) and (max-width:620px){
-  #home:has(#lwWelcome:not([hidden])){height:min(400px,calc(100cqh - var(--pt) - var(--pb) - 24px))}
-  #home:has(#lwWelcome:not([hidden])) .hR .tile{flex:1 1 0;min-height:44px}
-  #home .hR{position:relative}
-  #lwWelcome{position:absolute;z-index:4;left:0;right:0;top:0;max-height:100%;overflow:auto}
-}
 
 
 
@@ -7293,7 +7289,9 @@ function drawGiantBg(q,X,Y){const g=G&&G.giant;if(!g)return;const ox=BGM-X,oy=BG
     // main libre derrière la crête tant qu'elle est en dessous (quand il se lève)
     if(hl&&!punch)giantDrawHand(q,g.hand.k,g.hand.x+ox,g.hand.y+oy,f<0);}
   // la montagne devant le bas du visage et devant les bras
-  if(R)q.drawImage(R.c,Math.round(R.x0+ox),Math.round(R.top+oy));
+  if(R){const rx0=Math.round(R.x0+ox),ry0=Math.round(R.top+oy),rw=R.c.width;q.drawImage(R.c,rx0,ry0);
+    // V34.31 : sur ordinateur, le cadrage de la campagne dépasse les bords du terrain : la montagne continue en miroir de chaque côté
+    q.save();q.translate(rx0,ry0);q.scale(-1,1);q.drawImage(R.c,0,0);q.drawImage(R.c,-2*rw,0);q.restore();}
   if(!g.hidden&&GV.ready){
     // le poing posé sur la crête passe devant ; le tonneau pend devant la montagne, suspendu par deux cordes
     if(!g.headPose&&GV.armUp&&g.offA<3){const P=giantBarHand();giantDrawHand(q,'grip',P.x+ox,P.y+oy,f>0);}
@@ -7909,7 +7907,8 @@ const battleCam=()=>G&&!G.demo&&!overview&&(G.cfg&&G.cfg.story==null?G.state!=='
 function clampCam(){
   const battle=battleCam(),padded=battle&&!COARSE&&(G.cfg&&G.cfg.story!=null);
   // Sur tactile, le cadrage s’arrête aux bords du terrain, comme en partie rapide sur ordinateur.
-  if(padded){const lo=-view.w*.48,hi=WW-view.w*.52;cam.x=hi<lo?(WW-view.w)/2:clamp(cam.x,lo,hi);}
+  // V34.32 : la marge au-delà des bords ne dépasse pas celle des décors (BGPAD), sinon leurs bords s'étirent en bandes
+  if(padded){const m=BGPAD-BGM,lo=Math.max(-view.w*.48,-m),hi=Math.min(WW-view.w*.52,WW+m-view.w);cam.x=hi<lo?(WW-view.w)/2:clamp(cam.x,lo,hi);}
   else if(view.w>=WW)cam.x=(WW-view.w)/2;else cam.x=clamp(cam.x,0,WW-view.w);
   const lo=-SKY,hi=WH-view.h*(battle?.55:1);cam.y=hi<lo?hi:clamp(cam.y,lo,hi);
 }
@@ -8333,7 +8332,7 @@ function drawTurnOrder(){const el=$('tord');if(!G||G.demo){if(!el.hidden)el.hidd
   I18N.attribute(el,'aria-label',()=>'Ordre des tours');
   I18N.html(el,()=>'<span class="lbl" aria-hidden="true">'+I18N.t('Ordre')+'</span>'+S.map((e,i)=>{const u=e.giant?giantIcon():charIcon(e.c),col=e.giant?'#b8acc8':isDark(e.t.ui)?LIGHT_OL:e.t.ui,nm=e.giant?I18N.t('Vieux de la montagne'):tordName(e),al=escH(I18N.t(i?'{0}. {1}':'{0}. {1}, en cours',i+1,nm));
     return(i?'<span class="ar" aria-hidden="true">▼</span>':'')+`<div class="r${i?'':' now'}${e.giant?' gt':''}" role="listitem" aria-label="${al}" style="--c:${col};--p:${P[i]}"><i></i>${u?`<img src="${u}" alt="">`:''}<span class="n" aria-hidden="true">${i+1}</span></div>`;}).join('')+(L.length>max?`<span class="more" role="listitem" aria-label="${escH(I18N.t('+{0} autres',L.length-max))}">+${L.length-max}</span>`:''));
-  el.style.left=R0.x+'px';el.style.width=R0.w+'px';el.style.top=R0.top+'px';el.style.setProperty('--os','1');const hh=el.offsetHeight;el.style.setProperty('--os',(hh>R0.room?Math.max(.6,R0.room/hh):1).toFixed(3));}
+  el.style.left=R0.x+'px';el.style.width=R0.w+'px';el.style.top=R0.top+'px';const ob=COARSE?1:1.3;el.style.setProperty('--os',String(ob));const hh=el.offsetHeight;el.style.setProperty('--os',(hh>R0.room?Math.max(.6,ob*R0.room/hh):ob).toFixed(3));}
 addEventListener('resize',()=>{hudPrev.tord=null;tordR=null;});
 function setTxt(id,v){if(hudPrev[id]!==v){hudPrev[id]=v;I18N.text($(id),()=>(v));}}
 // V34.11/V34.19 : bandeau du vent : force en mots (0 à 10 → Calme … Vent violent, foehn à part) et jauge de 5 chevrons colorés dans son sens
@@ -8896,7 +8895,7 @@ $('cfg').addEventListener('submit',playCfg);$('play').addEventListener('click',p
 // ---------- sauvegarde de la partie en cours (IndexedDB, sur l'appareil)
 // version du jeu calculée automatiquement à partir du code : une sauvegarde n'est reprise que si le jeu n'a pas changé depuis
 const GAME_VER=(()=>{let h=0x811c9dc5;for(const sc of document.querySelectorAll('script')){const t=sc.textContent;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}}return h.toString(36);})();
-const QUICK_COMPAT=['wgvkpk','gil20q','yha04m','ov6w16','188q9he','9jl7u1','1x15g0f','nkio0l','lr4anx','3bomwl','16cvic7','1hg9dpu','bp0btx','yf9b7j','1175mpj','1l9950l','fu85mc','gvscoo','xmnfb1','9t3yr0','1mb6v4g','qw4ba9','1vkvt3i','1kz4z3c','1ae5gmu','1f6za6q','y1r961','10ov8cc','faeeqa','1hzaw94'];/* empreintes V33 à V34.18 (dont les versions ChatGPT et la V34.11 de Claude) : même format de partie rapide */const quickVersionOK=v=>v===GAME_VER||QUICK_COMPAT.includes(v);
+const QUICK_COMPAT=['wgvkpk','gil20q','yha04m','ov6w16','188q9he','9jl7u1','1x15g0f','nkio0l','lr4anx','3bomwl','16cvic7','1hg9dpu','bp0btx','yf9b7j','1175mpj','1l9950l','fu85mc','gvscoo','xmnfb1','9t3yr0','1mb6v4g','qw4ba9','1vkvt3i','1kz4z3c','1ae5gmu','1f6za6q','y1r961','10ov8cc','faeeqa','1hzaw94','qv8dhg','1bedho3','b7zi4j'];/* empreintes V33 à V34.18 (dont les versions ChatGPT et la V34.11 de Claude) : même format de partie rapide */const quickVersionOK=v=>v===GAME_VER||QUICK_COMPAT.includes(v);
 const SaveDB=(()=>{let db=null;const open=()=>new Promise((res,rej)=>{if(db)return res(db);if(!window.indexedDB)return rej(new Error('idb'));const r=indexedDB.open('gabswar',1);r.onupgradeneeded=()=>{r.result.createObjectStore('s');};r.onsuccess=()=>{db=r.result;res(db);};r.onerror=()=>rej(r.error);});
   const tx=(mode,fn)=>open().then(d=>new Promise((res,rej)=>{const t=d.transaction('s',mode),q=fn(t.objectStore('s'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);}));
   return{put:(k,v)=>tx('readwrite',st=>st.put(v,k)),get:k=>tx('readonly',st=>st.get(k)),del:k=>tx('readwrite',st=>st.delete(k))};})();
@@ -11754,7 +11753,7 @@ const counters=['gabswar-ban10','gabswar-parties','gabswar-tuto-v1','gabswar-hor
 const objects=['bataille-lavaux-cfg-v1','gabswar-prefs-v1','gabswar-histoire','gabswar-stats','gabswar-trophees','gabswar-mini-seen','gabswar-mini-alt'];
 const keys=[...strings,...counters,...objects], allowed=new Set(keys);
 // parties rapides des versions précédentes au même format (V33, V34)
-const oldBuilds=['wgvkpk','gil20q','yha04m','ov6w16','188q9he','9jl7u1','1x15g0f','nkio0l','lr4anx','3bomwl','16cvic7','1hg9dpu','bp0btx','yf9b7j','1175mpj','1l9950l','fu85mc','gvscoo','xmnfb1','9t3yr0','1mb6v4g','qw4ba9','1vkvt3i','1kz4z3c','1ae5gmu','1f6za6q','y1r961','10ov8cc','faeeqa','1hzaw94'];
+const oldBuilds=['wgvkpk','gil20q','yha04m','ov6w16','188q9he','9jl7u1','1x15g0f','nkio0l','lr4anx','3bomwl','16cvic7','1hg9dpu','bp0btx','yf9b7j','1175mpj','1l9950l','fu85mc','gvscoo','xmnfb1','9t3yr0','1mb6v4g','qw4ba9','1vkvt3i','1kz4z3c','1ae5gmu','1f6za6q','y1r961','10ov8cc','faeeqa','1hzaw94','qv8dhg','1bedho3','b7zi4j'];
 const saveIds=['label','export','import','download','help','inGame','ready','invalid','unavailable','confirm','mismatch'];
 const tr=i=>I18N.msg('save.'+saveIds[i]);
 function localize(){[[by('lwSaveLabel'),0],[exp,1],[imp,2],[download,3],[by('lwSaveHelp'),4]].forEach(([el,i])=>{I18N.write(el,()=>tr(i));});exp.setAttribute('aria-label',tr(1)+' · '+tr(0));imp.setAttribute('aria-label',tr(2)+' · '+tr(0));}
