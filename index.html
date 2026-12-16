@@ -140,7 +140,7 @@ svg{display:block}
 #tord .lbl{align-self:safe center;white-space:nowrap;font-size:calc(10px*var(--os,1));letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--jaune);border-radius:6px;padding:2px 5px 3px;margin-bottom:calc(3px*var(--os,1));box-shadow:0 0 0 1.5px rgba(229,207,192,.45)}
 #tord .r{position:relative;flex:none;width:calc(34px*var(--os,1));height:calc(34px*var(--os,1));border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),rgba(18,13,10,.6) 0);box-shadow:0 0 0 2px var(--ink)}
 #tord .r i{position:absolute;inset:calc(3px*var(--os,1));border-radius:50%;background:#fff8ee}
-#tord .r img{position:relative;width:64%;height:64%;object-fit:contain;image-rendering:pixelated}
+#tord .r img{position:absolute;inset:0;margin:auto;width:64%;height:64%;object-fit:contain;image-rendering:pixelated}
 #tord .r.now{width:calc(46px*var(--os,1));height:calc(46px*var(--os,1));box-shadow:0 0 0 2px var(--ink),0 0 0 5px var(--jaune)}
 #tord .r.gt img{width:76%;height:76%}
 /* V34.31 : sur ordinateur, verres un peu plus grands dans les ronds */
@@ -7905,7 +7905,7 @@ function updZep(dt){
 // En partie rapide : même repère pendant tout le combat, y compris roulette, secouage et fin de tir.
 const battleCam=()=>G&&!G.demo&&!overview&&(G.cfg&&G.cfg.story==null?G.state!=='menu':['aim','banner','resolve','wheel','qc'].includes(G.state));
 function clampCam(){
-  const battle=battleCam(),padded=battle&&!COARSE&&(G.cfg&&G.cfg.story!=null);
+  const battle=battleCam(),padded=false;   // V34.35 : plus de marge au-delà des bords en campagne sur ordinateur (le terrain s'arrêtait au milieu de l'écran)
   // Sur tactile, le cadrage s’arrête aux bords du terrain, comme en partie rapide sur ordinateur.
   // V34.32 : la marge au-delà des bords ne dépasse pas celle des décors (BGPAD), sinon leurs bords s'étirent en bandes
   if(padded){const m=BGPAD-BGM,lo=Math.max(-view.w*.48,-m),hi=Math.min(WW-view.w*.52,WW+m-view.w);cam.x=hi<lo?(WW-view.w)/2:clamp(cam.x,lo,hi);}
@@ -8895,7 +8895,7 @@ $('cfg').addEventListener('submit',playCfg);$('play').addEventListener('click',p
 // ---------- sauvegarde de la partie en cours (IndexedDB, sur l'appareil)
 // version du jeu calculée automatiquement à partir du code : une sauvegarde n'est reprise que si le jeu n'a pas changé depuis
 const GAME_VER=(()=>{let h=0x811c9dc5;for(const sc of document.querySelectorAll('script')){const t=sc.textContent;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}}return h.toString(36);})();
-const QUICK_COMPAT=['wgvkpk','gil20q','yha04m','ov6w16','188q9he','9jl7u1','1x15g0f','nkio0l','lr4anx','3bomwl','16cvic7','1hg9dpu','bp0btx','yf9b7j','1175mpj','1l9950l','fu85mc','gvscoo','xmnfb1','9t3yr0','1mb6v4g','qw4ba9','1vkvt3i','1kz4z3c','1ae5gmu','1f6za6q','y1r961','10ov8cc','faeeqa','1hzaw94','qv8dhg','1bedho3','b7zi4j'];/* empreintes V33 à V34.18 (dont les versions ChatGPT et la V34.11 de Claude) : même format de partie rapide */const quickVersionOK=v=>v===GAME_VER||QUICK_COMPAT.includes(v);
+const QUICK_COMPAT=['wgvkpk','gil20q','yha04m','ov6w16','188q9he','9jl7u1','1x15g0f','nkio0l','lr4anx','3bomwl','16cvic7','1hg9dpu','bp0btx','yf9b7j','1175mpj','1l9950l','fu85mc','gvscoo','xmnfb1','9t3yr0','1mb6v4g','qw4ba9','1vkvt3i','1kz4z3c','1ae5gmu','1f6za6q','y1r961','10ov8cc','faeeqa','1hzaw94','qv8dhg','1bedho3','b7zi4j','1wxn0cn'];/* empreintes V33 à V34.18 (dont les versions ChatGPT et la V34.11 de Claude) : même format de partie rapide */const quickVersionOK=v=>v===GAME_VER||QUICK_COMPAT.includes(v);
 const SaveDB=(()=>{let db=null;const open=()=>new Promise((res,rej)=>{if(db)return res(db);if(!window.indexedDB)return rej(new Error('idb'));const r=indexedDB.open('gabswar',1);r.onupgradeneeded=()=>{r.result.createObjectStore('s');};r.onsuccess=()=>{db=r.result;res(db);};r.onerror=()=>rej(r.error);});
   const tx=(mode,fn)=>open().then(d=>new Promise((res,rej)=>{const t=d.transaction('s',mode),q=fn(t.objectStore('s'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);}));
   return{put:(k,v)=>tx('readwrite',st=>st.put(v,k)),get:k=>tx('readonly',st=>st.get(k)),del:k=>tx('readwrite',st=>st.delete(k))};})();
@@ -11753,7 +11753,7 @@ const counters=['gabswar-ban10','gabswar-parties','gabswar-tuto-v1','gabswar-hor
 const objects=['bataille-lavaux-cfg-v1','gabswar-prefs-v1','gabswar-histoire','gabswar-stats','gabswar-trophees','gabswar-mini-seen','gabswar-mini-alt'];
 const keys=[...strings,...counters,...objects], allowed=new Set(keys);
 // parties rapides des versions précédentes au même format (V33, V34)
-const oldBuilds=['wgvkpk','gil20q','yha04m','ov6w16','188q9he','9jl7u1','1x15g0f','nkio0l','lr4anx','3bomwl','16cvic7','1hg9dpu','bp0btx','yf9b7j','1175mpj','1l9950l','fu85mc','gvscoo','xmnfb1','9t3yr0','1mb6v4g','qw4ba9','1vkvt3i','1kz4z3c','1ae5gmu','1f6za6q','y1r961','10ov8cc','faeeqa','1hzaw94','qv8dhg','1bedho3','b7zi4j'];
+const oldBuilds=['wgvkpk','gil20q','yha04m','ov6w16','188q9he','9jl7u1','1x15g0f','nkio0l','lr4anx','3bomwl','16cvic7','1hg9dpu','bp0btx','yf9b7j','1175mpj','1l9950l','fu85mc','gvscoo','xmnfb1','9t3yr0','1mb6v4g','qw4ba9','1vkvt3i','1kz4z3c','1ae5gmu','1f6za6q','y1r961','10ov8cc','faeeqa','1hzaw94','qv8dhg','1bedho3','b7zi4j','1wxn0cn'];
 const saveIds=['label','export','import','download','help','inGame','ready','invalid','unavailable','confirm','mismatch'];
 const tr=i=>I18N.msg('save.'+saveIds[i]);
 function localize(){[[by('lwSaveLabel'),0],[exp,1],[imp,2],[download,3],[by('lwSaveHelp'),4]].forEach(([el,i])=>{I18N.write(el,()=>tr(i));});exp.setAttribute('aria-label',tr(1)+' · '+tr(0));imp.setAttribute('aria-label',tr(2)+' · '+tr(0));}
