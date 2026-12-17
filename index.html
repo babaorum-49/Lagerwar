@@ -35,6 +35,7 @@ svg{display:block}
 }
 /* ==== Écran de jeu : calques, canevas, interface en partie ==== */
 #app{position:fixed;inset:0;touch-action:none;overflow:hidden;container-type:size;container-name:lwApp;--pt:env(safe-area-inset-top);--pr:env(safe-area-inset-right);--pb:env(safe-area-inset-bottom);--pl:env(safe-area-inset-left)}
+@media (pointer:coarse){#app:not(.rot){height:100vh;height:100dvh}}
 #app.rot{inset:auto;left:0;top:0;transform-origin:0 0;transform:translateX(var(--sw)) rotate(90deg);--pt:env(safe-area-inset-right);--pr:env(safe-area-inset-bottom);--pb:env(safe-area-inset-left);--pl:env(safe-area-inset-top)}
 .layer{position:absolute;left:0;top:0;image-rendering:crisp-edges;image-rendering:pixelated;pointer-events:none}
 #cv{pointer-events:auto;touch-action:none}
@@ -1778,6 +1779,7 @@ html[lang="de"] #mcard p,html[lang="en"] #mcard p{overflow-wrap:anywhere}
       <aside id="lwWelcome" hidden aria-labelledby="lwWelcomeTitle">
         <strong id="lwWelcomeTitle">Ta progression est sauvegardée</strong>
         <p id="lwWelcomeText">Le jeu enregistre ta progression dans ce navigateur, sans compte. Pour en garder une copie ou changer d’appareil, utilise <b>Réglages → Sauvegarde</b> pour exporter ou importer un fichier.</p>
+        <small id="lwIOSFullHint" hidden style="margin-bottom:5px;font-size:.9em;opacity:.85"></small>
         <button type="button" id="lwWelcomeOK" class="alt">Compris</button>
       </aside>
       <button type="button" class="tile" id="storyOpen"><b>Campagne</b></button>
@@ -8951,10 +8953,17 @@ const Fireworks=(()=>{
 
 // ================== MISE EN PAGE (paysage forcé sur mobile) ==================
 function layout(){
-  const sw=innerWidth,sh=innerHeight;
+  const vv=window.visualViewport;
+  const useVV=COARSE&&vv&&Math.abs(vv.scale-1)<.02&&vv.width>0&&vv.height>0;
+  const sw=useVV?vv.width:innerWidth,sh=useVV?vv.height:innerHeight;
+  const left=useVV?vv.offsetLeft:0,top=useVV?vv.offsetTop:0;
   ROT=COARSE&&sh>sw;AW=ROT?sh:sw;AH=ROT?sw:sh;
   app.classList.toggle('rot',ROT);
-  if(ROT){app.style.width=AW+'px';app.style.height=AH+'px';app.style.setProperty('--sw',sw+'px');}else{app.style.width='';app.style.height='';}
+  if(COARSE){
+    app.style.inset='auto';app.style.left=left+'px';app.style.top=top+'px';
+    app.style.width=AW+'px';app.style.height=AH+'px';
+    app.style.setProperty('--sw',sw+'px');
+  }else{app.style.inset='';app.style.left='';app.style.top='';app.style.width='';app.style.height='';}
   const requested=overview?fitScale():baseScale()*zoomK;
   const scale=COARSE?Math.max(AW/WW,requested):requested;
   view.scale=scale;view.w=COARSE?Math.min(WW,Math.ceil(AW/scale)):Math.ceil(AW/scale);view.h=Math.ceil(AH/scale);
@@ -8966,8 +8975,16 @@ function layout(){
   const fs=.5;if(fxc.width!==Math.ceil(AW*fs))fxc.width=Math.ceil(AW*fs);if(fxc.height!==Math.ceil(AH*fs))fxc.height=Math.ceil(AH*fs);fxc.style.width=AW+'px';fxc.style.height=AH+'px';
   ctx.imageSmoothingEnabled=false;if(G)clampCam();
 }
-addEventListener('resize',layout);
-addEventListener('orientationchange',()=>setTimeout(layout,120));
+// Les barres du navigateur et la rotation peuvent changer le viewport sans resize classique.
+let viewportFrame=0;
+function queueViewportLayout(){if(!viewportFrame)viewportFrame=requestAnimationFrame(()=>{viewportFrame=0;layout();});}
+function settleViewport(){queueViewportLayout();setTimeout(queueViewportLayout,120);setTimeout(queueViewportLayout,350);}
+addEventListener('resize',queueViewportLayout);
+addEventListener('orientationchange',settleViewport);
+addEventListener('pageshow',settleViewport);
+document.addEventListener('fullscreenchange',settleViewport);
+document.addEventListener('webkitfullscreenchange',settleViewport);
+if(COARSE&&window.visualViewport){visualViewport.addEventListener('resize',queueViewportLayout);visualViewport.addEventListener('scroll',queueViewportLayout);}
 function baseScale(){const native=Math.max(1,Math.round(Math.min(AW,AH)/200));return G&&G.cfg&&G.cfg.story!=null?native:Math.max(1,Math.min(native,AH/235));}
 function fitScale(){return COARSE?AW/WW:Math.min(AW/WW,AH/(WH+30));}
 // zoom progressif : appliqué dans la boucle d'affichage juste avant le dessin (pas d'image vide),
@@ -8985,19 +9002,29 @@ function stepZoom(dt){if(zoomGoal===null)return;
   const a=zoomAnc;if(a&&cam.free){cam.x=a.wx-a.mx/view.scale;cam.y=a.wy-a.my/view.scale;}
   else if(!a){cam.x=cx-view.w/2;cam.y=cy-view.h/2;}
   clampCam();}
-function toLocal(e){return ROT?{x:e.clientY,y:innerWidth-e.clientX}:{x:e.clientX,y:e.clientY};}
+function toLocal(e){const a=app.getBoundingClientRect();return ROT?{x:e.clientY-a.top,y:a.right-e.clientX}:{x:e.clientX-a.left,y:e.clientY-a.top};}
 // rectangle d'un élément dans le repère du jeu (tient compte de la rotation en portrait)
-function lRect(el){const r=el.getBoundingClientRect();if(!ROT){const A=app.getBoundingClientRect();return{left:r.left-A.left,top:r.top-A.top,width:r.width,height:r.height,right:r.right-A.left,bottom:r.bottom-A.top};}return{left:r.top,top:innerWidth-r.right,width:r.height,height:r.width,right:r.bottom,bottom:innerWidth-r.left};}
+function lRect(el){const r=el.getBoundingClientRect(),A=app.getBoundingClientRect();if(!ROT)return{left:r.left-A.left,top:r.top-A.top,width:r.width,height:r.height,right:r.right-A.left,bottom:r.bottom-A.top};return{left:r.top-A.top,top:A.right-r.right,width:r.height,height:r.width,right:r.bottom-A.top,bottom:A.right-r.left};}
 const appWH=()=>{if(ROT)return{width:AW,height:AH};const A=app.getBoundingClientRect();return{width:A.width,height:A.height};};
 function grabR(){return Math.max(58,Math.min(AW,AH)*.16);}
 function pullMax(){const base=Math.min(AW,AH)*.32,c=cancelR();return c+Math.max(1,base-c)/(cfg.handling.aim/100);}
 function cancelR(){return Math.max(24,Math.min(AW,AH)*.06);}
 function charScreen(c){return{x:(c.x-cam.x)*view.scale,y:(c.y-MID-cam.y)*view.scale};}
 function localCenter(el){let x=0,y=0,n=el;while(n&&n!==app){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent;}return{x:x+el.offsetWidth/2,y:y+el.offsetHeight/2};}
+let fullscreenPending=false;
 function tryLandscape(){
-  if(!COARSE)return;
-  try{const el=document.documentElement;const p=el.requestFullscreen?el.requestFullscreen({navigationUI:'hide'}):null;
-    Promise.resolve(p).then(()=>screen.orientation&&screen.orientation.lock?screen.orientation.lock('landscape'):null).catch(()=>{});}catch(_){}
+  if(!COARSE||fullscreenPending)return;
+  if(navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||document.fullscreenElement||document.webkitFullscreenElement){queueViewportLayout();return;}
+  const el=document.documentElement,request=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(!request||document.fullscreenEnabled===false&&(!el.webkitRequestFullscreen||document.webkitFullscreenEnabled===false)){queueViewportLayout();return;}
+  if(navigator.userActivation&&!navigator.userActivation.isActive)return;
+  fullscreenPending=true;
+  try{
+    const p=request===el.requestFullscreen?request.call(el,{navigationUI:'hide'}):request.call(el);
+    Promise.resolve(p).then(()=>{
+      if((document.fullscreenElement||document.webkitFullscreenElement)&&screen.orientation&&screen.orientation.lock)return screen.orientation.lock('landscape');
+    }).catch(()=>{}).finally(()=>{fullscreenPending=false;settleViewport();});
+  }catch(_){fullscreenPending=false;settleViewport();}
 }
 
 // ================== ENTRÉES ==================
@@ -9115,7 +9142,7 @@ const WheelW=(()=>{const el=$('wheel'),items=$('whItems'),tip=$('whTip');let byP
     tip.style.left=Math.max(8,Math.min(A.width-tw-8,x))+'px';tip.style.top=Math.max(8,Math.min(A.height-th-8,y))+'px';}
   function setHi(i,force){if(i===hi&&!force)return;hi=i;[...items.children].forEach((d,k)=>d.classList.toggle('hi',k===i));if(i>=0&&SFX.tick)SFX.tick();info();}
   function nearest(x,y){let b=-1,bd=38*scaleW;L.forEach((o,i)=>{const d=Math.hypot(o.x-x,o.y-y);if(d<bd){bd=d;b=i;}});return b;}
-  function rel(e){const p=toLocal(e);if(ROT)return[p.x,p.y];const A=app.getBoundingClientRect();return[p.x-A.left,p.y-A.top];}
+  function rel(e){const p=toLocal(e);return[p.x,p.y];}
   function onMove(e){if(!open)return;if(e.pointerType)ms=e.pointerType==='mouse';if(pid!==null?e.pointerId!==pid:(e.pointerType!=='mouse'||mode!=='tap'))return;const[x,y]=rel(e),i=nearest(x,y);if(i>=0||pid!==null)setHi(i);}
   function choose(i){const w=L[i]&&L[i].w;if(!w||!usable(w))return false;close();pickW(w.k);return true;}
   function onUp(e){if(!open||(pid!==null&&e.pointerId!==pid))return;const wasPid=pid!==null;pid=null;if(!wasPid)return;const[x,y]=rel(e),i=nearest(x,y);
@@ -9554,7 +9581,7 @@ $('cfg').addEventListener('submit',playCfg);$('play').addEventListener('click',p
 // ---------- sauvegarde de la partie en cours (IndexedDB, sur l'appareil)
 // version du jeu calculée automatiquement à partir du code : une sauvegarde n'est reprise que si le jeu n'a pas changé depuis
 const GAME_VER=(()=>{let h=0x811c9dc5;for(const sc of document.querySelectorAll('script')){const t=sc.textContent;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}}return h.toString(36);})();
-const QUICK_COMPAT=['wgvkpk','gil20q','yha04m','ov6w16','188q9he','9jl7u1','1x15g0f','nkio0l','lr4anx','3bomwl','16cvic7','1hg9dpu','bp0btx','yf9b7j','1175mpj','1l9950l','fu85mc','gvscoo','xmnfb1','9t3yr0','1mb6v4g','qw4ba9','1vkvt3i','1kz4z3c','1ae5gmu','1f6za6q','y1r961','10ov8cc','faeeqa','1hzaw94','qv8dhg','1bedho3','b7zi4j','1wxn0cn','udaddb','1l3w9ma','1fy11mw','166o3vh','pmx6vn','1o1c9p5','15mjofd','1rtqm5t','ml0wjb','hem1fr','rap8ea','1nmhjgn','6mk23t','1qtdfgz'];/* empreintes V33 à V34.49 (dont les versions ChatGPT et la V34.11 de Claude) : même format de partie rapide */const quickVersionOK=v=>v===GAME_VER||QUICK_COMPAT.includes(v);
+const QUICK_COMPAT=['wgvkpk','gil20q','yha04m','ov6w16','188q9he','9jl7u1','1x15g0f','nkio0l','lr4anx','3bomwl','16cvic7','1hg9dpu','bp0btx','yf9b7j','1175mpj','1l9950l','fu85mc','gvscoo','xmnfb1','9t3yr0','1mb6v4g','qw4ba9','1vkvt3i','1kz4z3c','1ae5gmu','1f6za6q','y1r961','10ov8cc','faeeqa','1hzaw94','qv8dhg','1bedho3','b7zi4j','1wxn0cn','udaddb','1l3w9ma','1fy11mw','166o3vh','pmx6vn','1o1c9p5','15mjofd','1rtqm5t','ml0wjb','hem1fr','rap8ea','1nmhjgn','6mk23t','1qtdfgz','6mzxi7'];/* empreintes V33 à V34.49 (dont les versions ChatGPT et la V34.11 de Claude) : même format de partie rapide */const quickVersionOK=v=>v===GAME_VER||QUICK_COMPAT.includes(v);
 const SaveDB=(()=>{let db=null;const open=()=>new Promise((res,rej)=>{if(db)return res(db);if(!window.indexedDB)return rej(new Error('idb'));const r=indexedDB.open('gabswar',1);r.onupgradeneeded=()=>{r.result.createObjectStore('s');};r.onsuccess=()=>{db=r.result;res(db);};r.onerror=()=>rej(r.error);});
   const tx=(mode,fn)=>open().then(d=>new Promise((res,rej)=>{const t=d.transaction('s',mode),q=fn(t.objectStore('s'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);}));
   return{put:(k,v)=>tx('readwrite',st=>st.put(v,k)),get:k=>tx('readonly',st=>st.get(k)),del:k=>tx('readwrite',st=>st.delete(k))};})();
@@ -9812,6 +9839,7 @@ const BeerTransition=(()=>{
  app.addEventListener('click',e=>{
    if(pass)return;if(busy){e.preventDefault();e.stopImmediatePropagation();return;}
    const b=e.target.closest('button');if(!b||b.disabled||b.hidden||!$('intro').hidden)return;
+   if(e.isTrusted&&['storyOpen','quickB','minisOpen','contB'].includes(b.id))tryLandscape();
    const id=b.id,home=b.closest('#home'),enter=!!home&&Object.hasOwn(routes,id)&&!app.classList.contains('play');
    const leave=id===opened&&!app.classList.contains('play')&&(id!=='prefClose'||!$('prefMain').hidden);
    if(!enter&&!leave)return;
@@ -9824,7 +9852,7 @@ const BeerTransition=(()=>{
 })();
 // écran d'accueil (couleurs Craft et Noir)
 {const ix=$('introLogo').getContext('2d');ix.drawImage(outlined(GLASS,{K:C.craft,F:C.noire,h:C.craft,E:C.noire},C.noire,C.noire),0,0);
- const go=e=>{if($('intro').hidden)return;if(e&&e.type==='keydown'&&!['Enter',' ','Spacebar'].includes(e.key)&&e.key.length>1)return;if(e&&e.cancelable)e.preventDefault();BeerTransition.run(()=>{$('intro').hidden=true;SFX.init();});};
+ const go=e=>{if($('intro').hidden)return;if(e&&e.type==='keydown'&&!['Enter',' ','Spacebar'].includes(e.key)&&e.key.length>1)return;if(e&&e.cancelable)e.preventDefault();tryLandscape();BeerTransition.run(()=>{$('intro').hidden=true;SFX.init();});};
  $('intro').addEventListener('click',go);$('intro').addEventListener('keydown',go);addEventListener('keydown',e=>{if(!$('intro').hidden)go(e);});}
 function drawLogo(){lx.clearRect(0,0,15,19);lx.drawImage(logoBlink>0?LOGOB:LOGO,0,0);}
 // logo du titre : des bulles de bière montent à chaque touche ; 3 touches de suite ouvrent le beer pong caché
@@ -12802,7 +12830,7 @@ const counters=['gabswar-ban10','gabswar-parties','gabswar-tuto-v1','gabswar-hor
 const objects=['bataille-lavaux-cfg-v1','gabswar-prefs-v1','gabswar-histoire','gabswar-stats','gabswar-trophees','gabswar-mini-seen','gabswar-mini-alt'];
 const keys=[...strings,...counters,...objects], allowed=new Set(keys);
 // parties rapides des versions précédentes au même format (V33, V34)
-const oldBuilds=['wgvkpk','gil20q','yha04m','ov6w16','188q9he','9jl7u1','1x15g0f','nkio0l','lr4anx','3bomwl','16cvic7','1hg9dpu','bp0btx','yf9b7j','1175mpj','1l9950l','fu85mc','gvscoo','xmnfb1','9t3yr0','1mb6v4g','qw4ba9','1vkvt3i','1kz4z3c','1ae5gmu','1f6za6q','y1r961','10ov8cc','faeeqa','1hzaw94','qv8dhg','1bedho3','b7zi4j','1wxn0cn','1l3w9ma','1fy11mw','166o3vh','pmx6vn','1o1c9p5','15mjofd','1rtqm5t','ml0wjb','hem1fr','rap8ea','1nmhjgn','6mk23t','1qtdfgz'];
+const oldBuilds=['wgvkpk','gil20q','yha04m','ov6w16','188q9he','9jl7u1','1x15g0f','nkio0l','lr4anx','3bomwl','16cvic7','1hg9dpu','bp0btx','yf9b7j','1175mpj','1l9950l','fu85mc','gvscoo','xmnfb1','9t3yr0','1mb6v4g','qw4ba9','1vkvt3i','1kz4z3c','1ae5gmu','1f6za6q','y1r961','10ov8cc','faeeqa','1hzaw94','qv8dhg','1bedho3','b7zi4j','1wxn0cn','1l3w9ma','1fy11mw','166o3vh','pmx6vn','1o1c9p5','15mjofd','1rtqm5t','ml0wjb','hem1fr','rap8ea','1nmhjgn','6mk23t','1qtdfgz','6mzxi7'];
 const saveIds=['label','export','import','download','help','inGame','ready','invalid','unavailable','confirm','mismatch'];
 const tr=i=>I18N.msg('save.'+saveIds[i]);
 function localize(){[[by('lwSaveLabel'),0],[exp,1],[imp,2],[download,3],[by('lwSaveHelp'),4]].forEach(([el,i])=>{I18N.write(el,()=>tr(i));});exp.setAttribute('aria-label',tr(1)+' · '+tr(0));imp.setAttribute('aria-label',tr(2)+' · '+tr(0));}
@@ -12955,7 +12983,8 @@ picker.addEventListener('change',async()=>{
 const welcome=by('lwWelcome'),intro=by('intro'),welcomeKey='lagerwars-save-tip-v1';
 let welcomeSeen=false;try{welcomeSeen=localStorage.getItem(welcomeKey)==='1';}catch(_){}
 function welcomeLanguage(){['lwWelcomeTitle','lwWelcomeText','lwWelcomeOK'].forEach((id,i)=>I18N.write(by(id),()=>I18N.msg('welcome.'+['title','text','ok'][i])));}
-I18N.onChange(welcomeLanguage);welcomeLanguage();
+function iosFullHint(){const el=by('lwIOSFullHint'),iphone=/iPhone|iPod/.test(navigator.userAgent);el.hidden=!iphone||navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;el.textContent=({fr:'Plein écran : Partager → Sur l’écran d’accueil.',en:'Full screen: Share → Add to Home Screen.',de:'Vollbild: Teilen → Zum Home-Bildschirm.'})[I18N.lang]||'Plein écran : Partager → Sur l’écran d’accueil.';}
+I18N.onChange(welcomeLanguage);I18N.onChange(iosFullHint);welcomeLanguage();iosFullHint();
 function tryWelcome(){
  if(welcomeSeen||!intro.hidden||by('setup').classList.contains('cfgv')||by('app').classList.contains('play'))return;
  welcomeSeen=true;welcome.hidden=false;try{localStorage.setItem(welcomeKey,'1');}catch(_){}
