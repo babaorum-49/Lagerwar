@@ -993,7 +993,7 @@ kbd{display:inline-block;min-width:22px;padding:0 6px;border-radius:7px;backgrou
 #wbtn>span{align-items:center;line-height:1}
 #wbtn .wcap,#wbtn #wname,#wbtn .wsw{display:none}
 #wbtn #wcnt{font-size:12px;font-weight:900;color:var(--ink)}
-#wbtn.shk{border-color:#e74536;box-shadow:0 0 0 3px #e74536,0 6px 16px rgba(0,0,0,.35)}
+#rpad #wbtn.shk{border-color:#e74536;box-shadow:0 0 0 3px #e74536,0 6px 16px rgba(0,0,0,.35)}
 /* nom du bouton, affiché au premier toucher de chaque bouton dans la partie */
 /* V34.24 : bouton C.C.U., posé juste au-dessus du bouton canette ; allumé = mousse crème */
 #bCCU{position:absolute;z-index:6;transform:translate(-50%,-100%);display:grid;place-items:center;align-content:center;gap:3px;width:66px;height:66px;padding:6px;margin:0;border-radius:50%;border:2px solid var(--ink);background:rgba(26,19,15,.86);color:#fff3c4;font-family:inherit;line-height:1;box-shadow:0 4px 0 #120d0acc,0 6px 16px #0004;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;animation:ccuIn .22s ease-out}
@@ -1406,6 +1406,21 @@ html[lang="de"] #mcard p,html[lang="en"] #mcard p{overflow-wrap:anywhere}
 
 }
 
+#app .padFocus{outline:3px solid #ffb511!important;outline-offset:1px;box-shadow:0 0 0 5px #21150d!important}
+#padCursor{position:absolute;pointer-events:none;z-index:4;width:19px;height:19px;border:2px solid #fff8ee;box-shadow:0 0 0 2px #170c08,inset 0 0 0 1px #170c08;border-radius:50%;transform:translate(-50%,-50%)}
+#padCursor::after{position:absolute;content:"";inset:5px;background:#ffb511;box-shadow:0 0 0 1px #120d0a;border-radius:50%}
+#padCursor.held{border-color:#ffb511;background:#ffb51144}
+#prefs:has(#padPane:not([hidden])) .optc{width:min(760px,100%)}
+#padPane{font-weight:750;font-size:clamp(14px,1.9cqh,17px)}
+#padPane[hidden],#padCursor[hidden]{display:none!important}
+#padStatus{display:flex;gap:.6em;align-items:center;color:#ffe6cc;background:#231710;padding:10px 13px;border-radius:14px;overflow-wrap:anywhere;margin-bottom:9px}
+#padStatus:before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#f7af24}
+#padStatus.linked:before{background:#00ba6e;box-shadow:0 0 7px #00ba6e99}
+#padList{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+#padList>div{border-bottom:1px solid #7e563739;display:flex;align-items:center;gap:8px;padding:5px 0 7px;line-height:1.18}
+#padList kbd{display:inline-flex;flex:none;align-items:center;justify-content:center;min-width:56px;min-height:28px;color:#ffcb51;background:#23150f;padding:4px 6px;border-radius:9px;font:900 13px/1 system-ui;box-shadow:0 2px #976e55}
+#padPane .hnote{margin-top:14px;line-height:1.35}
+@container(max-width:490px){#padList{grid-template-columns:1fr}}
 </style>
 <noscript><style>html.lager-loading #app{visibility:visible!important}
 
@@ -1470,7 +1485,7 @@ html[lang="de"] #mcard p,html[lang="en"] #mcard p{overflow-wrap:anywhere}
   </div>
   <div id="rpad">
     <button type="button" class="cb" id="bPass" aria-label="Passer le tour" title="Passer le tour" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4 5l11 7L4 19z"/><rect x="17" y="5" width="3" height="14" rx="1"/></svg><small>Passer</small></button>
-    <button class="cb" id="bShake" aria-label="Secouer la canette (passe le tour, ×2 au prochain)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4.5" width="8" height="15" rx="2.5"/><path d="M10 4.5V3.5h4v1M4 9l-1.5 1.5M4 15l-1.5-1.5M20 9l1.5 1.5M20 15l1.5-1.5"/></svg><small>Secouer</small></button>
+    <button class="cb" id="bShake" aria-label="Secouer la canette et terminer le tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4.5" width="8" height="15" rx="2.5"/><path d="M10 4.5V3.5h4v1M4 9l-1.5 1.5M4 15l-1.5-1.5M20 9l1.5 1.5M20 15l1.5-1.5"/></svg><small>Secouer</small></button>
     <button id="wbtn" aria-label="Canette en main : changer de canette"><img id="wimg" alt=""><span><small class="wcap">En main</small><span id="wname">Swaf</span><span id="wcnt">∞</span></span><i class="wsw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13l-3.5-3.5"/><path d="M20 15H7l3.5 3.5"/></svg><b>Changer</b></i></button>
     <button class="cb" id="bG" aria-label="Grappin (décapsuleur)"><b id="bGc">2</b><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" transform="rotate(36 12 12)" d="M8 1.5H16Q19 1.5 19 5V8.5Q19 12 16 13L15 14V20Q15 22.5 12 22.5Q9 22.5 9 20V14L8 13Q5 12 5 8.5V5Q5 1.5 8 1.5Z M8 4.8V9H10L12 7.2L14 9H16V4.8Z"/></svg><small>Grappin</small></button>
     <button class="cb" id="bJ" aria-label="Sauter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 14l6-6 6 6"/><path d="M8 18.5h8"/></svg><small>Saut</small></button>
@@ -1558,6 +1573,7 @@ html[lang="de"] #mcard p,html[lang="en"] #mcard p{overflow-wrap:anywhere}
     <div class="vols"><label class="vol"><span>Volume musique</span><input type="range" class="volM" min="0" max="100" step="5" value="100" aria-label="Volume de la musique"><output class="volMV">100 %</output></label><label class="vol"><span>Volume bruitages</span><input type="range" class="volS" min="0" max="100" step="5" value="100" aria-label="Volume des bruitages"><output class="volSV">100 %</output></label></div>
     <button type="button" class="helpb" id="handlingOpen">Maniabilité</button>
     <button type="button" class="helpb" id="keyboardOpen">Touches Clavier</button>
+    <button class="helpb" type="button" id="padOpen">Manette PC</button>
     <button type="button" class="helpb" id="tutoReset">Revoir le tuto à la prochaine partie</button>
     <section id="lwSaveTools" aria-labelledby="lwSaveLabel">
       <strong id="lwSaveLabel">Sauvegarde</strong>
@@ -1588,6 +1604,7 @@ html[lang="de"] #mcard p,html[lang="en"] #mcard p{overflow-wrap:anywhere}
       <p id="keyboardStatus" class="hnote" role="status" aria-live="polite">Les changements sont enregistrés automatiquement.</p>
       <button type="button" class="helpb" id="keyboardReset">Rétablir les touches par défaut</button>
     </div>
+    <div id="padPane" hidden><div id="padStatus" role="status"></div><div id="padList"><div><kbd>L</kbd><span>Stick gauche · Marcher ou descendre</span></div><div><kbd>R</kbd><span>Stick droit · Viser</span></div><div><kbd>RT / R2</kbd><span>Maintenir pour doser, relâcher pour tirer</span></div><div><kbd>LT / L2</kbd><span>Viser avec précision</span></div><div><kbd>A / ✕</kbd><span>Sauter ou valider</span></div><div><kbd>B / ○</kbd><span>Annuler ou revenir</span></div><div><kbd>X / □</kbd><span>Roue des bières · Choisir au stick, puis valider</span></div><div><kbd>Y / △</kbd><span>Secouer et finir le tour</span></div><div><kbd>LB / L1</kbd><span>Grappin · Viser et tirer ou annuler</span></div><div><kbd>RB / R1</kbd><span>Activer ou couper le C.C.U.</span></div><div><kbd>← / →</kbd><span>Changer de client si autorisé</span></div><div><kbd>L3 / R3</kbd><span>Recentrer / Vue d’ensemble</span></div><div><kbd>View</kbd><span>Passer le tour ou avancer le tutoriel</span></div><div><kbd>Start</kbd><span>Mettre en pause ou reprendre</span></div></div><p class="hnote">Dans les menus, utilise la croix ou le stick gauche. Dans les mini-jeux, déplace le viseur au stick et utilise A ou RT pour agir.</p></div>
   </div>
 </div>
 <div id="help" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="helpT">
@@ -1602,18 +1619,19 @@ html[lang="de"] #mcard p,html[lang="en"] #mcard p{overflow-wrap:anywhere}
         <div class="hcard"><b>Marcher</b><p>Joystick gauche/droite. La marche est limitée par tour (jauge sous le client).</p></div>
         <div class="hcard"><b>Sauter</b><p>Bouton Saut ; joystick penché pour sauter en diagonale.</p></div>
         <div class="hcard"><b>Grappin</b><p>Équipe le décapsuleur, vise et lance : il hisse le client. Deux fois par tour.</p></div>
-        <div class="hcard"><b>Choisir sa canette</b><p>Le bouton canette (en bas à droite) montre la canette en main ; « Changer » ouvre la roue autour du client. Toucher une canette affiche son effet, la toucher encore la choisit (ou glisser depuis le bouton et relâcher ; à la souris, survoler puis cliquer). <em>Secouer</em> (Swaf comprise) passe le tour et double le rayon de la canette à son prochain lancer. Impossible de secouer à nouveau cette bière avant de l’avoir lancée.</p></div>
+        <div class="hcard"><b>Choisir sa canette</b><p>Le bouton canette (en bas à droite) montre la canette en main ; « Changer » ouvre la roue autour du client. Toucher une canette affiche son effet, la toucher encore la choisit (ou glisser depuis le bouton et relâcher ; à la souris, survoler puis cliquer). <em>Secouer</em> (Swaf comprise) termine le tour. Au prochain lancer, les dégâts de base augmentent de 40 % (20 % pour La Maudite), arrondis au supérieur. Le rayon double sauf avec le C.C.U. Une seule secousse par lancer.</p></div>
         <div class="hcard"><b>Caméra</b><p>Glisser pour explorer, pincer pour zoomer. Bouton carte : vue d'ensemble.</p></div>
         <div class="hcard"><b>Escaliers (brasserie)</b><p>On monte en marchant ; utilise la commande Descendre pour passer dessous ou redescendre. Dans un bâtiment, maintenir cette touche (ou le joystick vers le bas) fait passer à travers le plancher, à l’étage du dessous.</p></div>
         <div class="hcard"><b>Choix du client</b><p>Option : en début de tour, touche un autre verre de ton équipe pour le jouer.</p></div>
         <div class="hcard"><b>Passer le tour</b><p>Termine ton tour sans lancer ni consommer de munition.</p></div>
         <div class="hcard"><b>Clavier</b><p id="keyboardHelp"><kbd>←</kbd> <kbd>→</kbd> marcher · <kbd>↑</kbd> ou <kbd>Espace</kbd> sauter · <kbd>↓</kbd> ou <kbd>S</kbd> descendre · <kbd>G</kbd> grappin · <kbd>Tab</kbd> canettes · <kbd>F</kbd> secouer · <kbd>C</kbd> recentrer · <kbd>Échap</kbd> pause</p></div>
+        <div class="hcard"><b>Manette PC</b><p>Stick gauche pour marcher, stick droit pour viser. Maintiens RT ou R2 pour doser le tir, puis relâche. Toutes les commandes sont dans Paramètres › Manette PC.</p></div>
       </div>
     </section>
     <section class="hpan" id="hp-arm" role="tabpanel" hidden>
       <p class="hnote">Départ : 1 canette de chaque et 2 sous-bocks ; Swaf et Décapsuleur illimités ; Pichenette illimitée avec un tour de recharge. Les caisses en donnent d'autres.</p>
       <div class="hgrid" id="helpArm"></div>
-      <div class="hgrid" id="hCCU"><div class="hcard hccu"><b>C.C.U.</b><p>Accessoire expérimental de La Turbine. Utilise la pression d'une bière secouée pour tirer droit.</p><p>Secoue une bière puis active le C.C.U. pour effectuer un tir rectiligne.</p><p>Réservé aux bières secouées (canettes et bouteilles), pas au fût. Le tir part droit, sans vent ni gravité jusqu'au premier impact, avec les dégâts et les effets de la bière mais sans le rayon doublé.</p><p><b>Chameau</b></p><p>Effet chevrotine : se divise en sept projectiles rectilignes en plein vol.</p><p class="hkb">Raccourci clavier : V.</p></div></div>
+      <div class="hgrid" id="hCCU"><div class="hcard hccu"><b>C.C.U.</b><p>Accessoire expérimental de La Turbine. Utilise la pression d'une bière secouée pour tirer droit.</p><p>Secoue une bière puis active le C.C.U. pour effectuer un tir rectiligne.</p><p>Canettes et bouteilles secouées uniquement. Le tir reste droit jusqu’au premier impact, sans vent ni gravité. Le C.C.U. conserve les effets de la bière et le bonus de dégâts. Le rayon reste normal.</p><p><b>Chameau</b></p><p>Effet chevrotine : se divise en sept projectiles rectilignes en plein vol.</p><p class="hkb">Raccourci clavier : V.</p></div></div>
       <button type="button" class="hidl" id="miniPinte">Peut-être quelque chose. Peut-être pas.</button>
     </section>
     <section class="hpan" id="hp-mod" role="tabpanel" hidden>
@@ -1671,6 +1689,7 @@ html[lang="de"] #mcard p,html[lang="en"] #mcard p{overflow-wrap:anywhere}
 
 <div id="mini" hidden>
   <canvas id="mcv" width="320" height="180"></canvas>
+  <i id="padCursor" hidden></i>
   <div id="mhud"><span id="mL"></span><div id="mJz" hidden><b>SOBRIÉTÉ</b><span class="jzb"><i id="mJzG"></i><i id="mJzF"></i><s aria-hidden="true"></s></span><em id="mJzV"></em></div><div id="mSv" hidden><span class="sg"><b>SATISFACTION</b><span class="gb"><i id="mSvS"></i><s aria-hidden="true"></s></span><em id="mSvSV"></em></span><span class="sg"><b>PATIENCE DU DR.</b><span class="gb"><i id="mSvP"></i></span><em id="mSvPV"></em></span><span class="sc" id="mSvC"></span></div><div id="mPf" hidden><canvas></canvas><canvas></canvas><b id="mPfN"></b></div><span id="mR"></span><button type="button" id="mSkip" hidden>Passer (test)</button><button type="button" id="mX" aria-label="Quitter le mini-jeu">✕</button></div>
   <div id="pfSel" hidden><div class="pfc card2"><h2>Choisis ton équipe</h2><p>Deux personnages pour toi. Les deux autres jouent contre toi.</p><div class="pfg" id="pfG"></div><p class="pfvs" id="pfVs"></p><div class="mbtn"><button type="button" class="big" id="pfGo" disabled>Jouer</button><button type="button" class="alt" id="pfX">Abandonner</button></div></div></div>
   <div id="mBark" hidden><canvas id="mBkP" width="20" height="30"></canvas><p><b id="mBkN"></b><span id="mBkT"></span></p></div>
@@ -1796,6 +1815,34 @@ html[lang="de"] #mcard p,html[lang="en"] #mcard p{overflow-wrap:anywhere}
 <script id="gabs-i18n">
 
 const I18N_CATALOG=[
+["shake.bonus", "Dégâts +{0} % · Rayon ×2", "Damage +{0}% · Radius ×2", "Schaden +{0} % · Radius ×2"],
+["shake.ccu", "C.C.U. · Dégâts +{0} %", "C.C.U. · Damage +{0}%", "C.C.U. · Schaden +{0} %"],
+["shake.bouteille", "{0}, +{1} par éclat de verre", "{0}, +{1} per glass shard", "{0}, +{1} pro Glassplitter"],
+["shake.placebo", "{0}, mais −3 PV au lanceur", "{0}, but −3 HP to the thrower", "{0}, aber −3 LP für den Werfer"],
+["shake.chameau", "{0} par mini-canette", "{0} per mini-can", "{0} pro Minidose"],
+["shake.craft", "{0} aux clients soufflés", "{0} to characters knocked back", "{0} für weggestoßene Figuren"],
+["shake.pepite", "Nuage toxique : −{0} PV par tour à l’équipe touchée, jusqu’à la mort.", "Toxic cloud: −{0} HP per turn for the affected team, until death.", "Giftwolke: −{0} LP pro Runde für das betroffene Team, bis zum Tod."],
+["shake.fut", "{0} par client, fort recul", "{0} per character, strong knockback", "{0} pro Figur, starker Rückstoß"],
+["pad.title", "Manette PC", "PC controller", "PC-Controller"],
+["pad.wait", "Appuie sur un bouton de ta manette pour la connecter.", "Press a button on your controller to connect.", "Drücke zum Verbinden eine Taste auf dem Controller."],
+["pad.connected", "Connectée · {0}", "Connected · {0}", "Verbunden · {0}"],
+["pad.key.0", "Stick gauche · Marcher ou descendre", "Left stick · Walk or drop down", "Linker Stick · Gehen oder absteigen"],
+["pad.key.1", "Stick droit · Viser", "Right stick · Aim", "Rechter Stick · Zielen"],
+["pad.key.2", "Maintenir pour doser, relâcher pour tirer", "Hold to charge, release to fire", "Halten zum Aufladen, loslassen zum Werfen"],
+["pad.key.3", "Viser avec précision", "Fine aim", "Fein zielen"],
+["pad.key.4", "Sauter ou valider", "Jump or confirm", "Springen oder bestätigen"],
+["pad.key.5", "Annuler ou revenir", "Cancel or go back", "Abbrechen oder zurück"],
+["pad.key.6", "Roue des bières · Choisir au stick, puis valider", "Beer wheel · Select with a stick and confirm", "Bierrad · Mit Stick wählen und bestätigen"],
+["pad.key.7", "Secouer et finir le tour", "Shake and end the turn", "Schütteln und Zug beenden"],
+["pad.key.8", "Grappin · Viser et tirer ou annuler", "Grapple · Aim and fire or cancel", "Greifhaken · Zielen und werfen oder abbrechen"],
+["pad.key.9", "Activer ou couper le C.C.U.", "Toggle the C.C.U.", "C.C.U. umschalten"],
+["pad.key.10", "Changer de client si autorisé", "Switch character when allowed", "Figur wechseln, falls erlaubt"],
+["pad.key.11", "Recentrer / Vue d’ensemble", "Recenter / Overview", "Zentrieren / Übersicht"],
+["pad.key.12", "Passer le tour ou avancer le tutoriel", "Skip turn or advance tutorial", "Zug überspringen oder Tutorial fortsetzen"],
+["pad.key.13", "Mettre en pause ou reprendre", "Pause or resume", "Pause oder fortsetzen"],
+["pad.tip", "Dans les menus, utilise la croix ou le stick gauche. Dans les mini-jeux, déplace le viseur au stick et utilise A ou RT pour agir.", "Use the D-pad or left stick in menus. In mini-games, move the cursor with a stick and use A or RT to interact.", "Im Menü mit Steuerkreuz oder linkem Stick navigieren. In Minispielen den Cursor mit dem Stick bewegen und A oder RT drücken."],
+["pad.help", "Stick gauche pour marcher, stick droit pour viser. Maintiens RT ou R2 pour doser le tir, puis relâche. Toutes les commandes sont dans Paramètres › Manette PC.", "Move with the left stick and aim with the right. Hold RT or R2 to charge and release to fire. See Settings › PC controller for all controls.", "Mit dem linken Stick laufen, mit dem rechten zielen. RT oder R2 halten und zum Werfen loslassen. Alle Tasten unter Einstellungen › PC-Controller."],
+["pad.choose", "Valider avec A ou ✕", "Confirm with A or ✕", "Mit A oder ✕ bestätigen"],
  ["aura.title","Équipe","Team","Team"],
  ["aura.team","Couleur de l’équipe {0} · {1}","Team {0} colour · {1}","Farbe von Team {0} · {1}"],
  ["aura.used","Déjà prise","In use","Vergeben"],
@@ -2165,7 +2212,7 @@ const I18N_CATALOG=[
  ["text.bouton.saut.joystick.penche.pour.sauter.en.diago.38b29d82","Bouton Saut ; joystick penché pour sauter en diagonale.","Jump button; tilt the joystick to jump diagonally.","Sprungtaste; Joystick neigen, um diagonal zu springen."],
  ["text.equipe.le.decapsuleur.vise.et.lance.il.hisse.le.ebaa8fea","Équipe le décapsuleur, vise et lance : il hisse le client. Deux fois par tour.","Equip the bottle opener, aim and fire to pull yourself up. Twice per turn.","Flaschenöffner ausrüsten, zielen und werfen, um dich hochzuziehen. Zweimal pro Runde."],
  ["text.le.bouton.canette.en.bas.a.droite.montre.la.cane.c52bfb8a","Le bouton canette (en bas à droite) montre la canette en main ; « Changer » ouvre la roue autour du client. Toucher une canette affiche son effet, la toucher encore la choisit (ou glisser depuis le bouton et relâcher ; à la souris, survoler puis cliquer).","The can button (bottom right) shows your current can; Change opens the wheel. Tap a can for its effect, tap again to select it (or drag from the button and release; with a mouse, hover then click).","Die Dosentaste (unten rechts) zeigt die aktuelle Dose; Wechseln öffnet das Rad. Dose antippen für die Wirkung, erneut antippen zum Auswählen (oder von der Taste ziehen und loslassen; mit der Maus darüberfahren und klicken)."],
- ["text.swaf.comprise.passe.le.tour.et.double.le.rayon.d.32a9e83c","(Swaf comprise) passe le tour et double le rayon de la canette à son prochain lancer. Impossible de secouer à nouveau cette bière avant de l’avoir lancée.","(including Swaf) ends the turn and doubles the can's radius on its next throw. You cannot shake that beer again before throwing it.","(auch Swaf) beendet die Runde und verdoppelt den Radius beim nächsten Wurf. Vor dem Wurf kann dieses Bier nicht erneut geschüttelt werden."],
+ ["text.swaf.comprise.passe.le.tour.et.double.le.rayon.d.32a9e83c", "(Swaf comprise) termine le tour. Au prochain lancer, les dégâts de base augmentent de 40 % (20 % pour La Maudite), arrondis au supérieur. Le rayon double sauf avec le C.C.U. Une seule secousse par lancer.", "(including Swaf) ends the turn. On your next throw, base damage increases by 40% (20% for The Cursed One), rounded up. The radius doubles unless you use the C.C.U. One shake per throw.", "(auch Swaf) beendet den Zug. Beim nächsten Wurf steigt der Grundschaden um 40 % (20 % bei der Verfluchten), aufgerundet. Ohne C.C.U. verdoppelt sich der Radius. Einmal schütteln pro Wurf."],
  ["text.glisser.pour.explorer.pincer.pour.zoomer.bouton.a237006a","Glisser pour explorer, pincer pour zoomer. Bouton carte : vue d'ensemble.","Drag to explore, pinch to zoom. Map button: overview.","Ziehen zum Erkunden, Finger zusammenführen zum Zoomen. Kartentaste: Übersicht."],
  ["text.on.monte.en.marchant.utilise.la.commande.descend.85ca7b2e","On monte en marchant ; utilise la commande Descendre pour passer dessous ou redescendre. Dans un bâtiment, maintenir cette touche (ou le joystick vers le bas) fait passer à travers le plancher, à l’étage du dessous.","Walk up; use Move down to pass underneath or descend. Inside a building, hold this key (or tilt the joystick down) to drop through the floor.","Gehe nach oben; nutze Nach unten zum Unterqueren oder Absteigen. In Gebäuden die Taste halten (oder Joystick nach unten), um durch den Boden ins untere Stockwerk zu gelangen."],
  ["text.option.en.debut.de.tour.touche.un.autre.verre.de.67078e6f","Option : en début de tour, touche un autre verre de ton équipe pour le jouer.","Optional: at the start of a turn, tap another glass on your team to control it.","Optional: Zu Rundenbeginn ein anderes Glas deines Teams antippen, um es zu steuern."],
@@ -2228,7 +2275,7 @@ const I18N_CATALOG=[
  ["text.explosion.en.vague.laisse.une.bulle.qui.explose.60ef0103","Explosion en vague ; laisse une bulle qui explose quand une canette la traverse.","Wave explosion; leaves a bubble that explodes when a can passes through it.","Wellenexplosion; hinterlässt eine Blase, die beim Durchflug einer Dose explodiert."],
  ["text.petite.explosion.puis.le.lanceur.revient.ou.il.e.58a87796","Petite explosion, puis le lanceur revient où il était en début de tour.","Small explosion, then the thrower returns to their starting position.","Kleine Explosion, dann kehrt der Werfer zur Startposition zurück."],
  ["text.la.foudre.rend.les.clients.touches.imprecis.pend.880d4cb1","La foudre rend les clients touchés imprécis pendant 2 tours.","Lightning reduces the accuracy of hit characters for 2 turns.","Blitze verringern die Zielgenauigkeit getroffener Figuren für 2 Runden."],
- ["text.laisse.une.flaque.noire.collante.qui.ralentit.53aa93a6","Laisse une flaque noire collante qui ralentit.","Leaves a sticky black puddle that slows characters down.","Hinterlässt eine klebrige schwarze Pfütze, die verlangsamt."],
+ ["text.laisse.une.flaque.noire.collante.qui.ralentit.53aa93a6", "La flaque noire te ralentit. Ses piques te blessent quand tu avances.", "The black puddle slows you down. Its spikes hurt you as you move.", "Die schwarze Pfütze bremst dich. Die Stacheln verletzen dich beim Laufen."],
  ["text.coup.de.soleil.les.clients.touches.marchent.deux.01b85157","Coup de soleil : les clients touchés marchent deux fois moins loin (3 tours).","Sunburn: hit characters can walk only half as far (3 turns).","Sonnenbrand: Getroffene Figuren laufen nur halb so weit (3 Runden)."],
  ["text.nuage.toxique.5.pv.par.tour.a.l.equipe.touchee.j.3964b420","Nuage toxique : −5 PV par tour à l’équipe touchée, jusqu’à la mort.","Toxic cloud: −5 HP per turn for the affected team, until death.","Giftwolke: −5 LP pro Runde für das betroffene Team, bis zum Tod."],
  ["text.se.divise.en.7.mini.canettes.en.haut.de.sa.cours.e7c833c8","Se divise en 7 mini-canettes en haut de sa course.","Splits into 7 mini-cans at the top of its flight.","Teilt sich am höchsten Punkt der Flugbahn in 7 Minidosen."],
@@ -2249,7 +2296,7 @@ const I18N_CATALOG=[
  ["text.le.leman.monte.d.un.cran.ffedaf96","Le Léman monte d’un cran.","Lake Geneva rises one step.","Der Genfersee steigt um eine Stufe."],
  ["text.gravite.reduite.les.canettes.volent.plus.loin.pe.e7e5fd09","Gravité réduite : les canettes volent plus loin pendant 2 tours.","Reduced gravity: cans fly farther for 2 turns.","Geringere Schwerkraft: Dosen fliegen 2 Runden lang weiter."],
  ["text.chaque.equipe.recoit.une.maudite.2aa81f56","Chaque équipe reçoit une maudite.","Each team receives a cursed beer.","Jedes Team erhält ein verfluchtes Bier."],
- ["text.le.bouton.secouer.ou.f.secoue.la.canette.choisie.a3cb97ca","Le bouton « Secouer » (ou F) secoue la canette choisie, Swaf comprise : ton tour se termine et, au prochain tour de ton équipe, son rayon est doublé jusqu’à son prochain lancer. Impossible de la secouer à nouveau avant de l’avoir lancée.","Shake (or F) shakes the selected can, including Swaf: your turn ends and on your team's next turn its radius is doubled until it is thrown. You cannot shake it again before throwing it.","Schütteln (oder F) schüttelt die gewählte Dose, auch Swaf: Deine Runde endet; ab der nächsten Runde deines Teams ist ihr Radius bis zum Wurf verdoppelt. Vor dem Wurf kannst du sie nicht erneut schütteln."],
+ ["text.le.bouton.secouer.ou.f.secoue.la.canette.choisie.a3cb97ca", "« Secouer » (ou F) termine ton tour. Dès le tour suivant, dégâts +40 % (+20 % pour La Maudite), arrondis au supérieur. Rayon doublé sauf avec le C.C.U. Une seule secousse par lancer.", "Shake (or F) ends your turn. From the next turn, damage +40% (+20% for The Cursed One), rounded up. Double radius except with the C.C.U. One shake per throw.", "Schütteln (oder F) beendet deinen Zug. Ab dem nächsten Zug +40 % Schaden (+20 % bei der Verfluchten), aufgerundet. Doppelter Radius ohne C.C.U. Einmal schütteln pro Wurf."],
  ["text.ton.client.actif.est.celui.qui.a.le.cercle.point.5ffd40b9","Ton client actif est celui qui a le cercle pointillé. Marche avec le joystick en bas à gauche (ou les flèches ← →).","Your active character has the dotted circle. Walk with the bottom-left joystick (or ← →).","Deine aktive Figur hat den gepunkteten Kreis. Laufe mit dem Joystick unten links (oder ← →)."],
  ["text.le.bouton.saut.ou.fait.sauter.ton.client.en.diag.28c0e3e4","Le bouton Saut (ou ↑) fait sauter ton client, en diagonale si le joystick est penché. Le vent dévie les sauts.","Jump (or ↑) makes your character jump, diagonally if the joystick is tilted. Wind affects jumps.","Sprung (oder ↑) lässt deine Figur springen, bei geneigtem Joystick diagonal. Wind beeinflusst Sprünge."],
  ["text.touche.changer.sur.le.bouton.canette.en.bas.a.dr.158b5868","Touche « Changer » sur le bouton canette en bas à droite (ou Tab) : la roue s’ouvre autour de ton client. Touche une canette pour lire son effet, touche-la encore pour la choisir. La Swaf est illimitée.","Tap Change on the bottom-right can button (or Tab) to open the wheel around your character. Tap a can to read its effect, tap again to select. Swaf is unlimited.","Tippe auf Wechseln an der Dosentaste unten rechts (oder Tab), um das Rad um deine Figur zu öffnen. Tippe eine Dose für ihre Wirkung, erneut zum Auswählen. Swaf ist unbegrenzt."],
@@ -2263,7 +2310,7 @@ const I18N_CATALOG=[
  ["text.ton.verre.actif.est.celui.qui.a.le.cercle.pointi.332bb0dd","Ton verre actif est celui qui a le cercle pointillé. Marche avec le joystick en bas à gauche (ou les flèches ← →).","Your active glass has the dotted circle. Walk with the bottom-left joystick (or ← →).","Dein aktives Glas hat den gepunkteten Kreis. Laufe mit dem Joystick unten links (oder ← →)."],
  ["text.le.bouton.saut.ou.fait.sauter.ton.verre.en.diago.e3924cf1","Le bouton Saut (ou ↑) fait sauter ton verre, en diagonale si le joystick est penché.","Jump (or ↑) makes your glass jump, diagonally if the joystick is tilted.","Sprung (oder ↑) lässt dein Glas springen, bei geneigtem Joystick diagonal."],
  ["text.touche.changer.sur.le.bouton.canette.en.bas.a.dr.d5b3eba6","Touche « Changer » sur le bouton canette en bas à droite : la roue des canettes s’ouvre autour de ton verre. Touche une canette pour lire son effet, touche-la encore pour la choisir. Pour l’instant, tu n’as que la Swaf, illimitée.","Tap Change on the bottom-right can button: the can wheel opens around your glass. Tap a can for its effect, tap again to select it. For now you only have unlimited Swaf.","Tippe auf Wechseln an der Dosentaste unten rechts: Das Dosenrad öffnet sich um dein Glas. Tippe eine Dose für die Wirkung, erneut zum Auswählen. Vorerst hast du nur unbegrenzt Swaf."],
- ["text.le.bouton.secouer.ou.f.secoue.la.canette.choisie.c5c26947","Le bouton « Secouer » (ou F) secoue la canette choisie, Swaf comprise : ton tour se termine et, au prochain tour de ton équipe, son rayon est doublé jusqu’à son prochain lancer. Impossible de la secouer à nouveau avant de l’avoir lancée. Touche « Suivant » pour continuer sans secouer.","Shake (or F) shakes the selected can, including Swaf: your turn ends and on your team's next turn its radius is doubled until thrown. You cannot shake it again before throwing it. Tap Next to continue without shaking.","Schütteln (oder F) schüttelt die gewählte Dose, auch Swaf: Deine Runde endet; ab der nächsten Runde deines Teams ist ihr Radius bis zum Wurf verdoppelt. Vor dem Wurf kannst du sie nicht erneut schütteln. Tippe auf Weiter, um ohne Schütteln fortzufahren."],
+ ["text.le.bouton.secouer.ou.f.secoue.la.canette.choisie.c5c26947", "« Secouer » (ou F) termine ton tour. Dès le tour suivant, dégâts +40 % (+20 % pour La Maudite), arrondis au supérieur. Rayon doublé sauf avec le C.C.U. Une seule secousse par lancer. Touche « Suivant » pour continuer sans secouer.", "Shake (or F) ends your turn. From the next turn, damage +40% (+20% for The Cursed One), rounded up. Double radius except with the C.C.U. One shake per throw. Tap Next to continue without shaking.", "Schütteln (oder F) beendet deinen Zug. Ab dem nächsten Zug +40 % Schaden (+20 % bei der Verfluchten), aufgerundet. Doppelter Radius ohne C.C.U. Einmal schütteln pro Wurf. Tippe auf Weiter, um ohne Schütteln fortzufahren."],
  ["text.glisse.ailleurs.sur.la.carte.pour.l.explorer.pin.d4e44101","Glisse ailleurs sur la carte pour l’explorer, pince ou écarte deux doigts pour zoomer. « Recentrer » ramène sur ton verre.","Drag elsewhere to explore the map, pinch or spread two fingers to zoom. Recenter returns to your glass.","Ziehe anderswo zum Erkunden der Karte, zwei Finger zusammen oder auseinander zum Zoomen. Zentrieren bringt dich zurück zum Glas."],
  ["text.chaque.biere.recue.en.coup.direct.sauf.la.placeb.d60c202a","Chaque bière reçue en coup direct (sauf la Placebo, sans alcool) et chaque passage au bar rendent ton verre plus ivre : sa visée vacille et ses tirs deviennent moins précis, jusqu’à la fin du combat. Désactivable dans « Options de partie ».","Every direct beer hit (except alcohol-free Placebo) and bar visit makes your glass drunker: aim wobbles and shots become less accurate until the end of battle. Can be disabled in Game options.","Jeder direkte Biertreffer (außer alkoholfreie Placebo) und Barbesuch macht dein Glas betrunkener: Das Zielen schwankt, Würfe werden bis Kampfende ungenauer. In den Spieloptionen abschaltbar."],
  ["text.les.equipes.jouent.a.tour.de.role.un.de.tes.verr.495bb339","Les équipes jouent à tour de rôle : un de tes verres, puis un adversaire, puis ton verre suivant, et ainsi de suite. Tout est détaillé dans « Commandes et règles ».","Teams take turns: one of your glasses, then an opponent, then your next glass, and so on. See Controls and rules for details.","Teams spielen abwechselnd: eines deiner Gläser, dann ein Gegner, dann dein nächstes Glas usw. Details unter Steuerung und Regeln."],
@@ -2293,7 +2340,7 @@ const I18N_CATALOG=[
  ["text.tonneau.sacre.690d126c","Tonneau sacré","Sacred keg","Heiliges Fass"],
  ["text.la.montee.des.eaux.est.indisponible.sans.eau.d489d973","La montée des eaux est indisponible sans eau.","Rising water is unavailable without water.","Ohne Wasser ist steigendes Wasser nicht verfügbar."],
  ["text.deja.secouee.lance.cette.biere.avant.de.la.secou.f81b0df6","Déjà secouée : lance cette bière avant de la secouer à nouveau.","Already shaken: throw this beer before shaking it again.","Bereits geschüttelt: Wirf dieses Bier vor erneutem Schütteln."],
- ["text.secouer.passe.le.tour.rayon.2.au.prochain.lancer.b682ef88","Secouer : passe le tour, rayon ×2 au prochain lancer","Shake: ends turn, ×2 radius on next throw","Schütteln: Runde beenden, Radius ×2 beim nächsten Wurf"],
+ ["text.secouer.passe.le.tour.rayon.2.au.prochain.lancer.b682ef88", "Secouer termine le tour. Dégâts +40 % (+20 % pour La Maudite). Rayon ×2 hors C.C.U.", "Shake ends the turn. Damage +40% (+20% for The Cursed One). Double radius without C.C.U.", "Schütteln beendet den Zug. Schaden +40 % (+20 % bei der Verfluchten). Doppelter Radius ohne C.C.U."],
  ["text.recommencer.le.chapitre.157da80e","Recommencer le chapitre","Restart chapter","Kapitel neu starten"],
  ["text.musique.de.la.campagne.imposee.par.le.recit.f1cf62ff","Musique de la campagne imposée par le récit","Campaign music follows the story","Kampagnenmusik folgt der Handlung"],
  ["text.la.brasserie.98fcf22b","La brasserie","The brewery","Die Brauerei"],
@@ -2960,7 +3007,7 @@ const I18N_CATALOG=[
  ["text.ccu.description", "Accessoire expérimental de La Turbine. Utilise la pression d'une bière secouée pour tirer droit.", "Experimental attachment built by the Turbine. Uses the pressure of a shaken drink to fire straight.", "Experimenteller Aufsatz der Turbine. Nutzt den Druck eines geschüttelten Getränks für einen geraden Schuss."],
  ["text.ccu.chameau", "Effet chevrotine : se divise en sept projectiles rectilignes en plein vol.", "Shotgun effect: splits into seven straight-flying projectiles mid-flight.", "Schrotflinteneffekt: teilt sich im Flug in sieben geradlinige Projektile."],
  ["text.ccu.turbine.seven", "SEPT CANETTES D'UN COUP ! ACH, C'EST BEAU LA TECHNOLOGIE !", "SEVEN CANS AT ONCE! ACH, TECHNOLOGY IS BEAUTIFUL!", "SIEBEN DOSEN AUF EINMAL! ACH, TECHNOLOGIE IST WUNDERSCHÖN!"],
- ["text.ccu.rules", "Réservé aux bières secouées (canettes et bouteilles), pas au fût. Le tir part droit, sans vent ni gravité jusqu'au premier impact, avec les dégâts et les effets de la bière mais sans le rayon doublé.", "Only for shaken drinks (cans and bottles), not the keg. The shot flies straight, with no wind or gravity until the first impact, with the drink's damage and effects but without the doubled radius.", "Nur für geschüttelte Getränke (Dosen und Flaschen), nicht für das Fass. Der Schuss fliegt gerade, ohne Wind und Schwerkraft bis zum ersten Aufprall, mit Schaden und Effekten des Getränks, aber ohne doppelten Radius."],
+ ["text.ccu.rules", "Canettes et bouteilles secouées uniquement. Le tir reste droit jusqu’au premier impact, sans vent ni gravité. Le C.C.U. conserve les effets de la bière et le bonus de dégâts. Le rayon reste normal.", "Shaken cans and bottles only. The shot flies straight until the first impact, unaffected by wind or gravity. The C.C.U. keeps the beer’s effects and damage bonus. The radius stays normal.", "Nur für geschüttelte Dosen und Flaschen. Der Schuss fliegt bis zum ersten Aufprall geradeaus, ohne Wind und Schwerkraft. Der C.C.U. behält die Biereffekte und den Schadensbonus bei. Der Radius bleibt normal."],
  ["text.ccu.key", "Raccourci clavier : V.", "Keyboard shortcut: V.", "Tastenkürzel: V."],
  ["text.douze.628ff37b","Douze ?!","Twelve?!","Zwölf?!"],
  ["text.trois.chacun.c.est.raisonnable.7069ded6","Trois chacun. C'est raisonnable.","Three each. Reasonable.","Drei pro Person. Vernünftig."],
@@ -4000,7 +4047,7 @@ const I18N_CATALOG=[
  ["text.bruitages.0097eddf","Bruitages","Sound effects","Geräusche"],
  ["text.bruitages.activer.ou.couper.611c7d5b","Bruitages : activer ou couper","Toggle sound effects","Geräusche ein- oder ausschalten"],
  ["text.joystick.de.deplacement.55e1ba49","Joystick de déplacement","Movement joystick","Bewegungsjoystick"],
- ["text.secouer.la.canette.passe.le.tour.2.au.prochain.767bfb7e","Secouer la canette (passe le tour, ×2 au prochain)","Shake the can (skip turn, ×2 next throw)","Dose schütteln (Zug aussetzen, ×2 beim nächsten Wurf)"],
+ ["text.secouer.la.canette.passe.le.tour.2.au.prochain.767bfb7e", "Secouer la canette et terminer le tour", "Shake the can and end your turn", "Dose schütteln und Zug beenden"],
  ["text.canette.en.main.changer.de.canette.d86f0c9b","Canette en main : changer de canette","Current can: change can","Aktuelle Dose: Dose wechseln"],
  ["text.grappin.decapsuleur.2ba0b8aa","Grappin (décapsuleur)","Grapple (bottle opener)","Greifhaken (Flaschenöffner)"],
  ["text.roue.des.canettes.dc2c6e3e","Roue des canettes","Can wheel","Dosenrad"],
@@ -4057,13 +4104,13 @@ const I18N_CATALOG=[
  ["text.touche.deja.utilisee.pour.arg0.choisis.en.une.au.ff2bdefc","Touche déjà utilisée pour « {0} ». Choisis-en une autre.","Key already used for “{0}”. Choose another.","Taste bereits für „{0}“ belegt. Wähle eine andere."],
  ["text.saut.espace.b553fbdb","Saut (Espace)","Jump (Space)","Sprung (Leertaste)"],
  ["text.secouer.s.de81f520","Secouer (S)","Shake (S)","Schütteln (S)"],
- ["text.le.bouton.secouer.ou.arg4.secoue.la.canette.choi.bdf38bcb","Le bouton « Secouer » (ou {4}) secoue la canette choisie, Swaf comprise : ton tour se termine et, au prochain tour de ton équipe, son rayon est doublé jusqu’à son prochain lancer. Impossible de la secouer à nouveau avant de l’avoir lancée.","The Shake button (or {4}) shakes the selected can, including Swaf: your turn ends and its radius is doubled from your team’s next turn until thrown. You cannot shake it again before throwing it.","Die Schütteltaste (oder {4}) schüttelt die gewählte Dose, auch Swaf: Dein Zug endet, ab dem nächsten Teamzug ist ihr Radius bis zum Wurf verdoppelt. Vor dem Wurf kannst du sie nicht erneut schütteln."],
+ ["text.le.bouton.secouer.ou.arg4.secoue.la.canette.choi.bdf38bcb", "« Secouer » (ou {4}) termine ton tour. Dès le tour suivant, dégâts +40 % (+20 % pour La Maudite), arrondis au supérieur. Rayon doublé sauf avec le C.C.U. Une seule secousse par lancer.", "Shake (or {4}) ends your turn. From the next turn, damage +40% (+20% for The Cursed One), rounded up. Double radius except with the C.C.U. One shake per throw.", "Schütteln (oder {4}) beendet deinen Zug. Ab dem nächsten Zug +40 % Schaden (+20 % bei der Verfluchten), aufgerundet. Doppelter Radius ohne C.C.U. Einmal schütteln pro Wurf."],
  ["text.ton.client.actif.est.celui.qui.a.le.cercle.point.f7f11674","Ton client actif est celui qui a le cercle pointillé. Marche {0}.","Your active character has the dotted circle. Move {0}.","Deine aktive Figur hat einen gepunkteten Kreis. Bewege sie {0}."],
  ["text.le.bouton.saut.ou.arg1.fait.sauter.ton.client.en.d438bc01","Le bouton Saut (ou {1}) fait sauter ton client, en diagonale {2}. Le vent dévie les sauts.","The Jump button (or {1}) makes your character jump, diagonally while moving. Wind affects jumps.","Die Sprungtaste (oder {1}) lässt deine Figur springen, bei Bewegung diagonal. Wind beeinflusst Sprünge."],
  ["text.touche.changer.sur.le.bouton.canette.en.bas.a.dr.59b1bfa5","Touche « Changer » sur le bouton canette en bas à droite (ou {3}) : la roue s’ouvre autour de ton client. Touche une canette pour lire son effet, touche-la encore pour la choisir. La Swaf est illimitée.","Tap Change on the can button at bottom right (or {3}): the wheel opens around your character. Tap a can to read its effect, tap again to select it. Swaf is unlimited.","Tippe unten rechts auf den Dosenwechsel (oder {3}): Das Dosenrad öffnet sich um deine Figur. Tippe auf eine Dose, um ihre Wirkung zu lesen, erneut zum Auswählen. Swaf ist unbegrenzt."],
  ["text.ton.verre.actif.est.celui.qui.a.le.cercle.pointi.3929b021","Ton verre actif est celui qui a le cercle pointillé. Marche {0}.","Your active glass is the one with the dotted circle. Move {0}.","Dein aktives Glas ist das mit dem gepunkteten Kreis. Bewege es {0}."],
  ["text.le.bouton.saut.ou.arg1.fait.sauter.ton.verre.en.99355130","Le bouton Saut (ou {1}) fait sauter ton verre, en diagonale {2}.","The Jump button (or {1}) makes your glass jump, diagonally while moving.","Die Sprungtaste (oder {1}) lässt dein Glas springen, bei Bewegung diagonal."],
- ["text.le.bouton.secouer.ou.arg4.secoue.la.canette.choi.7ef87be6","Le bouton « Secouer » (ou {4}) secoue la canette choisie, Swaf comprise : ton tour se termine et, au prochain tour de ton équipe, son rayon est doublé jusqu’à son prochain lancer. Impossible de la secouer à nouveau avant de l’avoir lancée. Touche « Suivant » pour continuer sans secouer.","Shake (or {4}) shakes the selected can, including Swaf: your turn ends and on your team’s next turn its radius is doubled until thrown. You cannot shake it again before throwing it. Tap Next to continue without shaking.","Schütteln (oder {4}) schüttelt die gewählte Dose, auch Swaf: Dein Zug endet; ab dem nächsten Zug deines Teams ist der Radius bis zum Wurf verdoppelt. Vor dem Wurf kannst du sie nicht erneut schütteln. Tippe auf Weiter, um ohne Schütteln fortzufahren."],
+ ["text.le.bouton.secouer.ou.arg4.secoue.la.canette.choi.7ef87be6", "« Secouer » (ou {4}) termine ton tour. Dès le tour suivant, dégâts +40 % (+20 % pour La Maudite), arrondis au supérieur. Rayon doublé sauf avec le C.C.U. Une seule secousse par lancer. Touche « Suivant » pour continuer sans secouer.", "Shake (or {4}) ends your turn. From the next turn, damage +40% (+20% for The Cursed One), rounded up. Double radius except with the C.C.U. One shake per throw. Tap Next to continue without shaking.", "Schütteln (oder {4}) beendet deinen Zug. Ab dem nächsten Zug +40 % Schaden (+20 % bei der Verfluchten), aufgerundet. Doppelter Radius ohne C.C.U. Einmal schütteln pro Wurf. Tippe auf Weiter, um ohne Schütteln fortzufahren."],
  ["text.avec.le.joystick.en.bas.a.gauche.ou.les.touches.f4788f91","avec le joystick en bas à gauche (ou les touches {0} / {1})","with the bottom-left joystick (or the keys {0} / {1})","mit dem Joystick unten links (oder den Tasten {0} / {1})"],
  ["text.avec.le.joystick.en.bas.a.droite.ou.les.touches.93900fb8","avec le joystick en bas à droite (ou les touches {0} / {1})","with the bottom-right joystick (or the keys {0} / {1})","mit dem Joystick unten rechts (oder den Tasten {0} / {1})"],
  ["text.en.touchant.le.quart.inferieur.gauche.de.l.ecran.ba26547d","en touchant le quart inférieur gauche de l’écran : un joystick apparaît sous ton doigt (ou les touches {0} / {1})","by touching the bottom-left quarter of the screen: a joystick appears under your finger (or the keys {0} / {1})","durch Tippen ins untere linke Bildschirmviertel: Ein Joystick erscheint unter deinem Finger (oder mit den Tasten {0} / {1})"],
@@ -4077,7 +4124,7 @@ const I18N_CATALOG=[
  ["text.arg0.le.dr.360c34b9","{0} · le Dr.","{0} · the Dr.","{0} · der Dr."],
  ["text.arg0.client.arg1.259eb270","{0} · client {1}","{0} · character {1}","{0} · Figur {1}"],
  ["text.canette.en.main.arg0.arg1.changer.de.canette.a5d8c2e2","Canette en main : {0} {1}. Changer de canette","Current can: {0} {1}. Change can","Aktuelle Dose: {0} {1}. Dose wechseln"],
- ["text.canette.en.main.arg0.arg1.secouee.2.changer.de.c.4caaa0f9","Canette en main : {0} {1}, secouée ×2. Changer de canette","Current can: {0} {1}, shaken ×2. Change can","Aktuelle Dose: {0} {1}, geschüttelt ×2. Dose wechseln"],
+ ["text.canette.en.main.arg0.arg1.secouee.2.changer.de.c.4caaa0f9", "En main · {0} {1} · Secouée · {2}. Changer de canette", "In hand · {0} {1} · Shaken · {2}. Change can", "In der Hand · {0} {1} · Geschüttelt · {2}. Dose wechseln"],
  ["text.grappin.decapsuleur.arg0.restant.7834e9d9","Grappin (décapsuleur) : {0} restant","Grapple (bottle opener): {0} remaining","Greifhaken (Flaschenöffner): {0} übrig"],
  ["text.grappin.decapsuleur.arg0.restants.44366a51","Grappin (décapsuleur) : {0} restants","Grapple (bottle opener): {0} remaining","Greifhaken (Flaschenöffner): {0} übrig"],
  ["text.grappin.decapsuleur.arg0.restant.appuyer.pour.an.a0c93422","Grappin (décapsuleur) : {0} restant — appuyer pour annuler","Grapple (bottle opener): {0} remaining — press to cancel","Greifhaken (Flaschenöffner): {0} übrig — zum Abbrechen drücken"],
@@ -4662,17 +4709,19 @@ function uniqueTeamColors(teams){
 
 const TYPE_LABEL={human:'Humain',mout:'IA Moût',noob:'IA Noob',bon:'IA Bon vivant',geek:'IA Beer Geek',off:'Absente'};
 const TYPES=['human','noob','bon','geek','off'];
+// V34.44 : blastR sépare le rayon de destruction du rayon de l’effet spécial.
+const SWAF_RADIUS=16, CAN_RADIUS=24;
 const WEAPONS=[
- {k:'bouteille',name:'Swaf',col:C.bouteille,dtxt:'4, +1 par éclat de verre',eff:'Infinie. Rebondit, puis éclate en éclats de verre au contact d’un client, ou à la fin de sa course.',r:16,dmg:4,bottle:true,shards:8},
+ {k:'bouteille',name:'Swaf',col:C.bouteille,dtxt:'4, +1 par éclat de verre',eff:'Infinie. Rebondit, puis éclate en éclats de verre au contact d’un client, ou à la fin de sa course.',r:SWAF_RADIUS,dmg:4,bottle:true,shards:8},
  {k:'placebo',name:'Placebo',col:C.violet,dtxt:'10, mais −3 PV au lanceur',eff:'Très grosse explosion, souffle faible.',r:52,dmg:10,self:3,kb:.32},
- {k:'houleuse',name:'Houleuse',col:C.bleu,dtxt:'5',eff:'Explosion en vague ; laisse une bulle qui explose quand une canette la traverse.',r:35,dmg:5,zone:true},
- {k:'delorean',name:'DeLorean',col:C.rose,dtxt:'4',eff:'Petite explosion, puis le lanceur revient où il était en début de tour.',r:21,dmg:4,warp:true},
- {k:'tempete',name:'Tempête',col:C.jaune,dtxt:'8',eff:'La foudre rend les clients touchés imprécis pendant 2 tours.',r:32,dmg:8,status:'imprecis'},
- {k:'tenebreuse',name:'Ténébreuse',col:C.rouge,dtxt:'6',eff:'Laisse une flaque noire collante qui ralentit.',r:48,dmg:6,goo:true},
- {k:'ipanema',name:'Ipanema',col:C.orange,dtxt:'6',eff:'Coup de soleil : les clients touchés marchent deux fois moins loin (3 tours).',r:26,dmg:6,status:'lent'},
- {k:'pepite',name:'Pépite',col:C.vert,dtxt:'5',eff:'Nuage toxique : −5 PV par tour à l’équipe touchée, jusqu’à la mort.',r:22,dmg:5,status:'poison'},
- {k:'chameau',name:'Chameau',col:C.camel,dtxt:'7 par mini-canette',eff:'Se divise en 7 mini-canettes en haut de sa course.',r:14,dmg:7},
- {k:'craft',name:'Sans étiquette',col:C.craft,dtxt:'4 aux clients soufflés',eff:'Téléporte le lanceur à l’impact et souffle les clients autour.',r:36,dmg:4,tele:true},
+ {k:'houleuse',name:'Houleuse',col:C.bleu,dtxt:'5',eff:'Explosion en vague ; laisse une bulle qui explose quand une canette la traverse.',r:36,dmg:5,zone:true},
+ {k:'delorean',name:'DeLorean',col:C.rose,dtxt:'4',eff:'Petite explosion, puis le lanceur revient où il était en début de tour.',r:30,dmg:4,warp:true},
+ {k:'tempete',name:'Tempête',col:C.jaune,dtxt:'8',eff:'La foudre rend les clients touchés imprécis pendant 2 tours.',r:42,dmg:8,status:'imprecis'},
+ {k:'tenebreuse',name:'Ténébreuse',col:C.rouge,dtxt:'6',eff:'La flaque noire te ralentit. Ses piques te blessent quand tu avances.',r:48,blastR:CAN_RADIUS,dmg:6,goo:true},
+ {k:'ipanema',name:'Ipanema',col:C.orange,dtxt:'6',eff:'Coup de soleil : les clients touchés marchent deux fois moins loin (3 tours).',r:26,blastR:CAN_RADIUS,dmg:6,status:'lent'},
+ {k:'pepite',name:'Pépite',col:C.vert,dtxt:'5',eff:'Nuage toxique : −5 PV par tour à l’équipe touchée, jusqu’à la mort.',r:22,blastR:CAN_RADIUS,dmg:5,status:'poison'},
+ {k:'chameau',name:'Chameau',col:C.camel,dtxt:'7 par mini-canette',eff:'Se divise en 7 mini-canettes en haut de sa course.',r:CAN_RADIUS,dmg:7},
+ {k:'craft',name:'Sans étiquette',col:C.craft,dtxt:'4 aux clients soufflés',eff:'Téléporte le lanceur à l’impact et souffle les clients autour.',r:60,blastR:CAN_RADIUS,dmg:4,tele:true},
  {k:'pichenette',name:'Pichenette',col:'#f3d9c2',dtxt:'0',eff:'Corps à corps : repousse le client juste devant. Un tour de recharge après chaque utilisation.',r:0,dmg:0,melee:true},
  {k:'decap',name:'Décapsuleur',col:'#c8ccd0',dtxt:'0',eff:'Bouton Grappin : on le lance pour se hisser au point touché. Deux fois par tour, ne termine pas le tour.',r:0,dmg:0,grapple:true,util:true},
  {k:'sousbock',name:'Sous-bock',col:'#f2e8c0',dtxt:'0',eff:'Planeur à équiper : la prochaine chute se fait en douceur, sans dégâts.',r:0,dmg:0,equip:true,util:true},
@@ -4681,7 +4730,7 @@ const WEAPONS=[
 ];
 WEAPONS.forEach(w=>{w.desc='Dégâts '+w.dtxt+'. '+w.eff;});
 const WK=Object.fromEntries(WEAPONS.map(w=>[w.k,w]));
-const MINI={k:'mini',name:'mini',col:C.camel,r:14,dmg:7,kb:.45};
+const MINI={k:'mini',name:'mini',col:C.camel,r:16,dmg:7,kb:.45};
 const SHARD={k:'eclat',name:'éclat',col:C.bouteille,r:0,dmg:1,shard:true};
 const GIFT_POOL=['placebo','houleuse','delorean','tempete','tenebreuse','ipanema','pepite','chameau','craft','sousbock'];
 const STATUS_COL={imprecis:C.jaune,lent:C.orange,poison:C.vert,ivre:'#E8A93A'};
@@ -5191,7 +5240,7 @@ const CHW=17;function charW(c){if(!c)return CHW;if(c.cw)return c.cw;const s=c.sp
 // appui des pieds : il faut au moins 10 % de la largeur du personnage posés sur le sol, sous ses pieds (bas du sprite, 20 % de sa largeur de part et d'autre du centre)
 function feetC(x,y,c){x=Math.round(x);const w=charW(c),fw=Math.max(3,Math.round(w*.2)),need=Math.max(2,Math.ceil(w*.1));let n=0;for(let dx=-fw;dx<=fw;dx++)if(cfoot(x+dx,y,c)&&++n>=need)return true;return false;}
 function onPlatC(c){if(!T.plat)return false;const x=Math.round(c.x),y=Math.round(c.y)+1;for(const dx of[0,-3,3])if(platAt(x+dx,y)&&cfoot(x+dx,y,c))return true;return false;}
-function wantDown(){return !!input.down||joy.y>.55;}
+function wantDown(){return padState.down||!!input.down||joy.y>.55;}
 function dropDown(c){c.dropT=.3;c.air=true;c.vy=40;c.vx=0;c.y+=1;}
 // dans un bâtiment : en maintenant bas, on passe à travers un plancher mince pour tomber à l'étage du dessous
 function inHouse(x){if(T.castle&&x>=T.castle.x0&&x<=T.castle.x1)return true;return(T.houses||[]).some(([a,b])=>x>=a&&x<=b);}
@@ -6185,7 +6234,7 @@ function hordeWave(first){const h=G.teams.find(t=>t.horde);if(!h)return;
   if(!first&&!sh){for(const c of pl){const add=Math.min(10,mhp(c)-c.hp);if(add>0){c.hp+=add;addText(c.x,c.y-34,'+'+add,'#7fdc6a');}}
     const ks=WEAPONS.filter(x=>!x.bottle&&!x.melee&&!x.util&&!x.fut&&!x.equip&&x.k!=='noire');
     for(const t of G.teams)if(!t.horde&&!t.dummy)for(let q=0;q<3;q++){const k=pickR(ks).k;t.ammo[k]=(t.ammo[k]||0)+1;}}
-  h.type=sh?Story.foeType(G.story.n,sh.foes.type):w<=2?'noob':w<=4?'bon':'geek';h.ammo=hordeAmmo();h.weapon='bouteille';h.shake=null;h.shakes={};
+  h.type=sh?Story.foeType(G.story.n,sh.foes.type):w<=2?'noob':w<=4?'bon':'geek';h.ammo=hordeAmmo();h.crateAmmo={};h.weapon='bouteille';h.shake=null;h.shakes={};
   const hp=sh?Math.round(sh.foes.hp*Story.hpK()):Math.round(clamp(MAXHP*(.45+.05*w),10,MAXHP*1.2)),[L,R]=landRange(),zone=120+n*8,ok=x=>{for(const[a,b]of T.houses)if(x>=a-6&&x<=b+6)return false;const y=topY(x);return y>40&&y<WATER-30;};
   const cand=[];for(let x=Math.ceil(L+6);x<L+zone;x+=3)if(ok(x))cand.push({x,y:topY(x)-1,s:-1});for(let x=Math.floor(R-6);x>R-zone;x-=3)if(ok(x))cand.push({x,y:topY(x)-1,s:1});
   if(!cand.length)return;let side=Math.random()<.5?-1:1;
@@ -6259,7 +6308,13 @@ const wName=w=>w.bottle&&crafty()?'Crafty':w.name,/* V34.8 : « Crafty » dans l
 /* V34.11 : icône de la roue (objet) et pastille à la couleur de la canette */
 const wheelIcon=w=>SPR.wheel[w.k]||wIcon(w),wheelTint={},wheelDot=w=>{if(!OBJ_SPR[w.k])return'';if(w.k==='craft')return';--wc:#a8927f;--wb:'+C.craft;if(!wheelTint[w.k]){const[r,g,b]=hexRgb(w.col);wheelTint[w.k]='rgb('+Math.round(r*.28+255*.72)+','+Math.round(g*.28+248*.72)+','+Math.round(b*.28+238*.72)+')';}return';--wc:'+w.col+';--wb:'+wheelTint[w.k];};
 /* V34.5 : pendant la livraison de Crafty, la roue et la liste des canettes décrivent le Cidre (5 dégâts, flaque collante), pas la Swaf */
-const CIDRE_TXT={dtxt:'5, +1 par éclat de verre',eff:'Infinie. Rebondit, puis éclate en éclats de verre au contact d’un client, ou à la fin de sa course. Laisse une flaque collante qui ralentit.'},wDtxt=w=>w.bottle&&crafty()?CIDRE_TXT.dtxt:w.dtxt,wEff=w=>w.bottle&&crafty()?CIDRE_TXT.eff:w.eff;
+const CIDRE_TXT={dtxt:'5, +1 par éclat de verre',eff:'Infinie. Rebondit, puis éclate en éclats de verre au contact d’un client, ou à la fin de sa course. Laisse une flaque collante qui ralentit.'},wEff=(w,sk=false)=>sk&&w.status==='poison'?I18N.msg('shake.pepite',beerDamage(w,true)):w.bottle&&crafty()?CIDRE_TXT.eff:w.eff;
+const shakeLabel=w=>I18N.msg(G.ccuOn===w.k?'shake.ccu':'shake.bonus',w.apoc?20:40);
+function wDtxt(w,sk){
+ if(!sk)return w.bottle&&crafty()?CIDRE_TXT.dtxt:w.dtxt;
+ const d=beerDamage(w,true);
+ return w.bottle||w.self||w.k==='chameau'||w.tele||w.fut?I18N.msg('shake.'+w.k,d,beerDamage(SHARD,true)):String(d);
+}
 function rouletteKeys(){return Object.keys(RL_EV).filter(k=>!dryQuick()||k!=='mousse');}
 function pickEvent(){const ks=rouletteKeys().filter(k=>k!==G.rlLast);return ks[Math.floor(Math.random()*ks.length)];}
 function rouletteNewRound(){if(!G.cfg||!G.cfg.roulette||G.demo||G.replay||G.mode==='entrainement')return;G.ev=G.ev||{};for(const k in G.ev)if(G.ev[k]>0)G.ev[k]--;G.rlPend=rouletteKeys().includes(G.rlForce)?G.rlForce:pickEvent();G.rlForce=null;}
@@ -6570,7 +6625,11 @@ function updateResolve(dt){
   }
   endTurn();
 }
-// Secouer : passe le tour, la canette aura un rayon doublé au prochain tour de l'équipe
+// V34.45 : le bonus reste acquis même après un rebond au C.C.U.
+function beerDamage(w,shaken,base=w.bottle&&crafty()?5:w.dmg){
+  return shaken?Math.ceil(base*(w.apoc?12:14)/10):base;
+}
+const zoneDamage=z=>z.dmg??WK.houleuse.dmg;
 function shakeSlots(t){if(!t.shakes){t.shakes={};if(t.shake&&WK[t.shake.k])t.shakes[t.shake.k]=t.shake.pending?'pending':'live';t.shake=null;}return t.shakes;}
 function shakeLive(t,k){return shakeSlots(t)[k]==='live';}
 function shakeReady(t,w){return !!w&&!w.melee&&!w.util&&!w.equip&&!w.grapple&&weaponReady(t,w.k)&&!shakeSlots(t)[w.k];}
@@ -6586,8 +6645,111 @@ function updShake(dt){
 }
 
 // ================== PERSONNAGES ==================
+// La flaque suit le sol à partir du cratère, y compris au bord d'une marche.
+// T.goo : 1 = cidre ; à partir de 2 = piques et équipe à créditer.
+const TAR_STEP=22,TAR_RADIUS=66;
+function tarUnder(c){
+ if(!G.tarBands?.length)return 0;
+ const x=Math.round(c.x),y=Math.round(c.y);
+ for(const u of [0,-1,1,-2,2,-3,3])for(let j=1;j<=3;j++){
+  const k=(y+j)*WW+x+u;if(T.goo[k]>1&&T.mask[k])return T.goo[k];
+ }
+ return 0;
+}
+function tarStep(c){
+ const mark=!c.air&&tarUnder(c);
+ if(!mark){c.tarTravel=0;return}
+ if(c.dead||c.hp<=0||trainSafe(c))return;
+ c.tarTravel=(c.tarTravel||0)+1;
+ if(c.tarTravel<TAR_STEP)return;
+ c.tarTravel-=TAR_STEP;
+ const src=G.teams.find(t=>t.id===mark-2),prev=G.src,hp=c.hp;
+ G.src=null;
+ try{
+  hurt(c,6,'#ff7461');
+  const loss=hp-c.hp,S=src&&G.stats?.[src.id];
+  if(S&&loss>0){if(foe(src,c.team)){S.dmg+=loss;combatTrophyDamage()}else S.friendly+=loss}
+  if(loss>0){
+   SFX.hurt();for(let j=0;j<6;j++)part(c.x+rand(-4,4),c.y-3,rand(-28,28),rand(-62,-24),.32,j%2?'#db5442':'#291c2c',{g:180});
+   if(c.hp<=0){G.src=src||null;killChar(c);stopSlide(c)}
+  }
+ }finally{G.src=prev}
+}
+function pourTar(cx,cy,m,team){
+ const x0=Math.round(cx),first=Math.max(1,Math.round(cy)),rad=TAR_RADIUS*m;
+ const limit=Math.min(WH-1,Math.ceil(WATER)-1);
+ const surface=(x,y,high)=>{
+  if(x<1||x>=WW-1)return -1;
+  let z=y;
+  if(solid(x,z)){while(z>1&&solid(x,z-1)&&y-z<high)z--;if(solid(x,z-1))return -1}
+  else while(z<limit&&!solid(x,z))z++;
+  return z<limit&&solid(x,z)?z:-1;
+ };
+ const points=[],center=surface(x0,first,12);
+ if(center>=0)points.push({x:x0,y:center,at:0,drop:Math.max(0,center-first)});
+ for(const side of [-1,1]){
+  let y=center<0?first:center,fall=0;
+  for(let i=1;i<=rad;i++){
+   const x=x0+side*i;if(x<1||x>=WW-1)break;
+   let next=surface(x,y,Math.max(5,Math.ceil(14*m)));
+   // Retrouver la lèvre abrupte d'un cratère circulaire.
+   if(next<0&&i<=24*m+2&&solid(x,y))next=surface(x,y,Math.ceil(28*m));
+   if(next<0){if(solid(x,y))break;continue}
+   const drop=Math.max(0,next-y);fall+=Math.min(drop,45);y=next;
+   points.push({x,y,at:i/155+fall/330,drop});
+  }
+ }
+ if(!points.length)return;
+ points.sort((a,b)=>a.at-b.at);
+ const bands=G.tarBands||(G.tarBands=[]);
+ if(bands.length>=5){
+  const occupied=new Set();
+  for(let i=bands.length-1;i>=0;i--){
+   const b=bands[i];if(b.count<b.points.length)continue;
+   b.points=b.points.filter(p=>{
+    const k=p.y*WW+p.x;
+    if(!T.mask[k]||T.goo[k]!==b.mark||occupied.has(k))return false;
+    occupied.add(k);return true;
+   });
+   b.count=b.points.length;if(!b.count)bands.splice(i,1);
+  }
+ }
+ bands.push({start:G.time,mark:2+(team?.id??0),points,count:0});
+ advanceTar();
+}
+function advanceTar(){
+ if(!G.tarBands)return;
+ for(const b of G.tarBands){
+  while(b.count<b.points.length&&b.points[b.count].at<=G.time-b.start){
+   const {x,y}=b.points[b.count++],k=y*WW+x;
+   if(T.mask[k]&&!T.mask[k-WW])T.goo[k]=b.mark;
+  }
+ }
+}
+function drawTar(X,Y,w,h){
+ if(!G.tarBands?.length)return;
+ const s=ctx;
+ for(const b of G.tarBands){
+  for(let i=0;i<b.count;i++){
+   const p=b.points[i],k=p.y*WW+p.x,px=p.x-X,py=p.y-Y;
+   if(px< -5||px>w+5||py< -2||py>h+12||!T.mask[k]||T.goo[k]!==b.mark)continue;
+   const age=G.time-b.start-p.at;
+   s.fillStyle='#100c15';s.fillRect(px,py-2,1,5);
+   if(p.drop>2&&p.drop<=9)s.fillRect(px,py-p.drop,1,p.drop);
+   if(age<.42&&p.drop>2){const d=Math.round(p.drop*(1-age/.42));s.fillRect(px,py-d,1,d);}
+   s.fillStyle='#675060';if((p.x+2)%7<4)s.fillRect(px,py-2,1,1);
+   if(p.x%9!==0)continue;
+   const n=Math.round(Math.min(1,age*6)*(p.x%2?8:7));if(n<2)continue;
+   const top=py-1-n;
+   s.fillStyle='#130d13';s.fillRect(px-3,py-4,7,3);s.fillRect(px-2,top+2,5,n-1);s.fillRect(px-1,top,3,n);
+   s.fillStyle='#9b5361';s.fillRect(px-1,top+2,2,n-2);
+   s.fillStyle='#ff5740';s.fillRect(px,top+1,1,4);s.fillRect(px-1,top+2,1,3);
+   s.fillStyle='#ffedce';s.fillRect(px,top,1,2);s.fillRect(px-1,top+2,1,1);
+  }
+ }
+}
 function onGoo(c){for(let dx=-4;dx<=4;dx++)for(let dy=1;dy<=3;dy++){const x=Math.floor(c.x)+dx,y=Math.floor(c.y)+dy;if(x>=0&&x<WW&&y>=0&&y<WH&&T.goo[y*WW+x])return true;}return false;}
-function moveX(){if(input.left&&!input.right)return -1;if(input.right&&!input.left)return 1;return Math.abs(joy.x)>.22?joy.x:0;}
+function moveX(){if(input.left&&!input.right)return -1;if(input.right&&!input.left)return 1;if(padState.x)return padState.x;return Math.abs(joy.x)>.22?joy.x:0;}
 const dsnd=(c,fn)=>c&&c.general?SFX.deep(fn):fn();
 function walk(c,mx,dt){
   if(c.air)return;if(wantDown()&&onPlatC(c)){dropDown(c);return;}const dir=Math.sign(mx);c.facing=dir;requestCameraFollow(c);
@@ -6595,13 +6757,13 @@ function walk(c,mx,dt){
   c.walking=true;G.pickable=false;if(G.tf&&Math.abs(c.x-G.turnStart.x)>12)G.tf.walk=true;{const p0=c.walkPh||0;c.walkPh=p0+dt*9;const s0=Math.floor(p0/Math.PI),s1=Math.floor(c.walkPh/Math.PI);if(s1!==s0&&!c.air)dsnd(c,()=>SFX.step(s1&1));}c.swayK=Math.min(1,(c.swayK||0)+dt*8);
   let dir2=dir;const dr=c.st.ivre||0;
   if(dr){c.zig=(c.zig||0)-dt;if(c.zig<=0&&Math.random()<dt*(.35+.25*dr))c.zig=.14+.05*dr;if(c.zig>0)dir2=-dir;}
-  const sp=WALK*(c.team.horde?1.5:1)*clamp(.35+Math.abs(mx)*.8,0,1)*(c.st.lent>0?.4:1)*(onGoo(c)?.2:1)*G.walkMul*(dr?.7+.3*Math.abs(Math.sin(G.time*4+c.id)):1);
+  const sp=WALK*(c.team.horde?1.5:1)*clamp(.35+Math.abs(mx)*.8,0,1)*(c.st.lent>0?.4:1)*(tarUnder(c)?.5:onGoo(c)?.2:1)*G.walkMul*(dr?.7+.3*Math.abs(Math.sin(G.time*4+c.id)):1);
   c.walkAcc+=sp*dt;
   while(c.walkAcc>=1&&G.walkLeft>0){c.walkAcc-=1;
     if(c.team.type!=='human'&&!(G.ai&&G.ai.drop&&c===G.active)&&!(c===G.active&&G.ai?aiStep(c,dir2):safeWalkStep(c,dir2))){c.walkAcc=0;stopSlide(c);break;}
     if(!stepPixel(c,dir2)){c.walkAcc=0;stopSlide(c);break;}
     if(G.slip>0&&!c.air){c.sv=dir2*sp;c.slideLeft=15;c.slideAcc=0;}else stopSlide(c);
-    G.walkLeft--;if(c.air)break;}
+    G.walkLeft--;tarStep(c);if(c.dead||c.air)break;}
 }
 // Automne : inertie bornée, jamais d'accélération spontanée par la pente.
 function stopSlide(c){c.sv=0;c.slideAcc=0;c.slideLeft=0;}
@@ -6616,7 +6778,7 @@ function slideChar(c,dt){
   if(!c.sv||!(c.slideLeft>0)){stopSlide(c);return;}
   c.sv*=Math.exp(-(2.5+4*(1-G.slip))*dt);
   c.slideAcc=(c.slideAcc||0)+Math.abs(c.sv)*dt;
-  while(c.slideAcc>=1&&c.slideLeft>0){const p=safeWalkStep(c,Math.sign(c.sv));if(!p){stopSlide(c);return;}c.x=p.x;c.y=p.y;c.slideAcc--;c.slideLeft--;}
+  while(c.slideAcc>=1&&c.slideLeft>0){const p=safeWalkStep(c,Math.sign(c.sv));if(!p){stopSlide(c);return;}c.x=p.x;c.y=p.y;c.slideAcc--;c.slideLeft--;tarStep(c);if(c.dead)return;}
   if(Math.abs(c.sv)<1.5||c.slideLeft<=0)stopSlide(c);
 }
 function stepPixel(c,dir){
@@ -6653,7 +6815,7 @@ function jump(c,jx){
   if(!c||c.air||c.dead||G.rope||G.mode==='entrainement')return;requestCameraFollow(c);G.pickable=false;
   if(G.walkLeft<=0){if(!G.tiredShown){G.tiredShown=true;addText(c.x,c.y-34,'PLUS DE MARCHE',C.craft);dsnd(c,SFX.tired);}return;}
   G.walkLeft=Math.max(0,G.walkLeft-JUMPCOST);if(G.tf&&c===G.active)G.tf.jump=true;
-  const f=(c.st.lent>0?.6:1)*(onGoo(c)?.45:1);jx=clamp(jx||0,-1,1);
+  const f=(c.st.lent>0?.6:1)*(tarUnder(c)?.5:onGoo(c)?.45:1);jx=clamp(jx||0,-1,1);
   if(c.st.ivre)jx=clamp(jx+rand(-.12,.12)*c.st.ivre,-1,1);
   if(jx)c.facing=Math.sign(jx);
   {const pj=perkJump(c);c.vy=-JUMP_V*f*pj;c.vx=jx*81*f*pj;}c.air=true;c.jumping=true;c.y-=1;dsnd(c,SFX.jump);
@@ -6815,9 +6977,9 @@ function updGifts(dt){
       if(v.vy>0&&solid(v.x,ny+1)){v.y=Math.floor(ny);let q=0;while(solid(v.x,v.y)&&q<12){v.y--;q++;}v.air=false;v.para=false;v.vx=0;v.vy=0;}else v.y=ny;
       if(v.y>WATER||v.x<-30||v.x>WW+30){splashFx(v.x,WATER,.3);G.gifts.splice(i,1);continue;}}
     else if(!solid(v.x,v.y+1)){v.air=true;v.vy=0;}
-    for(const c of G.chars){if(c.dead||(c.team.horde&&!(G.story&&G.story.ch.zepGifts))||c.target||Math.abs(c.x-v.x)>10||v.y<c.y-22||v.y>c.y+10)continue;
-      if(c.team.horde){addText(c.x,c.y-34,'CAISSE VOLÉE !','#e74536');SFX.pickup();for(let q=0;q<10;q++)part(c.x,c.y-MID,rand(-50,50),rand(-80,-20),.5,pickR(['#d8c9ac','#e74536']),{g:180});G.gifts.splice(i,1);break;}
-      const w=WK[v.k];c.team.ammo[w.k]=(c.team.ammo[w.k]||0)+1;addText(c.x,c.y-34,'+1 '+w.name,w.col);SFX.pickup();light(c.x,c.y-MID,30,w.col,.6,.8);
+    for(const c of G.chars){if(c.dead||(c.team.horde&&!G.story)||c.target||Math.abs(c.x-v.x)>10||v.y<c.y-22||v.y>c.y+10)continue;
+
+      const w=WK[v.k];aiPickup(c.team,w.k);c.team.ammo[w.k]=(c.team.ammo[w.k]||0)+1;addText(c.x,c.y-34,'+1 '+w.name,w.col);SFX.pickup();light(c.x,c.y-MID,30,w.col,.6,.8);
       for(let q=0;q<14;q++)part(c.x,c.y-MID,rand(-60,60),rand(-90,-20),.55,pickR([w.col,'#FFB511','#ffffff',C.rouge]),{g:180});
       G.gifts.splice(i,1);break;}
   }
@@ -6917,7 +7079,7 @@ function ccuChamFan(P){const sp=Math.hypot(P.vx,P.vy)||CCU_V,a0=Math.atan2(P.vy,
 function ccuChamScore(c,P,lvl){let d=0;const L=WW*.15;for(let i=0;i<400&&d<L;i++){const ev=projStep(P,DT,0,true);if(ev)return null;d+=Math.hypot(P.vx,P.vy)*DT;}
   let sc=0;for(const m of ccuChamFan(P)){const ev=simFrom(m,0);sc+=scoreImpact(MINI,ev,c,lvl,true,1);}return sc;}
 function ccuSplit(p){const sp=Math.hypot(p.vx,p.vy)||CCU_V,a0=Math.atan2(p.vy,p.vx);
-  for(let i=0;i<7;i++){const a=a0+(i-3)*(40/6)*DEG;G.projs.push({w:MINI,x:p.x,y:p.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,owner:null,team:p.team,age:.5,rot:rand(0,6),n:i,mult:1,ccu:true});}
+  for(let i=0;i<7;i++){const a=a0+(i-3)*(40/6)*DEG;G.projs.push({w:MINI,shaken:p.shaken,x:p.x,y:p.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,owner:null,team:p.team,age:.5,rot:rand(0,6),n:i,mult:1,ccu:true});}
   SFX.ccuSplit();light(p.x,p.y,22,'#fff3c4',.3,.6);for(let q=0;q<16;q++){const a=a0+rand(-.6,.6),v=rand(20,80);part(p.x,p.y,Math.cos(a)*v,Math.sin(a)*v,rand(.4,.7),pickR(['#ffffff','#fff3c4',C.camel,'#e9c79a']),{type:'smoke',g:-10,size:pickR([2,3])});}
   const s=G.story,tb=s&&s.hc&&s.hc.turbine;if(tb&&!tb.dead&&!tb.hidden&&p.team===tb.team&&!s.ccuSeven&&!G.replay){s.ccuSeven=true;G.say={c:tb,txt:"SEPT CANETTES D'UN COUP ! ACH, C'EST BEAU LA TECHNOLOGIE !",until:performance.now()+2800};hudPrev.say=null;}}
 // l'appareil dessiné devant le client (en visée, puis petit recul au tir)
@@ -6943,15 +7105,15 @@ function fire(angle,power){
   if(w.equip)return;
   if(G.tr){G.tr.shots++;G.tr.cur=G.tr.shots;}
   G.src=team;G.snapReq=true;if(G.tf)G.tf.fire=true;if(G.cfg&&G.cfg.talk!==false&&!G.replay)say(c);G.shotC=c;
-  let mult=1,ccu=false;if(shakeLive(team,w.k)){delete team.shakes[w.k];if(G.ccuOn===w.k&&(team.type==='human'||ccuAI(c))&&ccuOk()&&ccuWeapon(w)){ccu=true;addText(c.x,c.y-36,'PSSHHHT !','#fff3c4');}else{mult=2;addText(c.x,c.y-36,'X2 !',w.col);}}G.ccuOn=null;
+  const shaken=shakeLive(team,w.k);let mult=1,ccu=false;if(shaken){delete team.shakes[w.k];if(G.ccuOn===w.k&&(team.type==='human'||ccuAI(c))&&ccuOk()&&ccuWeapon(w)){ccu=true;addText(c.x,c.y-36,'PSSHHHT !','#fff3c4');}else{mult=2;addText(c.x,c.y-36,'X2 !',w.col);}}G.ccuOn=null;
   G.lastW=w.k;if(team.type==='human'&&!G.demo&&!G.replay){(G.humW=G.humW||{})[w.k]=1;{const ord=beerKeys();if(ord.includes(w.k)){let i=team.fifo||0;i=w.k===ord[i]?i+1:w.k===ord[0]?1:0;team.fifo=i;if(i>=ord.length)Troph.unlock('fifo');}}const u=Stats.mark('used',w.k);if(beerKeys().every(k=>u[k]))Troph.unlock('apero');if(w.k==='noire'&&mult===2)Troph.unlock('aleoc');}
-  if(!w.bottle)team.ammo[w.k]--;
+  if(!w.bottle){team.ammo[w.k]--;aiUseLoot(team,w.k);}
   if(w.self){hurt(c,w.self,w.col);SFX.hurt();}
   if(w.melee){team.flickReadyTurn=(team.turns||0)+2;flick(c,angle,power);if(G.story&&team.id===0&&!G.replay){G.say={c,txt:'Aïe, ça fait mal au doigt !',until:performance.now()+2300};hudPrev.say=null;}team.weapon=defW(team);c.facing=Math.cos(angle)>=0?1:-1;G.state='resolve';G.calm=0;G.resolveT=0;G.aim.drag=null;requestCameraFollow(c);closePanel();return;}
   const lp=launchPos(c,angle),v=ccu?CCU_V*G.throwMul:power*MAXV*G.throwMul;
   if(w.fut){lp.x=c.x+Math.cos(angle)*8;lp.y=c.y-HH-FUTR-3;let k=0;const blocked=()=>{for(let q=0;q<16;q++)if(solid(lp.x+KEGRING[q*2],lp.y+KEGRING[q*2+1]))return true;return false;};while(blocked()&&k<300){lp.y--;k++;}}
   c.trail=[];
-  G.projs.push({w,x:lp.x,y:lp.y,vx:Math.cos(angle)*v,vy:Math.sin(angle)*v,owner:c,team,age:0,rot:0,main:true,rock:!!c.golem,n:0,mult,fuse:w.fut?4.5:0,ccu});if(ccu)ccuLaunch(c,lp,angle);
+  G.projs.push({w,x:lp.x,y:lp.y,vx:Math.cos(angle)*v,vy:Math.sin(angle)*v,owner:c,team,age:0,rot:0,main:true,rock:!!c.golem,n:0,mult,shaken,fuse:w.fut?4.5:0,ccu});if(ccu)ccuLaunch(c,lp,angle);
   c.facing=Math.cos(angle)>=0?1:-1;
   if(G.story&&w.fut&&team.id===0)G.story.flags.futUsed=true;
   if(team.ammo[w.k]<=0)team.weapon=defW(team);
@@ -6999,29 +7161,35 @@ function breakCrate(cr){const i=CRATES.indexOf(cr);if(i<0)return;CRATES.splice(i
   for(const c of G.chars)if(!c.dead&&c.x>=cr.x-4&&c.x<=cr.x+cr.w+4&&c.y>=top-3&&c.y<=cr.y+3)c.air=true;
   for(const k of G.kegs)if(k.x>=cr.x-4&&k.x<=cr.x+cr.w+4&&k.y>=top-3&&k.y<=cr.y+3)k.air=true;}
 function onImpact(p,ev){if(ev.z2&&!ev.z2done){let r;withZep2(()=>{r=onImpact(p,Object.assign({},ev,{z2done:true}));});return r;}
-  const w=p.w,m=Math.min(3,(p.mult||1)*(evOn('surcarbo')?2:1));
+  const w=p.w,dmg=beerDamage(w,p.shaken),m=Math.min(3,(p.mult||1)*(evOn('surcarbo')?2:1));
   if(ev.t==='char'&&!w.shard&&w.k!=='placebo')drunkHit(ev.c);
-  if(w.shard){if(ev.t==='zep'&&G.zep&&G.zep.boss){bossHurt(p.team,1,ev.x,ev.y);return true;}if(ev.t==='char'){hurt(ev.c,1,C.bouteille);for(let q=0;q<4;q++)part(ev.x,ev.y,rand(-40,40),rand(-60,-10),.3,pickR(['#eafaff',C.bouteille]),{g:150});}else if(ev.t==='ground')paintPix(ev.hx,ev.hy,hexRgb(pickR(['#7b4a26','#AC6F42','#94DCF8'])));return true;}
+  if(w.shard){if(ev.t==='zep'&&G.zep&&G.zep.boss){bossHurt(p.team,dmg,ev.x,ev.y);return true;}if(ev.t==='char'){hurt(ev.c,dmg,C.bouteille);for(let q=0;q<4;q++)part(ev.x,ev.y,rand(-40,40),rand(-60,-10),.3,pickR(['#eafaff',C.bouteille]),{g:150});}else if(ev.t==='ground')paintPix(ev.hx,ev.hy,hexRgb(pickR(['#7b4a26','#AC6F42','#94DCF8'])));return true;}
   if(ev.t==='out'||ev.t==='water'){if(ev.t==='water'){splashFx(ev.x,WATER,.6);SFX.splash();}if(w.warp)G.pending.push({t:.2,fn:()=>warpBack(p.owner)});return true;}
   if(ev.t==='ground'&&!w.melee){const cr=crateAt(ev.hx??ev.x,ev.hy??ev.y);if(cr){breakCrate(cr);if(w.bottle||w.fut){p.vx*=.55;p.vy*=.55;return false;}}}
   const x=ev.x,y=ev.y;
   if(w.fut){
     if(ev.t==='ground'){bounceProj(p,ev,true);return false;}
-    if(ev.t==='char'){const c=ev.c;(p.hit||(p.hit=new Set())).add(c);hurt(c,p.w.dmg,'#ffd27a');const dx=c.x-p.x,dy=c.y-MID-p.y,d=Math.hypot(dx,dy)||1;c.vx=(dx/d*320+p.vx*.5)*kbk(c);c.vy=Math.min(-200,dy/d*300-160)*kbk(c);c.air=true;c.y-=1;dsnd(c,()=>{SFX.bonk();SFX.hurt();});p.vx*=.8;p.vy=Math.min(p.vy,-Math.abs(p.vy)*.3-40);light(c.x,c.y-MID,30,'#ffd27a',.35,.8);cam.shake=Math.max(cam.shake,7);for(let q=0;q<14;q++)part(c.x,c.y-MID,rand(-80,80),rand(-110,-20),.45,pickR(['#ffffff','#fff3c4','#d2d8dd']),{g:200});return false;}
+    if(ev.t==='char'){const c=ev.c;(p.hit||(p.hit=new Set())).add(c);hurt(c,dmg,'#ffd27a');const dx=c.x-p.x,dy=c.y-MID-p.y,d=Math.hypot(dx,dy)||1;c.vx=(dx/d*320+p.vx*.5)*kbk(c);c.vy=Math.min(-200,dy/d*300-160)*kbk(c);c.air=true;c.y-=1;dsnd(c,()=>{SFX.bonk();SFX.hurt();});p.vx*=.8;p.vy=Math.min(p.vy,-Math.abs(p.vy)*.3-40);light(c.x,c.y-MID,30,'#ffd27a',.35,.8);cam.shake=Math.max(cam.shake,7);for(let q=0;q<14;q++)part(c.x,c.y-MID,rand(-80,80),rand(-110,-20),.45,pickR(['#ffffff','#fff3c4','#d2d8dd']),{g:200});return false;}
     if(ev.t==='zep'){zepHit(p.team);burstFut(p);return true;}
   }
   if(w.bottle){
     if(ev.t==='ground'){bounceProj(p,ev);return false;}
     if(ev.t==='zep')zepHit(p.team);
-    const cid=crafty();explode(x,y,w.r*m,cid?5:w.dmg,{by:p.team,fx:'bouteille',full:ev.t==='char'?ev.c:null});glassBurst(x,y,m);spawnShards(x,y,p.team,[ev.c,p.owner],w.shards*m);if(cid)paintGoo(x,y,10*m,['#8a5a10','#c8902a','#f0c850']);return true;
+    const cid=crafty();explode(x,y,w.r*m,dmg,{by:p.team,fx:'bouteille',full:ev.t==='char'?ev.c:null});glassBurst(x,y,m);spawnShards(x,y,p.team,[ev.c,p.owner],w.shards*m,p.shaken);if(cid)paintGoo(x,y,10*m,['#8a5a10','#c8902a','#f0c850']);return true;
   }
   if(ev.t==='zep')zepHit(p.team);
-  if(w.k==='chameau'){splitCham(p,x,y-3,0,0,true);return true;}
-  if(w.tele){teleport(p,x,y,m);return true;}
-  if(w.status||w.goo){statusSplash(w,x,y,p.team,m);return true;}
-  if(w.apoc){apocalypse(x,y,p.team,m);return true;}
-  explode(x,y,w.r*m,w.dmg,{by:p.team,fx:w===MINI?'chameau':w.k,kb:w.kb});
-  if(w.zone)addZone(x,y,w.r*m,p.team);
+  // Dégâts déjà gérés par l'effet de la canette ou par les sept mini-canettes.
+  // Creuser avant la flaque et la téléportation. La téléportation a son propre souffle.
+  if(w.status||w.goo||w.tele||w.k==='chameau'){
+    explode(x,y,(w.blastR??w.r)*m,0,{by:p.team,fx:w.k,kb:w.tele?0:w.kb,pushR:w.tele?w.r*m:undefined,splashR:(w.status||w.goo)?w.r*m:0});
+    if(w.k==='chameau')splitCham(p,x,y-3,0,0,true);
+    else if(w.tele)teleport(p,x,y,m,dmg);
+    else statusSplash(w,x,y,p.team,m,dmg);
+    return true;
+  }
+  if(w.apoc){apocalypse(x,y,p.team,m,p.shaken);return true;}
+  explode(x,y,w.r*m,dmg,{by:p.team,fx:w===MINI?'chameau':w.k,kb:w.kb});
+  if(w.zone)addZone(x,y,w.r*m,p.team,dmg);
   if(w.warp)G.pending.push({t:.35,fn:()=>warpBack(p.owner)});
   return true;
 }
@@ -7038,7 +7206,7 @@ function updRope(dt){const r=G.rope,c=r.c;
   if(r.st==='fly'){const sp=560*dt,n=Math.ceil(sp);
     for(let i=0;i<n;i++){r.x+=r.ux*sp/n;r.y+=r.uy*sp/n;r.d+=sp/n;
       // V34.11 : la tête du décapsuleur accroche aussi un rebord qu'elle frôle (jusqu'à 4 px de part et d'autre de la pointe)
-      let hx=null,hy=null;for(const o of[0,2,-2,4,-4]){const x=r.x-r.uy*o,y=r.y+r.ux*o;if(solid(x,y)){hx=x;hy=y;break;}}
+      const hit=hookAt(r.x,r.y,r.ux,r.uy),hx=hit?hit.ax:null,hy=hit?.ay;
       if(hx!==null){r.st='pull';r.v=40;r.ax=hx;r.ay=hy;r.best=Infinity;r.stuck=0;c.roped=true;c.air=true;c.vx=c.vy=0;c.sv=0;SFX.bonk();for(let q=0;q<6;q++)part(r.x,r.y,rand(-40,40),rand(-50,10),.3,'#d8c9ac',{g:150});return;}
       if(r.d>=r.max||r.x<0||r.x>=WW||r.y<-SKY||r.y>=WATER){r.st='back';return;}}}
   else if(r.st==='back'){const dx=c.x-r.x,dy=c.y-MID-r.y,d=Math.hypot(dx,dy);if(d<10){G.rope=null;return;}const sp=Math.min(d,700*dt);r.x+=dx/d*sp;r.y+=dy/d*sp;}
@@ -7055,7 +7223,7 @@ function updRope(dt){const r=G.rope,c=r.c;
 }
 // V34.11 : bloqué en route (force) ou arrivé : le client se hisse sur le rebord le plus proche du point d'accroche
 function ropeLand(r,force){const c=r.c;
-  if(force||Math.hypot(r.ax-c.x,r.ay-(c.y-MID))<20)for(const dx of[0,-4,4,-8,8,-12,12,-16,16]){const x=Math.round(r.ax+dx);for(let up=-8;up<=48;up++){const y=Math.round(r.ay)-up;if(!feetC(x,y,c)&&feetC(x,y+1,c)&&!csol(x,y-HH+1)&&!csol(x,y-MID)){r.st='mantle';r.t=0;r.fx=c.x;r.fy=c.y;r.tx=x;r.ty=y;return;}}}
+  if(force||Math.hypot(r.ax-c.x,r.ay-(c.y-MID))<20){const q=hookLedge(c,r.ax,r.ay,c.team.type!=='human');if(q){r.st='mantle';r.t=0;r.fx=c.x;r.fy=c.y;r.tx=q.x;r.ty=q.y;return;}}
   c.roped=false;G.rope=null;requestCameraFollow();c.air=true;c.vx=0;c.vy=0;}
 function flick(c,a,pw){
   const ca=Math.cos(a),sa=Math.sin(a),kb=(240+360*pw)*.8;let tg=null,best=1e9;
@@ -7068,7 +7236,7 @@ function flick(c,a,pw){
   if(tg){tg.vx=ca*kb*kbk(tg);tg.vy=(sa*kb-(70*pw+40)*.8)*kbk(tg);tg.air=true;tg.y-=1;tg.flash=.3;addText(tg.x,tg.y-32,'PICHENETTE !',C.craft);light(tg.x,tg.y-MID,30,'#fff3c4',.4,.8);cam.shake=Math.max(cam.shake,6);SFX.boing();}
   else addText(c.x+ca*14,c.y-30,'DANS LE VIDE',C.craft);
 }
-function burstFut(p){const m=(p.mult||1)*FUTK;explode(p.x,p.y,p.w.r*m,p.w.dmg,{by:p.team,fx:'fut',skip:p.hit});}
+function burstFut(p){const m=(p.mult||1)*FUTK;explode(p.x,p.y,p.w.r*m,beerDamage(p.w,p.shaken),{by:p.team,fx:'fut',skip:p.hit});}
 function bounceProj(p,ev,bouncy){
   let nx=0,ny=0;
   if(ev.gnx!==undefined){nx=ev.gnx;ny=ev.gny;}else for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++)if(solid(ev.hx+dx,ev.hy+dy)){nx-=dx;ny-=dy;}
@@ -7083,7 +7251,7 @@ function bounceProj(p,ev,bouncy){
 function miniVel(i){return[(i-3)*30,-25-Math.abs(i-3)*5];}
 function splitCham(p,x,y,vx,vy,impact){
   for(let i=0;i<7;i++){let mvx,mvy;if(impact){mvx=(i-3)*35;mvy=-110-Math.abs(i-3)*10;}else{const[a,b]=miniVel(i);mvx=vx+a;mvy=vy+b;}
-    G.projs.push({w:MINI,x,y,vx:mvx,vy:mvy,owner:null,team:p.team,age:.5,rot:rand(0,6),n:0,mult:p.mult||1});}
+    G.projs.push({w:MINI,shaken:p.shaken,x,y,vx:mvx,vy:mvy,owner:null,team:p.team,age:.5,rot:rand(0,6),n:0,mult:p.mult||1});}
   SFX.pop();light(x,y,20,'#e8a865',.3,.6);for(let q=0;q<14;q++)part(x,y,rand(-60,60),rand(-60,30),.5,pickR([C.camel,'#cfc8c0','#e9c79a']),{g:100});
 }
 
@@ -7135,7 +7303,7 @@ function markDirty(x0,y0,x1,y1){T.dirty=true;if(x0<T.d0)T.d0=x0;if(y0<T.d1)T.d1=
 function paintPix(x,y,rgb){x=Math.floor(x);y=Math.floor(y);if(x<0||y<0||x>=WW||y>=WH)return;const k=(y*WW+x)*4,d=T.img.data;d[k]=rgb[0];d[k+1]=rgb[1];d[k+2]=rgb[2];d[k+3]=255;markDirty(x,y,x+1,y+1);}
 function surfaceNear(x,y){x=Math.floor(x);for(let yy=Math.floor(y)-24;yy<y+50;yy++)if(solid(x,yy)&&!solid(x,yy-1))return yy;return -1;}
 function explode(x,y,r,dmg,o={}){
-  const kbm=o.kb??.55,d=T.img.data;
+  const kbm=o.kb??.55,pushR=o.pushR??r,d=T.img.data;
   for(let i=0;i<Math.min(40,r);i++){const a=rand(0,6.283),rr=rand(0,r),px=Math.floor(x+Math.cos(a)*rr),py=Math.floor(y+Math.sin(a)*rr);if(!solid(px,py))continue;const k=(py*WW+px)*4;part(px,py,rand(-120,120),rand(-200,-40),rand(.6,1.3),rgbHex(d[k],d[k+1],d[k+2]),{g:GRAV});}
   carve(x,y,r);dropIslands(x,y,r);
   for(const cr of CRATES.slice())if(Math.hypot(cr.x+cr.w/2-x,cr.y+cr.h/2-y)<r+6)breakCrate(cr);
@@ -7143,11 +7311,11 @@ function explode(x,y,r,dmg,o={}){
   for(const c of G.chars){if(c.dead)continue;const dx=c.x-x,dy=c.y-MID-y,dd=Math.hypot(dx,dy),R=r+7;if(dd>=R&&c!==o.full)continue;const f=c===o.full?1:1-dd/R;
     if(dmg>0&&!(o.skip&&o.skip.has(c))){const dm=areaDamage(o.by,c,dmg*Math.min(1,f*1.25));if(dm>0){hurt(c,dm);any=true;}}
     if(kbm>0&&!trainSafe(c)){const kb=kbm*(40+260*f)*Math.sqrt(Math.min(r,120)/25);let ux=dx/(dd||1),uy=dy/(dd||1)-.35;const ul=Math.hypot(ux,uy)||1;c.vx+=ux/ul*kb*kbk(c);c.vy+=uy/ul*kb*kbk(c);c.air=true;}}
-  zepArea(x,y,r,dmg,o.by);withZep2(()=>zepArea(x,y,r,dmg,o.by));
-  smashApples(x,y,r);scareFox(x,r);
-  for(const v of G.vests){const dx=v.x-x,dy=v.y-4-y,d=Math.hypot(dx,dy);if(d>r+10)continue;const f=1-d/(r+10),kb=120+240*f;v.vx+=dx/(d||1)*kb;v.vy+=dy/(d||1)*kb-140*f;v.air=true;v.para=false;v.y-=1;}
-  for(const v of G.gifts){const dx=v.x-x,dy=v.y-4-y,d=Math.hypot(dx,dy);if(d>r+10)continue;const f=1-d/(r+10),kb=120+240*f;v.vx+=dx/(d||1)*kb;v.vy+=dy/(d||1)*kb-140*f;v.air=true;v.para=false;v.y-=1;}
-  for(const k of G.kegs){const dx=k.x-x,dy=k.y-6-y,d=Math.hypot(dx,dy);if(d>r+10)continue;const f=1-d/(r+10),kb=120+260*f;k.vx+=dx/(d||1)*kb;k.vy+=dy/(d||1)*kb-150*f;k.air=true;k.y-=1;}
+  if(dmg>0){zepArea(x,y,r,dmg,o.by);withZep2(()=>zepArea(x,y,r,dmg,o.by));}
+  smashApples(x,y,Math.max(r,(o.splashR||0)*.5));scareFox(x,o.splashR||r);
+  for(const v of G.vests){const dx=v.x-x,dy=v.y-4-y,d=Math.hypot(dx,dy);if(d>pushR+10)continue;const f=1-d/(pushR+10),kb=120+240*f;v.vx+=dx/(d||1)*kb;v.vy+=dy/(d||1)*kb-140*f;v.air=true;v.para=false;v.y-=1;}
+  for(const v of G.gifts){const dx=v.x-x,dy=v.y-4-y,d=Math.hypot(dx,dy);if(d>pushR+10)continue;const f=1-d/(pushR+10),kb=120+240*f;v.vx+=dx/(d||1)*kb;v.vy+=dy/(d||1)*kb-140*f;v.air=true;v.para=false;v.y-=1;}
+  for(const k of G.kegs){const dx=k.x-x,dy=k.y-6-y,d=Math.hypot(dx,dy);if(d>pushR+10)continue;const f=1-d/(pushR+10),kb=120+260*f;k.vx+=dx/(d||1)*kb;k.vy+=dy/(d||1)*kb-150*f;k.air=true;k.y-=1;}
   fxExplosion(x,y,r,o.fx||'houleuse');SFX.boom(r);if(any)SFX.hurt();
 }
 function fxExplosion(x,y,r,style,silent=false){
@@ -7179,7 +7347,7 @@ function glassBurst(x,y,m=1){
   for(let i=0;i<8;i++)part(x,y,rand(-110,110),rand(-170,-40),rand(.6,1.4),pickR(['#7b4a26','#AC6F42',C.bouteille,'#eafaff']),{stick:true,g:GRAV});
 }
 // éclats de verre blessants (1 PV), qui épargnent le client touché directement
-function spawnShards(x,y,team,skip,n){const sk=new Set(skip.filter(Boolean));for(let i=0;i<n;i++){const a=-Math.PI*(.08+.84*(i+.5)/n)+rand(-.12,.12),sp=rand(110,200);G.projs.push({w:SHARD,x,y:y-2,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,owner:null,skip:sk,team,age:0,rot:rand(0,6),n:0,mult:1});}}
+function spawnShards(x,y,team,skip,n,shaken){const sk=new Set(skip.filter(Boolean));for(let i=0;i<n;i++){const a=-Math.PI*(.08+.84*(i+.5)/n)+rand(-.12,.12),sp=rand(110,200);G.projs.push({w:SHARD,shaken,x,y:y-2,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,owner:null,skip:sk,team,age:0,rot:rand(0,6),n:0,mult:1});}}
 // DeLorean : retour à la position du début du tour
 function warpBack(c){
   if(!c||c.dead||c!==G.active||!G.turnStart)return;
@@ -7188,25 +7356,20 @@ function warpBack(c){
   c.vx=0;c.vy=0;c.air=true;c.y-=1;fx(c.x,c.y);addText(c.x,c.y-34,'RETOUR !','#F16AB7');SFX.zap();requestCameraFollow();
 }
 // Houleuse : bulle d'eau qui explose quand une autre canette la traverse
-function addZone(x,y,r,team){if(y>=WATER-2)return;G.zones.push({x,y,r,zr:13,team,t:0});if(G.zones.length>6)G.zones.shift();}
-function zoneBoom(z){const i=G.zones.indexOf(z);if(i>=0)G.zones.splice(i,1);explode(z.x,z.y,z.r,WK.houleuse.dmg,{by:z.team,fx:'houleuse'});addText(z.x,z.y-20,'PLOUF !',C.bleu);}
-function statusSplash(w,x,y,team,m=1){
-  const R=w.r*m,S=STYLE[w.k];
-  if(w.goo){paintGoo(x,y,R);SFX.goo();for(let i=0;i<R;i++)part(x+rand(-R/2,R/2),y,rand(-15,15),rand(-40,-10),rand(.6,1.3),pickR([C.rouge,'#ff8a5a',C.orange]),{type:'ember',g:-12});}
+function addZone(x,y,r,team,dmg){if(y>=WATER-2)return;G.zones.push({x,y,r,zr:13,team,dmg,t:0});if(G.zones.length>6)G.zones.shift();}
+function zoneBoom(z){const i=G.zones.indexOf(z);if(i>=0)G.zones.splice(i,1);explode(z.x,z.y,z.r,zoneDamage(z),{by:z.team,fx:'houleuse'});addText(z.x,z.y-20,'PLOUF !',C.bleu);}
+function statusSplash(w,x,y,team,m,dmg){
+  const R=w.r*m;
+  if(w.goo){pourTar(x,y,m,team);SFX.goo();for(let i=0;i<R;i++)part(x+rand(-R/2,R/2),y,rand(-15,15),rand(-40,-10),rand(.6,1.3),pickR([C.rouge,'#ff8a5a',C.orange]),{type:'ember',g:-12});}
   let hit=false;
   for(const c of G.chars){if(c.dead)continue;const dd=Math.hypot(c.x-x,c.y-MID-y);if(dd>R+6)continue;
-    if(w.dmg){const dm=areaDamage(team,c,w.dmg*Math.min(1,(1-dd/(R+7))*1.25));if(dm>0){hurt(c,dm,w.goo?'#ff9a80':'#ffffff');hit=true;}}
+    if(dmg){const dm=areaDamage(team,c,dmg*Math.min(1,(1-dd/(R+7))*1.25));if(dm>0){hurt(c,dm,w.goo?'#ff9a80':'#ffffff');hit=true;}}
     if(w.status==='imprecis'){c.st.imprecis=2;addText(c.x,c.y-36,'IMPRECIS',w.col);}
     if(w.status==='lent'){c.st.lent=3;addText(c.x,c.y-36,'RALENTI',w.col);}
-    if(w.status==='poison'){c.st.poison=1;c.st.poisonDamage=areaDamage(team,c,5);c.st.poisonSource=team?.id;addText(c.x,c.y-36,'POISON',w.col);}}
+    if(w.status==='poison'){c.st.poison=1;c.st.poisonDamage=areaDamage(team,c,dmg);c.st.poisonSource=team?.id;addText(c.x,c.y-36,'POISON',w.col);}}
   if(hit)SFX.hurt();
-  zepArea(x,y,R,w.dmg||4,team);withZep2(()=>zepArea(x,y,R,w.dmg||4,team));
-  smashApples(x,y,R*.5);scareFox(x,R);
-  const col=w.goo?'#1b1410':w.col;
-  for(let i=0;i<40;i++){const a=rand(0,6.283),s=rand(20,120);part(x,y,Math.cos(a)*s,Math.sin(a)*s-50,rand(.4,.9),pickR(S?S.sp:[col]),{g:200,size:Math.random()<.3?2:1});}
-  G.flashes.push({x,y,r:R*.7,t:0,d:.22,col:w.goo?'#2a211b':w.col});
-  G.flashes.push({x,y,r:R,t:0,d:.35,ring:true,col:w.goo?'#4a3a30':w.col});
-  light(x,y,R*2.2,S?S.glow:w.col,.6,.9);
+  zepArea(x,y,R,dmg,team);withZep2(()=>zepArea(x,y,R,dmg,team));
+  if(!w.goo&&w.blastR<w.r)G.flashes.push({x,y,r:R,t:0,d:.35,ring:true,col:w.goo?'#4a3a30':w.col});
   if(w.k==='tempete'){const top=Math.min(cam.y-10,y-160);bolt(x+rand(-30,30),top,x,y,'#fff3b8',.35);bolt(x+rand(-30,30),top,x,y,'#FFB511',.3);G.white=Math.max(G.white,.18);light(x,y,R*3,'#ffe48a',.5,1);SFX.thunder();for(let i=0;i<4;i++)bolt(x,y,x+rand(-R,R),y+rand(-R,R*.3),'#FFB511',.2);}
   else if(w.k==='ipanema'){G.flashes.push({x,y,r:R*1.7,t:0,d:.7,rays:true,col:C.jaune});for(let i=0;i<14;i++)part(x+rand(-R,R),y+rand(-R,R),0,rand(-15,-5),rand(.5,1),'#fff3c4',{type:'spark',g:-5});SFX.sun();}
   else if(w.k==='pepite'){SFX.poison();for(let i=0;i<22;i++)part(x+rand(-R,R),y+rand(-8,6),rand(-8,8),rand(-22,-6),rand(1.4,2.6),pickR(['#00BA6E','#3fd98e','#0b7a48']),{type:'smoke',g:-4,size:3});for(let i=0;i<10;i++)part(x,y,rand(-90,90),rand(-160,-60),rand(.8,1.4),pickR(['#ffd24a','#ffe58a','#c99a1a']),{g:GRAV,size:2,stick:true});for(let i=0;i<10;i++)part(x+rand(-R,R),y,0,rand(-30,-12),rand(.8,1.6),'#b8ffcf',{type:'bubble',g:-6});}
@@ -7217,22 +7380,22 @@ function paintGoo(x,y,r,pal){
   for(let yy=Math.floor(y-r);yy<=y+r;yy++)for(let xx=Math.floor(x-r);xx<=x+r;xx++){
     if(xx<0||xx>=WW||yy<3||yy>=WH)continue;const dx=xx-x,dy=yy-y;if(dx*dx+dy*dy>r*r)continue;
     const k=yy*WW+xx;if(!T.mask[k])continue;
-    if(!T.mask[k-WW]||!T.mask[k-2*WW]||!T.mask[k-3*WW]){T.goo[k]=1;paintPix(xx,yy,!T.mask[k-WW]&&Math.random()<.3?g3:(Math.random()<.22?g2:g1));}
+    if(!T.mask[k-WW]||!T.mask[k-2*WW]||!T.mask[k-3*WW]){if(T.goo[k]>1)continue;T.goo[k]=1;paintPix(xx,yy,!T.mask[k-WW]&&Math.random()<.3?g3:(Math.random()<.22?g2:g1));}
   }
   for(let i=0;i<10;i++){const px=x+rand(-r,r),sy=surfaceNear(px,y);if(sy>0&&Math.abs(px-x)<r)paintPix(px,sy-1,g1);}
 }
-function teleport(p,x,y,m=1){
-  const s=p.owner,R=36*m;
-  for(const c of G.chars){if(c.dead||c===s)continue;const dx=c.x-x,dy=c.y-MID-y,d=Math.hypot(dx,dy);if(d>R)continue;const f=1-d/R,kb=140+260*f,dm=areaDamage(p.team,c,(p.w.dmg||0)*Math.min(1,f*1.25));if(dm>0)hurt(c,dm);let ux=dx/(d||1),uy=dy/(d||1)-.5;const l=Math.hypot(ux,uy)||1;c.vx+=ux/l*kb*kbk(c);c.vy+=uy/l*kb*kbk(c);c.air=true;}
-  zepArea(x,y,22*m,p.w.dmg||4,p.team);withZep2(()=>zepArea(x,y,22*m,p.w.dmg||4,p.team));
+function teleport(p,x,y,m,dmg){
+  const s=p.owner,R=p.w.r*m;
+  for(const c of G.chars){if(c.dead||c===s)continue;const dx=c.x-x,dy=c.y-MID-y,d=Math.hypot(dx,dy);if(d>R)continue;const f=1-d/R,kb=140+260*f,dm=areaDamage(p.team,c,dmg*Math.min(1,f*1.25));if(dm>0)hurt(c,dm);let ux=dx/(d||1),uy=dy/(d||1)-.5;const l=Math.hypot(ux,uy)||1;c.vx+=ux/l*kb*kbk(c);c.vy+=uy/l*kb*kbk(c);c.air=true;}
+  zepArea(x,y,22*m,dmg,p.team);withZep2(()=>zepArea(x,y,22*m,dmg,p.team));
   const swirl=(px,py)=>{for(let i=0;i<30;i++){const a=i/30*6.283;part(px+Math.cos(a)*10,py+Math.sin(a)*10,-Math.sin(a)*70,Math.cos(a)*70-20,rand(.4,.8),pickR([C.craft,'#ffffff',C.jaune]),{g:0});}for(let i=0;i<10;i++)part(px+rand(-8,8),py+rand(-12,6),0,rand(-20,-5),rand(.6,1.1),'#ffffff',{type:'spark',g:-4});light(px,py,32,'#fff1dc',.5,.9);};
   if(s&&!s.dead){swirl(s.x,s.y-MID);s.x=Math.round(x);s.y=Math.round(y);let k=0;while(k<60&&(feetSolid(s.x,s.y)||solid(s.x,s.y-MID)||solid(s.x,s.y-HH+1))){s.y--;k++;}s.vx=0;s.vy=0;s.air=true;}
   swirl(x,y);G.flashes.push({x,y,r:30,t:0,d:.25,col:C.craft});G.flashes.push({x,y,r:R,t:0,d:.4,ring:true,col:'#ffffff'});SFX.tele();cam.shake=Math.max(cam.shake,4);
 }
-function apocalypse(x,y,team,m=1){
-  const R=114*m;explode(x,y,R,40,{by:team,fx:'noire',kb:1});
+function apocalypse(x,y,team,m,shaken){
+  const R=114*m,secondary=beerDamage(WK.noire,shaken,7);explode(x,y,R,beerDamage(WK.noire,shaken),{by:team,fx:'noire',kb:1});
   G.white=.55;cam.shake=16;
-  for(let i=0;i<6;i++){const ex=x+rand(-1.05,1.05)*R,ey=y+rand(-.6,.35)*R;G.pending.push({t:.25+i*.14,fn:()=>explode(ex,ey,29*m,7,{by:team,fx:'noire',kb:1})});}
+  for(let i=0;i<6;i++){const ex=x+rand(-1.05,1.05)*R,ey=y+rand(-.6,.35)*R;G.pending.push({t:.25+i*.14,fn:()=>explode(ex,ey,29*m,secondary,{by:team,fx:'noire',kb:1})});}
   for(let i=0;i<60;i++)part(x+rand(-20,20),y-rand(0,30),rand(-15,15),rand(-90,-30),rand(1.4,2.6),pickR(['#1a1210','#2c221c','#3e332c']),{type:'smoke',g:-6,size:3+Math.floor(rand(0,4))});
 }
 function spawnBoss(){const n=G.chars.length,hp=40+20*n,k=3.6;let top=WH;for(let x=Math.round(WW*.15);x<WW*.85;x+=4)top=Math.min(top,topY(x));
@@ -7653,7 +7816,7 @@ function updSay(){const el=$('say'),S=G&&G.say;if(Wheel.on||!S||performance.now(
   el.style.left=x+'px';el.style.top=y+'px';el.style.setProperty('--say-tail',clamp(p.x-x+half,14,Math.max(14,w-14))+'px');}
 // ---------- tutoriel de la première partie (mémorisé sur l'appareil)
 const TUTO_KEY='gabswar-tuto-v1';
-const TUTO_SHAKE={t:'Secouer une canette',dId:"text.le.bouton.secouer.ou.arg4.secoue.la.canette.choi.bdf38bcb",d:'Le bouton « Secouer » (ou {4}) secoue la canette choisie, Swaf comprise : ton tour se termine et, au prochain tour de ton équipe, son rayon est doublé jusqu’à son prochain lancer. Impossible de la secouer à nouveau avant de l’avoir lancée.'};
+const TUTO_SHAKE={t:'Secouer une canette',dId:"text.le.bouton.secouer.ou.arg4.secoue.la.canette.choi.bdf38bcb",d:'« Secouer » (ou {4}) termine ton tour. Dès le tour suivant, dégâts +40 % (+20 % pour La Maudite), arrondis au supérieur. Rayon doublé sauf avec le C.C.U. Une seule secousse par lancer.'};
 const TUTO=[{t:'Bienvenue à la brasserie !',dId:"text.ton.client.actif.est.celui.qui.a.le.cercle.point.f7f11674",d:'Ton client actif est celui qui a le cercle pointillé. Marche {0}.',ok:()=>G.tf.walk},
  {t:'Sauter',dId:"text.le.bouton.saut.ou.arg1.fait.sauter.ton.client.en.d438bc01",d:'Le bouton Saut (ou {1}) fait sauter ton client, en diagonale {2}. Le vent dévie les sauts.',ok:()=>G.tf.jump},
  {t:'Choisir une canette',dId:"text.touche.changer.sur.le.bouton.canette.en.bas.a.dr.59b1bfa5",d:'Touche « Changer » sur le bouton canette en bas à droite (ou {3}) : la roue s’ouvre autour de ton client. Touche une canette pour lire son effet, touche-la encore pour la choisir. La Swaf est illimitée.',ok:()=>G.tf.panel},
@@ -7706,16 +7869,17 @@ function blastFallRisk(o,vx,vy,cx,cy,r,damage){
 function aiShotSafe(c,w,a,power,cc){
   if(!aiOk(c,w.k)||!Number.isFinite(a)||!Number.isFinite(power))return false;
   if(w.melee){let tg=null,best=Infinity;for(const o of G.chars){if(o.dead||o===c)continue;const dx=o.x-c.x,dy=o.y-c.y,d=Math.hypot(dx,dy);if(d<=30&&(dx*Math.cos(a)+dy*Math.sin(a))/(d||1)>=.15&&d<best){best=d;tg=o;}}return !tg||foe(tg.team,c.team);}
-  const m=Math.min(3,(shakeLive(c.team,w.k)&&!cc?2:1)*(evOn('surcarbo')?2:1));
+  const shaken=shakeLive(c.team,w.k),m=Math.min(3,(shaken&&!cc?2:1)*(evOn('surcarbo')?2:1));
   let loss=w.self||0,allyLoss=new Map(),fatal=false;
   if(perkDmg(c,loss)>=c.hp)return false;
   const impact=(x,y,ww,full=null,source=c.team)=>{
-    const r=ww.r*m*(ww.fut?FUTK:1),dmg=ww.bottle&&crafty()?5:ww.dmg;
-    for(const o of G.chars){if(o.dead||o.hp<=0||foe(o.team,c.team))continue;const dx=o.x-x,dy=o.y-MID-y,d=Math.hypot(dx,dy);if(d>=r+7&&full!==o)continue;
-      const f=full===o?1:Math.max(0,1-d/(r+7)),dm=perkDmg(o,areaDamage(source,o,dmg*Math.min(1,f*1.25)));
+    const range=ww.r*m*(ww.fut?FUTK:1),r=ww.blastR!=null?ww.blastR*m:range,dmg=beerDamage(ww,shaken&&(ww===w||ww===MINI));
+    for(const o of G.chars){if(o.dead||o.hp<=0||foe(o.team,c.team))continue;const dx=o.x-x,dy=o.y-MID-y,d=Math.hypot(dx,dy);if(d>=Math.max(range,r)+7&&full!==o)continue;
+      const falloff=full===o?1:Math.max(0,1-d/(range+7)),dm=perkDmg(o,areaDamage(source,o,dmg*Math.min(1,falloff*1.25)));
       if(o===c)loss+=dm;else allyLoss.set(o,(allyLoss.get(o)||0)+dm);
-      if(ww.status==='poison'&&o===c&&loss+5>=c.hp)fatal=true;
-      if(ww.status||ww.goo)continue;
+      if(ww.status==='poison'&&d<=range+6&&o===c&&loss+areaDamage(source,o,dmg)>=c.hp)fatal=true;
+      if(ww.blastR!=null&&d>=r+7&&!ww.tele)continue;
+      const f=ww.blastR!=null&&!ww.tele?Math.max(0,1-d/(r+7)):falloff;
       // Souffle et support détruit : marge conservatrice, surtout près du lac/des bords.
       const kb=(ww.kb??.55)*(40+260*f)*Math.sqrt(Math.min(r,120)/25)*kbk(o),ux=dx/(d||1),uy=dy/(d||1)-.35,L=Math.hypot(ux,uy)||1;
       const vx=ux/L*kb,vy=uy/L*kb,flight=(Math.max(0,-vy)+Math.sqrt(vy*vy+2*GRAV*Math.max(0,WATER-o.y)))/GRAV;
@@ -7727,12 +7891,13 @@ function aiShotSafe(c,w,a,power,cc){
   if(w.fut){q.x=c.x+Math.cos(a)*8;q.y=c.y-HH-FUTR-3;let k=0;while(k++<300&&KEGRING.some((_,i)=>i%2===0&&solid(q.x+KEGRING[i],q.y+KEGRING[i+1])))q.y--;}
   const zones=new Set();let bounces=0;
   for(let i=0;i<840;i++){
-    const pv=q.vy,ev=projStep(q,DT,G.wind,true);if(q.zs)for(const z of q.zs)if(!zones.has(z)){zones.add(z);impact(z.x,z.y,{r:z.r,dmg:WK.houleuse.dmg},null,z.team);}
+    const pv=q.vy,ev=projStep(q,DT,G.wind,true);if(q.zs)for(const z of q.zs)if(!zones.has(z)){zones.add(z);impact(z.x,z.y,{r:z.r,dmg:zoneDamage(z)},null,z.team);}
     if(fatal||loss>=c.hp)return false;
     if(w.fut&&i>=270){impact(q.x,q.y,w);break;}
     if(cc&&w.k==='chameau'&&!ev&&(ccd+=Math.hypot(q.vx,q.vy)*DT)>=WW*.15){for(const m of ccuChamFan(q)){const v2=simFrom(m,0);if(v2.t!=='water'&&v2.t!=='out')impact(v2.x,v2.y,MINI,v2.c);}break;}
     if(w.k==='chameau'&&(ev||pv<0&&q.vy>=0&&!q.ccu)){
       if(ev&&(ev.t==='water'||ev.t==='out'))break;
+      if(ev)impact(ev.x,ev.y,{r:w.r,dmg:0});
       for(let j=0;j<7;j++){const [dx,dy]=ev?[(j-3)*35,-110-Math.abs(j-3)*10]:miniVel(j),v2=simFrom({x:ev?ev.x:q.x,y:ev?ev.y-3:q.y,vx:(ev?0:q.vx)+dx,vy:(ev?0:q.vy)+dy,owner:null,team:c.team,age:.5},G.wind);if(v2.t!=='water'&&v2.t!=='out')impact(v2.x,v2.y,MINI,v2.c);}break;
     }
     if(!ev)continue;
@@ -7742,7 +7907,7 @@ function aiShotSafe(c,w,a,power,cc){
       q.ccu=false;const L=Math.hypot(nx,ny);if(L<.01){nx=0;ny=-1;}else{nx/=L;ny/=L;}const vn=q.vx*nx+q.vy*ny;q.x=ev.x+nx*.5;q.y=ev.y+ny*.5;if(vn<0){const rt=w.fut?.92:.78,rn=w.fut?.74:.5;q.vx=(q.vx-vn*nx)*rt-vn*nx*rn;q.vy=(q.vy-vn*ny)*rt-vn*ny*rn;}
       if(Math.hypot(q.vx,q.vy)<(w.fut?32:28)||++bounces>(w.fut?45:30)){impact(q.x,q.y-2,w);break;}continue;
     }
-    if(w.fut&&ev.t==='char'){if(ev.c===c)return false;/* le choc direct est suivi d'un rebond, estimation prudente */if(!foe(ev.c.team,c.team)&&ev.c.hp<=w.dmg)return false;impact(ev.x,ev.y,w);break;}
+    if(w.fut&&ev.t==='char'){if(ev.c===c)return false;/* le choc direct est suivi d'un rebond, estimation prudente */if(!foe(ev.c.team,c.team)&&ev.c.hp<=beerDamage(w,shaken))return false;impact(ev.x,ev.y,w);break;}
     if(w.tele&&(ev.x<8||ev.x>WW-8||ev.y>=WATER-15||topY(ev.x)>=Math.min(WATER-3,WH-1)))return false;
     impact(ev.x,ev.y,w,ev.t==='char'?ev.c:null);break;
   }
@@ -7750,16 +7915,17 @@ function aiShotSafe(c,w,a,power,cc){
 }
 function blastScore(x,y,r,dmg,sh){let s=0;for(const o of G.chars){if(o.dead||o.hp<=0)continue;const d=Math.hypot(o.x-x,o.y-MID-y),R=r+7;if(d>=R)continue;const dm=Math.min(o.hp,areaDamage(sh.team,o,dmg*Math.min(1,(1-d/R)*1.25)));s+=(foe(o.team,sh.team)?1:-1.7)*(dm+(dm>=o.hp?12:0));}return s;}
 function scoreImpact(w,ev,sh,lvl,mini,mul=1){
-  const zb=ev.zs?[...ev.zs].reduce((a,z)=>a+blastScore(z.x,z.y,z.r,WK.houleuse.dmg,sh),0):0;
+  const zb=ev.zs?[...ev.zs].reduce((a,z)=>a+blastScore(z.x,z.y,z.r,zoneDamage(z),sh),0):0;
   if(ev.t==='water'||ev.t==='out')return (mini?0:-3)+zb;
-  if(w.bottle&&ev.t==='ground')return blastScore(ev.x,ev.y,w.r*mul,w.dmg,sh)*.4-1+zb;
+  const dmg=beerDamage(w,shakeLive(sh.team,w===MINI?'chameau':w.k));
+  if(w.bottle&&ev.t==='ground')return blastScore(ev.x,ev.y,w.r*mul,dmg,sh)*.4-1+zb;
   const x=ev.x,y=ev.y,wr=w.r*mul;let s=0,near=1e9;
-  if(G.zep&&!G.zep.dead&&(lvl!=='noob'||G.zep.boss)&&!(G.story&&sh&&sh.team&&sh.team.horde)&&!(G.zep.barrel&&sh&&sh.team&&giantFoe(sh.team))&&(ev.t==='zep'||zepNear(x,y,wr)))s+=G.zep.boss?(G.zep.hp<=(w.dmg||4)?80:6+(w.dmg||4)*1.2):24;
+  if(G.zep&&!G.zep.dead&&(lvl!=='noob'||G.zep.boss)&&!(G.story&&sh&&sh.team&&sh.team.horde)&&!(G.zep.barrel&&sh&&sh.team&&giantFoe(sh.team))&&(ev.t==='zep'||zepNear(x,y,wr)))s+=G.zep.boss?(G.zep.hp<=(dmg||4)?80:6+(dmg||4)*1.2):24;
   for(const o of G.chars){if(o.dead||o.hp<=0)continue;
     const d=Math.hypot(o.x-x,o.y-MID-y),enemy=foe(o.team,sh.team);if(enemy)near=Math.min(near,d);
     const R=wr+7;if(d>=R)continue;const f=1-d/R,sg=enemy?1:-1.7;
-    if(w.dmg){const dm=Math.min(o.hp,areaDamage(sh.team,o,w.dmg*Math.min(1,f*1.25))),gk=o.general||o.vip?(enemy?1.8:2.5):1;s+=sg*gk*(dm+(dm>=o.hp?(o.general||o.vip?40:12):0));if(enemy&&o.y>WATER-70)s+=3*f*gk;}
-    if(w.status==='poison')s+=sg*(o.st.poison?0:4+Math.min(o.hp,20)*.8);
+    if(dmg){const dm=Math.min(o.hp,areaDamage(sh.team,o,dmg*Math.min(1,f*1.25))),gk=o.general||o.vip?(enemy?1.8:2.5):1;s+=sg*gk*(dm+(dm>=o.hp?(o.general||o.vip?40:12):0));if(enemy&&o.y>WATER-70)s+=3*f*gk;}
+    if(w.status==='poison')s+=sg*(o.st.poison?0:4+Math.min(o.hp,dmg*4)*.8);
     if(w.status==='imprecis')s+=sg*(o.st.imprecis?.5:5);
     if(w.status==='lent')s+=sg*(o.st.lent?.5:3.5);
     if(w.goo)s+=sg*3;
@@ -7767,18 +7933,23 @@ function scoreImpact(w,ev,sh,lvl,mini,mul=1){
   if(w.zone&&near<45)s+=2;
   if(w.bottle&&ev.t==='char')for(const o of G.chars){if(o.dead||o===ev.c||!foe(o.team,sh.team))continue;if(Math.hypot(o.x-x,o.y-y)<50)s+=1;}
   s+=zb;
-  if(w.dmg&&near<1e9)s+=Math.max(0,1-near/140)*2;
+  if(dmg&&near<1e9)s+=Math.max(0,1-near/140)*2;
   return s;
 }
-const aiOk=(c,k)=>{const w=WK[k];return!!w&&!w.util&&weaponReady(c.team,k)&&(!c.wpns||c.wpns.includes(k));};
+const aiOk=(c,k)=>{const w=WK[k];return!!w&&!w.util&&weaponReady(c.team,k)&&(!c.wpns||c.wpns.includes(k)||G.story&&c.team.crateAmmo?.[k]>0);};
 function aiSkip(){G.ai={phase:'done'};G.state='resolve';G.calm=0;G.resolveT=0;G.aim.drag=null;closePanel();}
 function* aiThink(c,lvl,out){
   const team=c.team,wind=lvl==='noob'?0:lvl==='bon'?G.wind*rand(.5,1.05):G.wind,avail=WEAPONS.filter(w=>aiOk(c,w.k));
+  const loot=aiCrateChoices(c,avail),sought=w=>loot.includes(w);
   const mulOf=w=>shakeLive(team,w.k)?2:1;
   let cand;
   if(lvl==='noob'){const pool=[];for(const w of avail.filter(w=>!w.melee)){const n=w.bottle?4:1;for(let i=0;i<n;i++)pool.push(w);}cand=pool.length?[pickR(pool)]:[];const charged=avail.filter(w=>shakeLive(team,w.k));if(charged.length)cand=[pickR(charged)];}
   else if(lvl==='bon')cand=avail.filter(w=>['bouteille','delorean','houleuse','placebo','pepite','tempete','ipanema','tenebreuse','noire'].includes(w.k));
   else cand=avail.filter(w=>w.k!=='craft'&&!w.melee&&!w.fut);
+  if(loot.length){
+    if(lvl==='noob'&&!cand.some(w=>shakeLive(team,w.k)))cand=[pickR(loot)];
+    else for(const w of loot)if(!cand.includes(w))cand.push(w);
+  }
   const aStep=lvl==='geek'?2:lvl==='bon'?3:5,pStep=lvl==='geek'?.04:lvl==='bon'?.05:.08;
   const useCham=lvl!=='noob'&&cand.some(w=>w.k==='chameau'),simple=cand.filter(w=>w.k!=='chameau'&&w.k!=='craft');
   const cham=[];let best=-1e9;out.best=null;
@@ -7790,7 +7961,7 @@ function* aiThink(c,lvl,out){
     return G.chars.some(o=>match(o)&&Math.hypot(o.x-ev.x,o.y-MID-ev.y)<w.r*mulOf(w)+7);
   };
   const consider=(w,a,p,s,ev,cc)=>{
-    if(s>best){best=s;fallback={w,a,p,s,ccu:!!cc};}
+    if(sought(w)&&s>0)s+=2+aiSkill(c)*6;if(s>best){best=s;fallback={w,a,p,s,ccu:!!cc};}
     if(s>1&&targetHit(w,ev)&&(!priority||s>priority.s))priority={w,a,p,s,ccu:!!cc};
     out.best=priority||fallback;
   };
@@ -7803,8 +7974,12 @@ function* aiThink(c,lvl,out){
   for(let ad=-176;ad<=-4;ad+=aStep){
     for(let p=.22;p<=1.0001;p+=pStep){
       const a=ad*DEG,ev=simShot(c,a,p,wind);
-      for(const w of simple)consider(w,a,p,scoreImpact(w,ev,c,lvl,false,mulOf(w))-cost(w,lvl,team)-(w.self?(c.hp<=w.self?60:w.self*1.7):0),ev);
+      for(const w of simple)consider(w,a,p,scoreImpact(w,ev,c,lvl,false,mulOf(w))-(sought(w)?0:cost(w,lvl,team))-(w.self?(c.hp<=w.self?60:w.self*1.7):0),ev);
       if(lvl==='noob'&&cand[0]){if(cand[0].k==='craft')consider(cand[0],a,p,ev.t==='ground'?1+Math.random():-5);if(cand[0].k==='chameau'||cand[0].k==='fut')consider(cand[0],a,p,scoreImpact(WK.houleuse,ev,c,lvl));}
+      else if(lvl!=='noob'&&sought(WK.craft)&&ev.t==='ground'&&ev.y<WATER-22&&ev.x>10&&ev.x<WW-10){
+        const q={x:ev.x,y:ev.y},advance=aiFoeD(c,c)-aiFoeD(q,c);
+        if(advance>48&&aiFoeD(q,c)>35&&!tarUnder(q))consider(WK.craft,a,p,Math.min(5,advance/50),ev);
+      }
       if(useCham&&ev.apex)cham.push({a,p,apex:ev.apex});
     }
     if(++cnt%3===0)yield;
@@ -7822,11 +7997,91 @@ function* aiThink(c,lvl,out){
     cham.forEach(s=>{s.d=Math.min(...en.map(e=>Math.abs(e.x-s.apex.x)));});
     cham.sort((u,v)=>u.d-v.d);
     const lim=Math.min(lvl==='geek'?160:60,cham.length);
-    for(let i=0;i<lim;i++){const s=cham[i];let sc=0;for(let m=0;m<7;m++){const[dvx,dvy]=miniVel(m);const ev=simFrom({x:s.apex.x,y:s.apex.y,vx:s.apex.vx+dvx,vy:s.apex.vy+dvy,owner:null,team:c.team,age:.5},wind);sc+=scoreImpact(MINI,ev,c,lvl,true,mm);}consider(WK.chameau,s.a,s.p,sc-cost(WK.chameau,lvl,team));if(i%8===7)yield;}
+    for(let i=0;i<lim;i++){const s=cham[i];let sc=0;for(let m=0;m<7;m++){const[dvx,dvy]=miniVel(m);const ev=simFrom({x:s.apex.x,y:s.apex.y,vx:s.apex.vx+dvx,vy:s.apex.vy+dvy,owner:null,team:c.team,age:.5},wind);sc+=scoreImpact(MINI,ev,c,lvl,true,mm);}consider(WK.chameau,s.a,s.p,sc-(sought(WK.chameau)?0:cost(WK.chameau,lvl,team)));if(i%8===7)yield;}
   }
   return out.best;
 }
 // niveau d'IA : « mout » (histoire facile) joue comme Noob, en visant encore plus mal
+// V34.46 : décisions par tour. Les simulations et l'animation emploient les mêmes prises.
+function aiSkill(c){
+ const base=({mout:0,noob:.24,bon:.62,geek:1})[c.aiLvl||c.team.type]??.4;
+ return G.story?base*.35+({mout:0,biere:.32,garde:.68,tintin:1}[G.story.level]??.32)*.65:base;
+}
+function hookAt(x,y,ux,uy){
+ for(const off of [0,2,-2,4,-4]){const ax=x-uy*off,ay=y+ux*off;if(solid(ax,ay))return {ax,ay}}
+ return null;
+}
+function hookLedge(c,ax,ay,ai){
+ for(const dx of [0,-4,4,-8,8,-12,12,-16,16]){
+  const x=Math.round(ax+dx);
+  for(let up=-8;up<=48;up++){
+   const y=Math.round(ay)-up;
+   if(feetC(x,y,c)||!feetC(x,y+1,c)||csol(x,y-HH+1)||csol(x,y-MID))continue;
+   if(ai&&(x<10||x>WW-11||y>WATER-22||!stableFoot(c,x,y,true)||tarUnder({x,y})||G.chars.some(o=>o!==c&&!o.dead&&!o.hidden&&Math.hypot(o.x-x,o.y-y)<13)))continue;
+   return {x,y};
+  }
+ }
+ return null;
+}
+function aiHookPlan(c,dir=0){
+ if(c.air||c.roped||G.rope||G.walkLeft<20||G.timer<6||G.ropeN>=ROPE_MAX||G.mode==='entrainement')return null;
+ const max=Math.min(ROPE_RANGE-2,(G.walkLeft-8)*1.75),step=560*DT/Math.ceil(560*DT);
+ let best=null,score=0;const origin=aiFoeD(c,c),trapped=tarUnder(c);
+ for(const side of dir?[dir]:[-1,1])for(let deg=2;deg<=82;deg+=3){
+  const angle=side>0?-deg*DEG:deg*DEG-Math.PI,ux=Math.cos(angle),uy=Math.sin(angle);
+  let x=c.x+6*ux,y=c.y-MID+6*uy;
+  for(let d=step;d<=max;d+=step){
+   x+=ux*step;y+=uy*step;
+   if(x<1||x>=WW-1||y<0||y>=WATER)break;
+   const h=hookAt(x,y,ux,uy);if(!h)continue;
+   if(d<8)break;
+   const q=hookLedge(c,h.ax,h.ay,true);if(!q)break;
+   const gain=c.y-q.y,dist=Math.abs(q.x-c.x);
+   if(gain<9||dist<5||Math.hypot(gain,dist)>G.walkLeft*1.9)break;
+   const closing=clamp(origin-aiFoeD(q,c),-95,100),near=aiFoeD(q,c);
+   const val=gain*.52+closing*.22+aiSpotBase(q,c,aiLv(c))+ (trapped?20:0) - (near<36?22:0) - (closing< -30?12:0);
+   if(val>score){score=val;best={angle,x:q.x,y:q.y}}
+   break;
+  }
+ }
+ return best;
+}
+function tryAIHook(c,dir=0){
+ if(!G.aiHookAllowed||G.aiHookTries>=2||G.aiLastHookX!=null&&Math.abs(G.aiLastHookX-c.x)<5)return false;
+ const goal=aiHookPlan(c,dir);if(!goal)return false;
+ G.aiLastHookX=c.x;G.aiHookTries++;
+ G.ai={phase:'grapple',goal,t:0,angle:G.aim.angle,launched:false};return true;
+}
+function aiHookTick(ai,c,dt){
+ ai.t+=dt;
+ if(!ai.launched){
+  if(c.air||G.timer<5||G.walkLeft<10){aiThinkStart();return}
+  const f=Math.min(1,ai.t/.34);G.aim.angle=lerp(ai.angle,ai.goal.angle,f);G.aim.power=f*.58;c.facing=ai.goal.x>c.x?1:-1;
+  if(f<1)return;
+  const t=c.team;t.prevWeapon=t.weapon;
+  fireRope(c,ai.goal.angle,1);ai.launched=true;G.aim.power=0;G.pickable=false;
+  return;
+ }
+ if(G.rope||c.air&&ai.t<5)return;
+ if(!c.air&&G.timer>7&&G.walkLeft>26&&G.ropeN<ROPE_MAX&&Math.random()<aiSkill(c)*.56&&tryAIHook(c))return;
+ G.ai={phase:'settle',t:0};
+}
+function aiPickup(t,k){
+ if(!G.story||t.type==='human')return;
+ const bag=t.crateAmmo||(t.crateAmmo={});bag[k]=(bag[k]||0)+1;
+}
+function aiUseLoot(t,k){
+ if(t.crateAmmo?.[k]>0&&--t.crateAmmo[k]<=0)delete t.crateAmmo[k];
+}
+function aiGlider(c){
+ const t=c.team;if(!G.story||!t.crateAmmo?.sousbock||!(t.ammo.sousbock>0)||c.glider)return;
+ if(Math.random()<.2+.76*aiSkill(c)){c.glider=true;t.ammo.sousbock--;aiUseLoot(t,'sousbock');}
+}
+function aiCrateChoices(c,avail){
+ if(!G.story||!c.team.crateAmmo)return [];
+ const pick=avail.filter(w=>c.team.crateAmmo[w.k]>0&&!w.util&&(!w.self||c.hp>w.self));
+ return pick.length&&Math.random()<.14+.81*aiSkill(c)?pick:[];
+}
 function aiLv(c){const l=c.aiLvl||c.team.type;return l==='mout'?'noob':l;}
 function aiThinkStart(){const c=G.active,out={best:null};G.ai={phase:'think',out,gen:aiThink(c,aiLv(c),out),done:false,delay:.45,t:0};}
 // déplacements de l'IA, différents selon le niveau :
@@ -7853,7 +8108,7 @@ function aiDropLand(q,dir){let x=q.x,y=q.y,vx=dir*25,vy=0;
     if(ny>=WATER-12||nx<8||nx>WW-8)return null;x=nx;y=ny;}return null;}
 // saut depuis un point de la marche simulée (prudent : refusé s'il touche un mur ou atterrit trop fort)
 // (même physique qu'un saut réel : appui au rebord jusqu'à 12 px, glissement contre une paroi, choc de tête)
-function aiJumpLand(c,q,dir){if(c.st.ivre)return null;const f=(c.st.lent>0?.6:1)*(onGoo(q)?.45:1)*perkJump(c);let x=q.x,y=q.y-1,vx=dir*81*f,vy=-JUMP_V*f;
+function aiJumpLand(c,q,dir){if(c.st.ivre)return null;const f=(c.st.lent>0?.6:1)*(tarUnder(q)?.5:onGoo(q)?.45:1)*perkJump(c);let x=q.x,y=q.y-1,vx=dir*81*f,vy=-JUMP_V*f;
   for(let i=0;i<200;i++){vx+=G.wind*WIND_ACC*DT;vy=Math.min(vy+GRAV*DT,520);let nx=x+vx*DT,ny=y+vy*DT;const sg=Math.sign(nx-x);
     if(sg&&bodyX(nx,ny,sg)){let up=0;for(let k=1;k<=12;k++)if(!bodyX(nx,ny-k,sg)&&!headHit(nx,ny-k)&&!feetC(nx,ny-k,q)){up=k;break;}if(up){if(up>2){ny-=2;nx=x;}else ny-=up;if(vy>0)vy=0;}else nx=x;}
     if(ny<y&&headHit(nx,ny)){vy=0;ny=y;}
@@ -7863,15 +8118,15 @@ function aiJumpLand(c,q,dir){if(c.st.ivre)return null;const f=(c.st.lent>0?.6:1)
 // Approximation prudente d'un saut (vent, perks, obstacles et réception).
 function safeAIJump(c,dir,h=81,v=JUMP_V,npc=false){
   if(c.air||(!npc&&(c.st.ivre||G.walkLeft<JUMPCOST)))return false;
-  const f=npc?1:(c.st.lent>0?.6:1)*(onGoo(c)?.45:1)*perkJump(c);let x=c.x,y=c.y-1,vx=dir*h*f,vy=-v*f;
+  const f=npc?1:(c.st.lent>0?.6:1)*(tarUnder(c)?.5:onGoo(c)?.45:1)*perkJump(c);let x=c.x,y=c.y-1,vx=dir*h*f,vy=-v*f;
   for(let i=0;i<160;i++){vx+=G.wind*WIND_ACC*DT;vy+=GRAV*DT;const nx=x+vx*DT,ny=y+vy*DT;
     if(nx<8||nx>WW-8||ny>=Math.min(WATER-10,WH-2)||headHit(nx,ny)||(vx&&bodyX(nx,ny,Math.sign(vx))))return false;
     if(vy>=0&&feetC(nx,ny,c)){for(let k=1;k<=6;k++)if(stableFoot(c,nx,Math.floor(ny)-k,false))return vy<250;return false;}
     x=nx;y=ny;
   }return false;
 }
-function aiSpotBase(p,c,lvl){let v=0;const near=(o)=>Math.abs(o.x-p.x)<=9&&o.y>=p.y-20&&o.y<=p.y+9,K=T.castle;
-  for(const g of G.gifts)if(!g.air&&near(g))v+=14;
+function aiSpotBase(p,c,lvl){let v=tarUnder(p)?-25:0;const near=(o)=>Math.abs(o.x-p.x)<=9&&o.y>=p.y-20&&o.y<=p.y+9,K=T.castle;
+  for(const g of G.gifts)if(!g.air&&near(g))v+=G.story?14+aiSkill(c)*9:14;
   for(const g of G.vests)if(!g.air&&near(g))v+=10;
   for(const a of G.apples)if(near(a))v+=Math.min(10,mhp(c)-c.hp)*.9;
   for(const k of G.kegs)if(!k.air&&near(k))v+=6;
@@ -7935,11 +8190,14 @@ function brStoryTarget(c){
   s.brTarget={turn:G.turnCount,other};return other;
 }
 function startAI(){const c=G.active,lv=aiLv(c);brStoryTarget(c);
+  G.aiHookAllowed=Math.random()<.10+.80*aiSkill(c);G.aiHookTries=0;G.aiLastHookX=null;
+  aiGlider(c);if(tryAIHook(c))return;
   if(lv==='geek'){const out={best:null};G.ai={phase:'plan',out,gen:aiPlanGeek(c,out),done:false};return;}
   if(lv==='noob'){const wps=aiPlanNoob(c);if(!wps)return aiThinkStart();G.ai={phase:'move',tg:wps.shift(),wps,t:0,tt:0,wait:0,lx:c.x,lt:0,jumped:false};G.ai.drop=!!G.ai.tg.drop;return;}
   const tg=aiPlanMove(c);if(!tg)return aiThinkStart();G.ai={phase:'move',tg,t:0,lx:c.x,lt:0,jumped:false,drop:!!tg.drop};}
 function updateAI(dt){
   const ai=G.ai,c=G.active;if(!ai||!c)return;
+  if(ai.phase==='grapple'){aiHookTick(ai,c,dt);return;}
   if(ai.phase==='plan'){const t0=performance.now();
     while(!ai.done&&performance.now()-t0<aiBudget){if(ai.gen.next().done)ai.done=true;}
     aiBudget-=performance.now()-t0;
@@ -7956,7 +8214,7 @@ function updateAI(dt){
       ai.phase='settle';ai.t=0;return;}
     if(ai.tg.hop&&Math.random()<dt*1.3){const d=Math.sign(dx);const j=Math.random()<.25?0:d;if(safeAIJump(c,j)){jump(c,j);ai.tg.hop=Math.random()<.4;return;}}
     walk(c,Math.sign(dx),dt);
-    ai.lt+=dt;if(ai.lt>.4){if(Math.abs(c.x-ai.lx)<1.5){if((ai.jn||0)<2&&G.walkLeft>=JUMPCOST&&(safeAIJump(c,Math.sign(dx))||aiJumpLand(c,c,Math.sign(dx)))){ai.jn=(ai.jn||0)+1;ai.jumped=true;jump(c,Math.sign(dx));}else{ai.phase='settle';ai.t=0;}}ai.lx=c.x;ai.lt=0;}
+    ai.lt+=dt;if(ai.lt>.4){if(Math.abs(c.x-ai.lx)<1.5){if(tryAIHook(c,Math.sign(dx)))return;if((ai.jn||0)<2&&G.walkLeft>=JUMPCOST&&(safeAIJump(c,Math.sign(dx))||aiJumpLand(c,c,Math.sign(dx)))){ai.jn=(ai.jn||0)+1;ai.jumped=true;jump(c,Math.sign(dx));}else{ai.phase='settle';ai.t=0;}}ai.lx=c.x;ai.lt=0;}
     return;}
   if(ai.phase==='settle'){if(!ai.faced){ai.faced=true;let o=null,od=1e9;for(const q of G.chars)if(!q.dead&&!q.hidden&&q!==c&&foe(q.team,c.team)){const d=Math.abs(q.x-c.x);if(d<od){od=d;o=q;}}if(o&&!c.air)c.facing=o.x>=c.x?1:-1;}
     ai.t+=dt;if(!c.air&&ai.t>.25)aiThinkStart();return;}
@@ -7965,17 +8223,18 @@ function updateAI(dt){
     while(!ai.done&&performance.now()-t0<aiBudget){if(ai.gen.next().done)ai.done=true;}
     aiBudget-=performance.now()-t0;
     if((ai.done&&ai.delay<=0)||G.timer<1.6){
-      const t=c.team,lvl=aiLv(c),mo=(c.aiLvl||t.type)==='mout';let b=ai.out.best;
+      aiGlider(c);const t=c.team,lvl=aiLv(c),mo=(c.aiLvl||t.type)==='mout';let b=ai.out.best;
       // arme invalide (interdite, épuisée) : repli sur une arme autorisée, sinon fin de tour propre
       if(!b||!aiOk(c,b.w.k)){const fw=aiOk(c,'bouteille')?WK.bouteille:WEAPONS.find(w=>aiOk(c,w.k)&&!w.melee&&!w.grapple&&!w.equip);if(!fw){aiSkip();return;}b={w:fw,a:c.facing>0?-.8:-Math.PI+.8,p:.6,s:-9};}
       // secouer quand aucun bon tir n'existe
       const sk=['placebo','houleuse','delorean'].find(k=>aiOk(c,k)&&shakeReady(t,WK[k]));
-      if(!Object.keys(shakeSlots(t)).length&&sk&&((lvl!=='noob'&&b.s<1.2)||(lvl==='noob'&&Math.random()<.05))){t.weapon=sk;startShake();if(G.state!=='aim'){ai.phase='done';return;}}
+      if(!t.crateAmmo?.[b.w.k]&&!Object.keys(shakeSlots(t)).length&&sk&&((lvl!=='noob'&&b.s<1.2)||(lvl==='noob'&&Math.random()<.05))){t.weapon=sk;startShake();if(G.state!=='aim'){ai.phase='done';return;}}
       const nz=mo?[26,.42]:{noob:[17,.28],bon:[7,.12],geek:[1,.02]}[lvl],oops=lvl==='noob'&&Math.random()<(mo?.4:.2)?rand(-25,25)*(mo?1.5:1):0;
       ai.ta=b.a+(rand(-nz[0],nz[0])+oops)*DEG;ai.tp=clamp(b.p*(1+rand(-nz[1],nz[1])),.15,1);
       t.weapon=b.w.k;const cc=!!(b.ccu&&ccuAI(c)&&shakeLive(t,b.w.k));
       if(!aiShotSafe(c,b.w,ai.ta,ai.tp,cc)){
         let found=false;for(let i=0;i<5;i++){const aa=cc?b.a+rand(-nz[0],nz[0])*DEG:clamp(b.a+rand(-nz[0],nz[0])*DEG,-Math.PI+.02,-.02),pp=clamp(b.p*(1+rand(-nz[1],nz[1])),.15,1);if(aiShotSafe(c,b.w,aa,pp,cc)){ai.ta=aa;ai.tp=pp;found=true;break;}}
+        if(!found&&t.crateAmmo?.[b.w.k]&&aiShotSafe(c,b.w,b.a,b.p,cc)){ai.ta=b.a;ai.tp=b.p;found=true;}
         if(!found){aiSkip();return;}
       }
       G.ccuOn=cc?b.w.k:null;ai.phase='aim';ai.t=0;ai.a0=G.aim.angle;c.facing=Math.cos(ai.ta)>=0?1:-1;
@@ -8021,6 +8280,7 @@ function update(dt){
       }
     }else if(G.state==='shake')updShake(dt);
     else if(G.state==='resolve')updateResolve(dt);
+    advanceTar();
     for(const c of G.chars)updateChar(c,dt);
     updDying(dt);
     if(G.blasts&&G.blasts.length){for(const b of G.blasts)b.t+=dt;G.blasts=G.blasts.filter(b=>b.t<.95);}
@@ -8210,6 +8470,7 @@ function render(){
   drawBuildingBack(X,Y,vw,vh);
   drawFgEdge(X,Y,vw,vh);
   blit(ctx,T.cv,X,Y,vw,vh);
+  drawTar(X,Y,vw,vh);
   // La marge de cadrage n'est pas du terrain jouable : matérialiser les limites réelles.
   if(!COARSE&&G&&!G.demo&&!G.story){for(const side of [-1,1]){
     const edge=(side<0?0:WW)-X;if(side<0?edge<=0:edge>=vw)continue;
@@ -8242,7 +8503,7 @@ function render(){
     else{ctx.fillStyle='rgba(18,13,10,.25)';ctx.fillRect(vx,Math.round(v.y-Y)+1,9,1);}
     ctx.drawImage(SPR.gift,vx,vy);}
   // fûts
-  for(const k of G.kegs){const kx=Math.round(k.x-X)-6,ky=Math.round(k.y-Y)-15;ctx.fillStyle='rgba(18,13,10,.28)';ctx.fillRect(kx+1,Math.round(k.y-Y)+1,10,1);ctx.drawImage(SPR.keg,kx,ky);}
+  for(const k of G.kegs){const kx=Math.round(k.x-X)-6,ky=Math.round(k.y-Y)-15;ctx.fillStyle='rgba(18,13,10,.28)';ctx.fillRect(kx+1,Math.round(k.y-Y)+1,10,1);ctx.drawImage(wSpr(WK.fut),kx,ky);}
   // pommes
   for(const a of G.apples){const ax=Math.round(a.x-X)-3,ay=Math.round(a.y-Y)-7+(a.air?0:Math.round(Math.sin(a.bob)*.6));ctx.fillStyle='rgba(18,13,10,.25)';ctx.fillRect(ax+1,Math.round(a.y-Y)+1,5,1);ctx.drawImage(SPR.apple,ax,ay);}
   // renard
@@ -8562,7 +8823,7 @@ function updHud(){
   G.teams.forEach((tt,i)=>{const v=tt.chars.reduce((s,ch)=>s+(ch.dead?0:ch.hp),0)/tt.chars.reduce((s,ch)=>s+mhp(ch),0)*100;const k='bar'+i;if(hudPrev[k]!==v){hudPrev[k]=v;$(k).style.width=v+'%';}});
   drawTurnOrder();
   const w=WK[t.weapon],n=t.ammo[w.k],live=shakeLive(t,w.k);
-  setTxt('wname',wName(w));{const cnt=w.grapple?'×'+Math.max(0,ROPE_MAX-(G.ropeN||0)):w.melee&&!flickReady(t)?'Recharge':n===Infinity?'∞':'×'+n;setTxt('wcnt',cnt);const lab=I18N.msg((live?"text.canette.en.main.arg0.arg1.secouee.2.changer.de.c.4caaa0f9":"text.canette.en.main.arg0.arg1.changer.de.canette.a5d8c2e2"),wName(w),cnt);if(hudPrev.wlab!==lab){hudPrev.wlab=lab;I18N.attribute($('wbtn'),"aria-label",()=>(lab));$('wbtn').classList.toggle('shk',!!live);}}
+  setTxt('wname',wName(w));{const cnt=w.grapple?'×'+Math.max(0,ROPE_MAX-(G.ropeN||0)):w.melee&&!flickReady(t)?'Recharge':n===Infinity?'∞':'×'+n;setTxt('wcnt',cnt);const lab=I18N.msg((live?"text.canette.en.main.arg0.arg1.secouee.2.changer.de.c.4caaa0f9":"text.canette.en.main.arg0.arg1.changer.de.canette.a5d8c2e2"),wName(w),cnt,live?shakeLabel(w):"");if(hudPrev.wlab!==lab){hudPrev.wlab=lab;I18N.attribute($('wbtn'),"aria-label",()=>(lab));$('wbtn').classList.toggle('shk',!!live);}}
   {const ik=w.k+(w.bottle&&crafty()?'c':'');if(hudPrev.wimg!==ik){hudPrev.wimg=ik;$('wimg').src=wheelIcon(w);$('wbtn').classList.toggle('beer',!w.melee&&!w.grapple&&!w.util&&!w.equip);}}
   // V34.24 : bouton C.C.U. (seulement avec une bière secouée, une fois débloqué)
   if(G.story&&G.story.ccuNew&&G.state==='aim'&&!VN.on&&!$('app').classList.contains('cine')&&($('sumC').hidden||G.time-(G.story.ccuT=G.story.ccuT||G.time)>5)){G.story.ccuNew=false;ccuAnnounce();}
@@ -8570,7 +8831,7 @@ function updHud(){
       try{if(!localStorage.getItem('gabswar-ccutip')){localStorage.setItem('gabswar-ccutip','1');(G.tipSeen=G.tipSeen||{}).bCCU=1;setTimeout(()=>{if(!b.hidden)btnTip(b,'Transforme une bière secouée en tir rectiligne.');},260);}}catch(_){}}}
     else if(sv&&performance.now()-(hudPrev.ccuT||0)>300){hudPrev.ccuT=performance.now();ccuPlace();}}
   const on=canControl();$('bPass').disabled=!canPassTurn();const cc=on?'':'off';if(hudPrev.ctrl!==cc){hudPrev.ctrl=cc;$('ctrl').className=cc;}
-  const sh=!canShake(),charged=!!shakeSlots(t)[w.k],shKey=sh+'|'+charged;if(hudPrev.sh!==shKey){hudPrev.sh=shKey;$('bShake').disabled=sh;I18N.text($('bShake').querySelector('small'),()=>(charged?'Secouée':'Secouer'));I18N.attribute($('bShake'),"title",()=>(charged?'Déjà secouée : lance cette bière avant de la secouer à nouveau.':'Secouer : passe le tour, rayon ×2 au prochain lancer'));I18N.attribute($('bShake'),"aria-label",()=>($('bShake').title));}
+  const sh=!canShake(),charged=!!shakeSlots(t)[w.k],shKey=sh+'|'+charged;if(hudPrev.sh!==shKey){hudPrev.sh=shKey;$('bShake').disabled=sh;I18N.text($('bShake').querySelector('small'),()=>(charged?'Secouée':'Secouer'));I18N.attribute($('bShake'),"title",()=>(charged?'Déjà secouée : lance cette bière avant de la secouer à nouveau.':'Secouer termine le tour. Dégâts +40 % (+20 % pour La Maudite). Rayon ×2 hors C.C.U.'));I18N.attribute($('bShake'),"aria-label",()=>($('bShake').title));}
   {const tr=G.mode==='entrainement';if(hudPrev.trn!==tr){hudPrev.trn=tr;$('bG').hidden=tr;$('bJ').hidden=tr;$('joy').style.visibility=tr?'hidden':'';}const left=Math.max(0,ROPE_MAX-(G.ropeN||0)),eq=t.weapon==='decap'||!!G.rope,gd=tr||!canControl()||(!eq&&(left<=0||G.walkLeft<10)),k=left+(gd?'d':'')+(eq?'e':'');if(hudPrev.gd!==k){hudPrev.gd=k;$('bG').disabled=gd;$('bG').classList.toggle('on',eq);$('bG').classList.toggle('cancel',eq);I18N.text($('bG').querySelector('small'),()=>(eq?'Annuler':'Grappin'));I18N.text($('bGc'),()=>(left));I18N.attribute($('bG'),"aria-label",()=>(I18N.msg(eq?(left>1?'text.grappin.decapsuleur.arg0.restants.appuyer.pour.a.700224a2':'text.grappin.decapsuleur.arg0.restant.appuyer.pour.an.a0c93422'):(left>1?'text.grappin.decapsuleur.arg0.restants.44366a51':'text.grappin.decapsuleur.arg0.restant.7834e9d9'),left)));}}
   if(on&&G.aim.drag&&hudPrev.aimT!==G.turnCount){hudPrev.aimT=G.turnCount;if(aimHintN<99){aimHintN++;try{localStorage.setItem('gabswar-aimhint',String(aimHintN));}catch(_){}}}
   const hint=!(on&&!G.aim.drag&&!cam.free&&G.turnCount<=6&&aimHintN<3&&(G.story?!!G.story.ch.tuto:(!!G.tuto||!tutoDone())));if(hudPrev.hint!==hint){hudPrev.hint=hint;$('hint').hidden=hint;}
@@ -8608,7 +8869,7 @@ $('toast').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagati
 function drawFlash(id,t,s,col,ms){const el=$(id);el.style.setProperty('--to',isDark(col)?LIGHT_OL:id==='banner'&&G?.active?.team?.aura?INK:'transparent');if(id==='banner'){const hero=G&&G.story&&G.active&&G.active.hero;I18N.write($('bnT'),()=>hero==='bleu'?Story.heroDisplay(t):hero?I18N.source(t):String(t));}else I18N.text($('tsT'),()=>flashPart(t));I18N.text($(id==='banner'?'bnS':'tsS'),()=>flashPart(s));el.style.setProperty('--tc',col);el.classList.add('on');clearTimeout(flashT[id]);flashT[id]=setTimeout(()=>el.classList.remove('on'),ms);}
 function openPanel(){if(G&&G.tf)G.tf.panel=true;
   if(!canControl())return;const t=G.active.team;
-  const c=G.active;I18N.html($('wgrid'),()=>(WEAPONS.filter(w=>!w.grapple&&wUnl(w,t)).map(w=>{const n=t.ammo[w.k],live=shakeLive(t,w.k),off=!weaponReady(t,w.k)||(w.equip&&c.glider)||(w.grapple&&G.ropeUsed);return`<button class="wc${t.weapon===w.k?' sel':''}" data-k="${w.k}"${off?' disabled':''}><img src="${wIcon(w)}" alt=""><span class="n">${escH([wName(w),live?'×2':'',w.equip&&c.glider?'équipé':'',w.grapple&&G.ropeUsed?'déjà utilisé':''].filter(Boolean).map(x=>I18N.source(x)).join(' · '))}</span><span class="q">${w.melee&&!flickReady(t)?'Recharge':n===Infinity?'∞':'×'+n}</span><span class="d">${escH(wEff(w))}</span></button>`;}).join('')));
+  const c=G.active;I18N.html($('wgrid'),()=>(WEAPONS.filter(w=>!w.grapple&&wUnl(w,t)).map(w=>{const n=t.ammo[w.k],live=shakeLive(t,w.k),off=!weaponReady(t,w.k)||(w.equip&&c.glider)||(w.grapple&&G.ropeUsed);return`<button class="wc${t.weapon===w.k?' sel':''}" data-k="${w.k}"${off?' disabled':''}><img src="${wIcon(w)}" alt=""><span class="n">${escH([wName(w),live?shakeLabel(w):'',w.equip&&c.glider?'équipé':'',w.grapple&&G.ropeUsed?'déjà utilisé':''].filter(Boolean).map(x=>I18N.source(x)).join(' · '))}</span><span class="q">${w.melee&&!flickReady(t)?'Recharge':n===Infinity?'∞':'×'+n}</span><span class="d">${escH(wEff(w,live))}</span></button>`;}).join('')));
   $('wp').hidden=false;G.panel=true;G.aim.drag=null;ptr.mode=null;
 }
 function closePanel(){$('wp').hidden=true;if(typeof WheelW!=='undefined'&&WheelW.open)WheelW.close();else if(G)G.panel=false;}
@@ -8803,7 +9064,7 @@ function pickW(k){if(!canControl())return false;const w=WK[k],c=G.active,t=c.tea
 $('wgrid').addEventListener('click',e=>{const b=e.target.closest('.wc');if(!b||b.disabled)return;if(pickW(b.dataset.k))closePanel();});
 // ---- roue des canettes : appuyer sur le bouton canette ouvre la roue ; glisser vers une canette et relâcher la choisit.
 // Un toucher bref la laisse ouverte (toucher une canette pour la choisir). Doigt immobile sur une canette : bulle d'explication.
-const WheelW=(()=>{const el=$('wheel'),items=$('whItems'),tip=$('whTip');let open=false,mode='',L=[],hi=-1,hiDown=-1,pid=null,t0=0,cx=0,cy=0,R=0,scaleW=1,watch=0,ms=false;
+const WheelW=(()=>{const el=$('wheel'),items=$('whItems'),tip=$('whTip');let byPad=false,open=false,mode='',L=[],hi=-1,hiDown=-1,pid=null,t0=0,cx=0,cy=0,R=0,scaleW=1,watch=0,ms=false;
   // en campagne : une case par canette débloquée (grisée si vide) ; en partie rapide : les canettes en stock
   const avail=()=>{const c=G.active,t=c.team;return WEAPONS.filter(w=>!w.grapple&&(G.story?wUnl(w,t):t.ammo[w.k]>0&&!(w.equip&&c.glider)));};
   const usable=w=>{const c=G.active,t=c.team;return weaponReady(t,w.k)&&!(w.equip&&c.glider);};
@@ -8818,12 +9079,12 @@ const WheelW=(()=>{const el=$('wheel'),items=$('whItems'),tip=$('whTip');let ope
     const pad=32*scaleW;
     cx=Math.max(R+pad,Math.min(A.width-R-pad,cs.x));cy=Math.max(R+pad,Math.min(A.height-R-pad,cs.y));
     L=W.map((w,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return{w,x:cx+R*Math.cos(a),y:cy+R*Math.sin(a)};});
-    I18N.html(items,()=>(L.map(o=>{const live=shakeLive(t,o.w.k);return`<div class="whi${t.weapon===o.w.k?' cur':''}${usable(o.w)?'':' off'}${live?' shk':''}${o.w.k==='noire'?' maud':''}" style="left:${o.x}px;top:${o.y}px${wheelDot(o.w)}"><img src="${wheelIcon(o.w)}" alt=""><i>${qty(t,o.w)}</i>${live?'<u>×2</u>':''}</div>`;}).join('')));
+    I18N.html(items,()=>(L.map(o=>{const live=shakeLive(t,o.w.k);return`<div class="whi${t.weapon===o.w.k?' cur':''}${usable(o.w)?'':' off'}${live?' shk':''}${o.w.k==='noire'?' maud':''}" style="left:${o.x}px;top:${o.y}px${wheelDot(o.w)}"><img src="${wheelIcon(o.w)}" alt=""><i>${qty(t,o.w)}</i>${live?'<u>'+(G.ccuOn===o.w.k?'+'+(o.w.apoc?20:40)+'%':'×2')+'</u>':''}</div>`;}).join('')));
     const rg=$('whRing');rg.style.left=cx+'px';rg.style.top=cy+'px';rg.style.setProperty('--r',(R+34*scaleW)+'px');}
   // explication : tout de suite, pour la canette touchée ou survolée (sinon la canette en main)
   function info(){const t=G.active.team,o=L[hi],w=o?o.w:WK[t.weapon],A=appWH();if(!w){tip.hidden=true;return;}
     const ok=usable(w),act=!o?(mode==='drag'?'Glisse vers une canette, relâche pour la choisir':ms?'Survole une canette pour voir son effet':'Touche une canette pour voir son effet'):!ok?(w.melee&&!flickReady(t)?'Recharge : attends le prochain tour après celui-ci':w.equip&&G.active.glider?'Déjà équipé':'Plus en stock'):mode==='drag'?'Relâche pour la choisir':ms?'Clique pour la choisir':'Touche-la encore pour la choisir';
-    const sk=shakeLive(t,w.k);I18N.html(tip,()=>(`<small>${o?'':'En main'}</small><b>${escH(wName(w))} <em>${qty(t,w)}</em></b>${sk?'<span class="shk">Secouée : rayon ×2 au prochain lancer</span>':''}<span>${escH(I18N.msg("text.degats.arg0.5aec3a33",wDtxt(w)))}</span><p>${escH(wEff(w))}</p><i class="${o&&ok?'go':''}">${act}</i>`));tip.hidden=false;
+    const sk=shakeLive(t,w.k);I18N.html(tip,()=>(`<small>${o?'':'En main'}</small><b>${escH(wName(w))} <em>${qty(t,w)}</em></b>${sk?'<span class="shk">'+escH(shakeLabel(w))+'</span>':''}<span>${escH(I18N.msg("text.degats.arg0.5aec3a33",wDtxt(w,sk)))}</span><p>${escH(wEff(w,sk))}</p><i class="${o&&ok?'go':''}">${byPad&&ok?I18N.msg('pad.choose'):act}</i>`));tip.hidden=false;
     const gap=R+38*scaleW,rw=A.width-8-(cx+gap),lw=cx-gap-8,sw=Math.max(rw,lw);tip.style.width=sw>=190?Math.min(270,sw)+'px':'';
     const tw=tip.offsetWidth,th=tip.offsetHeight;let x,y;
     if(sw>=190){x=rw>=lw?cx+gap:cx-gap-tw;y=cy-th/2;}else{x=cx-tw/2;y=cy-gap-th>=8?cy-gap-th:cy+gap;}
@@ -8841,7 +9102,7 @@ const WheelW=(()=>{const el=$('wheel'),items=$('whItems'),tip=$('whTip');let ope
     if(i>=0){if(i===hiDown)choose(i);else setHi(i,true);return;}
     if(Math.hypot(x-cx,y-cy)>R+44*scaleW)close();}
   function onDown(e){if(!open||mode!=='tap')return;ms=e.pointerType==='mouse';e.preventDefault();e.stopPropagation();pid=e.pointerId;t0=performance.now();hiDown=hi;const[x,y]=rel(e),i=nearest(x,y);if(i>=0&&e.pointerType!=='mouse'&&i!==hi)hiDown=-9;}
-  function show(m,e){if(!canControl()||open)return;ms=!!(e&&e.pointerType==='mouse');SFX.init();if(G.tf)G.tf.panel=true;open=true;mode=m;hi=-2;el.hidden=false;G.panel=true;G.aim.drag=null;ptr.mode=null;build();setHi(-1,true);
+  function show(m,e){if(!canControl()||open)return;byPad=false;ms=!!(e&&e.pointerType==='mouse');SFX.init();if(G.tf)G.tf.panel=true;open=true;mode=m;hi=-2;el.hidden=false;G.panel=true;G.aim.drag=null;ptr.mode=null;build();setHi(-1,true);
     pid=e?e.pointerId:null;t0=performance.now();SFX.select();
     clearInterval(watch);watch=setInterval(()=>{if(!canControl())close();},200);}
   function close(){if(!open)return;open=false;el.hidden=true;tip.hidden=true;clearInterval(watch);pid=null;if(G)G.panel=false;}
@@ -8850,7 +9111,12 @@ const WheelW=(()=>{const el=$('wheel'),items=$('whItems'),tip=$('whTip');let ope
   $('wbtn').addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();show('drag',e);});
   $('wbtn').addEventListener('click',e=>{if(e.detail===0&&!open)show('tap',null);});
   addEventListener('keydown',e=>{if(open&&e.key==='Escape'){e.stopImmediatePropagation();close();}},true);
-  return{close,get open(){return open;}};})();
+  return{close,
+   openPad(){show('tap',null);byPad=true;if(open)setHi(L.findIndex(v=>v.w.k===G.active.team.weapon),true)},
+   point(x,y){if(open&&L.length){const a=Math.atan2(x,-y);setHi((Math.round(a*L.length/(Math.PI*2))+L.length)%L.length)}},
+   cycle(d){if(open&&L.length)setHi((hi+d+L.length)%L.length)},
+   confirm(){if(open&&hi>=0)choose(hi)},
+   get open(){return open;}};})();
 $('bMap').addEventListener('click',()=>{cancelCameraPointers();resetCameraControl();overview=!overview;zoomGoal=null;zoomAnc=null;if(!overview)zoomK=1;layout();$('bMap').classList.toggle('on',overview);});
 $('bSnd').addEventListener('click',()=>{SFX.on=!SFX.on;$('bSnd').classList.toggle('mute',!SFX.on);savePrefs();});
 $('bMus').addEventListener('click',()=>{SFX.init();SFX.music=!SFX.music;syncMus();savePrefs();});
@@ -9216,12 +9482,13 @@ function keyStatus(t){I18N.text($('keyboardStatus'),()=>(t));}
 function cancelKeyCapture(){if(keyCapture){keyCapture.button.classList.remove('listening');keyCapture=null;syncKeyboard();}resetKeys();}
 function beginKeyCapture(a,append,button){cancelKeyCapture();const b=$('keyboardGrid').querySelector('[data-action="'+a+'"]');const target=append?b.nextElementSibling:b;keyCapture={a,append,button:target};target.classList.add('listening');I18N.text(target,()=>('…'));target.focus();keyStatus(I18N.msg("text.appuie.sur.la.nouvelle.touche.pour.arg0.echap.an.2361e797",KEY_ACTIONS[a][0]));}
 function captureKey(e){if(!keyCapture||$('keyboardPane').hidden||$('prefs').hidden)return false;e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return true;const k=normalizedKey(e.key),{a,append}=keyCapture;if(k==='Escape'){cancelKeyCapture();keyStatus('Modification annulée.');return true;}if(e.ctrlKey||e.altKey||e.metaKey||!assignableKey(k)){keyStatus('Touche non disponible. Choisis une lettre, un chiffre, une flèche, Espace ou Tab.');return true;}const old=keyAction(k);if(old&&old!==a){keyStatus(I18N.msg("text.touche.deja.utilisee.pour.arg0.choisis.en.une.au.ff2bdefc",KEY_ACTIONS[old][0]));return true;}cfg.keys[a]=append?[...new Set([...cfg.keys[a],k])]:a==='pause'?['Escape',k]:[k];cancelKeyCapture();syncKeyboard();storeHandling();keyStatus('Touches enregistrées.');$('keyboardGrid').querySelector('[data-action="'+a+'"]').focus();return true;}
-function prefsView(which){cancelKeyCapture();$('prefMain').hidden=which!=='main';$('handlingPane').hidden=which!=='handling';$('keyboardPane').hidden=which!=='keyboard';I18N.text($('prefT'),()=>(which==='handling'?'Maniabilité':which==='keyboard'?'Touches Clavier':'Paramètres'));I18N.text($('prefClose'),()=>(which==='main'?'Fermer':'Retour'));$('prefs').querySelector('.helpc').scrollTop=0;if(which==='keyboard'){syncKeyboard();keyStatus('Les changements sont enregistrés automatiquement.');}}
+function prefsView(which){cancelKeyCapture();$('padPane').hidden=which!=='pad';$('prefMain').hidden=which!=='main';$('handlingPane').hidden=which!=='handling';$('keyboardPane').hidden=which!=='keyboard';I18N.text($('prefT'),()=>(which==='pad'?'Manette PC':which==='handling'?'Maniabilité':which==='keyboard'?'Touches Clavier':'Paramètres'));I18N.text($('prefClose'),()=>(which==='main'?'Fermer':'Retour'));$('prefs').querySelector('.helpc').scrollTop=0;if(which==='keyboard'){syncKeyboard();keyStatus('Les changements sont enregistrés automatiquement.');}}
 function openPrefs(from){prefFrom=from;prefsView('main');syncCfgUI();try{syncVol();}catch(_){}$('prefs').hidden=false;$('prefClose').focus();}
 function closePrefs(){prefsView('main');$('prefs').hidden=true;if(prefFrom)try{prefFrom.focus();}catch(_){}prefFrom=null;}
 $('prefOpen').addEventListener('click',()=>openPrefs($('prefOpen')));$('prefOpen2').addEventListener('click',()=>openPrefs($('prefOpen2')));
 $('pPrefs').addEventListener('click',()=>openPrefs($('pPrefs')));$('handlingOpen').addEventListener('click',()=>{prefsView('handling');$('joyT').focus();});$('keyboardOpen').addEventListener('click',()=>{prefsView('keyboard');$('keyboardGrid').querySelector('button').focus();});$('keyboardReset').addEventListener('click',()=>{cancelKeyCapture();cfg.keys=defaultKeys();syncKeyboard();storeHandling();keyStatus('Touches par défaut restaurées.');});
-function backPrefs(){if(!$('handlingPane').hidden||!$('keyboardPane').hidden){const id=$('handlingPane').hidden?'keyboardOpen':'handlingOpen';prefsView('main');$(id).focus();}else closePrefs();}
+$('padOpen').addEventListener('click',()=>{prefsView('pad');$('prefClose').focus()});
+function backPrefs(){if(!$('padPane').hidden){prefsView('main');$('padOpen').focus();return}if(!$('handlingPane').hidden||!$('keyboardPane').hidden){const id=$('handlingPane').hidden?'keyboardOpen':'handlingOpen';prefsView('main');$(id).focus();}else closePrefs();}
 $('prefClose').addEventListener('click',backPrefs);addEventListener('keydown',e=>{if(captureKey(e))return;if(e.key==='Escape'&&!$('prefs').hidden){e.stopImmediatePropagation();e.preventDefault();backPrefs();}},true);$('prefs').addEventListener('click',e=>{if(e.target===$('prefs'))closePrefs();});refreshKeyboardHelp();
 $('tNext').addEventListener('click',tutoNext);$('tutoReset').addEventListener('click',()=>{try{localStorage.removeItem(TUTO_KEY);}catch(_){}I18N.text($('tutoReset'),()=>('Le tuto s\u2019affichera à la prochaine partie'));});$('tSkip').addEventListener('click',tutoEnd);
 $('contB').addEventListener('click',()=>{if(document.activeElement)document.activeElement.blur();const c=contTarget();if(!c)return;if(c.k==='quick')resumeGame();else{SFX.init();Story.start(c.ch.id);}});
@@ -9259,7 +9526,7 @@ $('cfg').addEventListener('submit',playCfg);$('play').addEventListener('click',p
 // ---------- sauvegarde de la partie en cours (IndexedDB, sur l'appareil)
 // version du jeu calculée automatiquement à partir du code : une sauvegarde n'est reprise que si le jeu n'a pas changé depuis
 const GAME_VER=(()=>{let h=0x811c9dc5;for(const sc of document.querySelectorAll('script')){const t=sc.textContent;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}}return h.toString(36);})();
-const QUICK_COMPAT=['wgvkpk','gil20q','yha04m','ov6w16','188q9he','9jl7u1','1x15g0f','nkio0l','lr4anx','3bomwl','16cvic7','1hg9dpu','bp0btx','yf9b7j','1175mpj','1l9950l','fu85mc','gvscoo','xmnfb1','9t3yr0','1mb6v4g','qw4ba9','1vkvt3i','1kz4z3c','1ae5gmu','1f6za6q','y1r961','10ov8cc','faeeqa','1hzaw94','qv8dhg','1bedho3','b7zi4j','1wxn0cn','udaddb','1l3w9ma','1fy11mw','166o3vh','pmx6vn','1o1c9p5'];/* empreintes V33 à V34.40 (dont les versions ChatGPT et la V34.11 de Claude) : même format de partie rapide */const quickVersionOK=v=>v===GAME_VER||QUICK_COMPAT.includes(v);
+const QUICK_COMPAT=['wgvkpk','gil20q','yha04m','ov6w16','188q9he','9jl7u1','1x15g0f','nkio0l','lr4anx','3bomwl','16cvic7','1hg9dpu','bp0btx','yf9b7j','1175mpj','1l9950l','fu85mc','gvscoo','xmnfb1','9t3yr0','1mb6v4g','qw4ba9','1vkvt3i','1kz4z3c','1ae5gmu','1f6za6q','y1r961','10ov8cc','faeeqa','1hzaw94','qv8dhg','1bedho3','b7zi4j','1wxn0cn','udaddb','1l3w9ma','1fy11mw','166o3vh','pmx6vn','1o1c9p5','15mjofd','1rtqm5t','ml0wjb','hem1fr','rap8ea','1nmhjgn'];/* empreintes V33 à V34.47 (dont les versions ChatGPT et la V34.11 de Claude) : même format de partie rapide */const quickVersionOK=v=>v===GAME_VER||QUICK_COMPAT.includes(v);
 const SaveDB=(()=>{let db=null;const open=()=>new Promise((res,rej)=>{if(db)return res(db);if(!window.indexedDB)return rej(new Error('idb'));const r=indexedDB.open('gabswar',1);r.onupgradeneeded=()=>{r.result.createObjectStore('s');};r.onsuccess=()=>{db=r.result;res(db);};r.onerror=()=>rej(r.error);});
   const tx=(mode,fn)=>open().then(d=>new Promise((res,rej)=>{const t=d.transaction('s',mode),q=fn(t.objectStore('s'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);}));
   return{put:(k,v)=>tx('readwrite',st=>st.put(v,k)),get:k=>tx('readonly',st=>st.get(k)),del:k=>tx('readwrite',st=>st.delete(k))};})();
@@ -10905,7 +11172,27 @@ const Mini=(()=>{
   $('mSkip').addEventListener('click',e=>{e.stopPropagation();const c=g;if(!c||c.state!=='play'||!story)return;
     if(c.k==='ninja'){c.time=story.len;}else if(c.k==='concert'){if(c.jz)c.sob=Math.min(c.sob,60);c.t=0;}else if(c.k==='pinte'){if(c.sv){c.sat=100;c.pat=Math.max(c.pat,50);}c.t=0;}else if(c.k==='pong'){for(const q of c.theirs)q.on=false;c.sunk=10;checkEnd();}});
   addEventListener('resize',()=>{if(MINI_ON)setTimeout(fit,60);});
-  return{breweryBackdrop(){if(!bgBr)bgBr=brewBg();return bgBr;},pf,pfTeams,pfStart,pfRetry,pfBilan,altEnd,showCard:()=>card(kind,false),say:b=>bark(b),svc,svScene,svAct,svRetry,svBilan,SV,jazz,jzScene,jzAct,jzRetry,jzPost:f=>{if(story)story.post=f;},closeQuiet:()=>{story=null;close();},get jz(){return g&&g.jz?g:null;},JZ,rec:getRec,thumb(k){if(k==='pong'){if(!thB)thB=pongThumb();return thB;}if(k==='concert'){if(!bgC)bgC=concertBg();return bgC;}if(k==='pinte'){ensurePinteBg();return bgP;}ensureNinjaBg();return bgN;},songs:SONGS,open,close,get on(){return MINI_ON;},get g(){return g;},slice:(a,b)=>g&&ninjaSlice(a,b),throwAt:(d,u)=>g&&concertThrow(d,u),pinte:{down:pinteDown,up:pinteUp,AG,FT_IDEAL,heightOf},pong:{sim(speed,slope,spin,type,dk,ai,cur){const save=g;g={k:'pong',state:'sim',ph:'aim',time:0,mine:cur?save.mine.map(o=>Object.assign({},o)):rack(true),theirs:cur?save.theirs.map(o=>Object.assign({},o)):rack(false),opp:{x:0,tx:0,drunk:dk||0,hit:0,hop:0},me:{drunk:dk||0},type:type||'cloche',sunk:0,oppSunk:0,swats:0};if(ai)oppThrow();else pongThrow(speed,slope,spin);const b=g.ball;for(let i=0;i<600&&b.st==='fly';i++)ballStep(b,1/60);const r={st:b.st,msg:b.st==='in'?'IN':missMsg(b),rim:b.rim,bounces:b.bounces,cross:b.cross};g=save;return r;},throw:pongThrow,swat:p=>g&&swatTry(p,true),proj,BP,cam,down:p=>pongDown(p),move:p=>pongMove(p),up:p=>pongUp(p)}};
+  function padGesture(phase,pos){
+    const marker=$('padCursor'),p={x:pos.x,y:pos.y};
+    if(!g||g.state!=='play'){marker.hidden=true;return}
+    marker.hidden=phase==='cancel'||g.k==='pinte';
+    marker.style.left=(ox+p.x*sc)+'px';marker.style.top=(oy+p.y*sc)+'px';
+    marker.classList.toggle('held',phase==='down'||phase==='move');
+    if(phase==='hover')return;
+    if(phase==='cancel'){g.down=null;if(g.k==='ninja')closeStroke();if(g.k==='pinte')pinteUp();if(g.k==='pong'){g.hold=null;if(g.swat)g.swat.down=false}return}
+    if(g.k==='pinte'){if(phase==='down')pinteDown();if(phase==='up')pinteUp();return}
+    if(g.k==='pong'){if(phase==='down')pongDown(p);else if(phase==='move')pongMove(p);else pongUp(p);return}
+    if(g.k==='concert'){
+      if(phase==='down')g.down={...p,t:performance.now(),id:-2,cur:p};
+      else if(g.down?.id===-2){if(phase==='move')g.down.cur=p;else{if(p.y-g.down.y>-10)concertAim(p);else concertThrow(g.down,p);g.down=null}}
+      return;
+    }
+    if(g.k==='ninja'){
+      if(phase==='down'){g.stroke={cuts:[],combo:0,id:-2};trailPoint(g,p,true);g.last=p}
+      else if(g.stroke?.id===-2){if(phase==='move'){trailPoint(g,p);ninjaSlice(g.last,p);g.last=p}else closeStroke()}
+    }
+  }
+  return{pad:padGesture,breweryBackdrop(){if(!bgBr)bgBr=brewBg();return bgBr;},pf,pfTeams,pfStart,pfRetry,pfBilan,altEnd,showCard:()=>card(kind,false),say:b=>bark(b),svc,svScene,svAct,svRetry,svBilan,SV,jazz,jzScene,jzAct,jzRetry,jzPost:f=>{if(story)story.post=f;},closeQuiet:()=>{story=null;close();},get jz(){return g&&g.jz?g:null;},JZ,rec:getRec,thumb(k){if(k==='pong'){if(!thB)thB=pongThumb();return thB;}if(k==='concert'){if(!bgC)bgC=concertBg();return bgC;}if(k==='pinte'){ensurePinteBg();return bgP;}ensureNinjaBg();return bgN;},songs:SONGS,open,close,get on(){return MINI_ON;},get g(){return g;},slice:(a,b)=>g&&ninjaSlice(a,b),throwAt:(d,u)=>g&&concertThrow(d,u),pinte:{down:pinteDown,up:pinteUp,AG,FT_IDEAL,heightOf},pong:{sim(speed,slope,spin,type,dk,ai,cur){const save=g;g={k:'pong',state:'sim',ph:'aim',time:0,mine:cur?save.mine.map(o=>Object.assign({},o)):rack(true),theirs:cur?save.theirs.map(o=>Object.assign({},o)):rack(false),opp:{x:0,tx:0,drunk:dk||0,hit:0,hop:0},me:{drunk:dk||0},type:type||'cloche',sunk:0,oppSunk:0,swats:0};if(ai)oppThrow();else pongThrow(speed,slope,spin);const b=g.ball;for(let i=0;i<600&&b.st==='fly';i++)ballStep(b,1/60);const r={st:b.st,msg:b.st==='in'?'IN':missMsg(b),rim:b.rim,bounces:b.bounces,cross:b.cross};g=save;return r;},throw:pongThrow,swat:p=>g&&swatTry(p,true),proj,BP,cam,down:p=>pongDown(p),move:p=>pongMove(p),up:p=>pongUp(p)}};
 })();
 for(const[k,S]of Object.entries(Mini.songs))Music.ext(k,S.bpm,(st,t)=>S.fn(st,t,60/S.bpm/4,null));
 try{const p=JSON.parse(localStorage.getItem(PREF_KEY)||'null');if(p&&p.track&&musOpts().some(o=>o[0]===p.track&&o[1]))Music.track=p.track;else if(!p||!p.track)Music.track='polka';}catch(_){}syncMus();
@@ -11005,8 +11292,170 @@ updMiniBtn();
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||b.disabled)return;
     if(!b.closest('#setup,#opts,#prefs,#help,#pause,#over,#mini,#tuto,#stats,#minis'))return;SFX.init();play(b);},true);})();
 
+// Manette PC, disposition standard Gamepad. Les entrées sont lues une fois par image.
+const padState={x:0,down:false};
+const Pad=(()=>{
+ let last=[],id=null,enabled=true,armed=false,charge=0,preview=null,actor=null,turn=-1,angle=0,
+     chosen=null,navRoot=null,heldDir='',nextRepeat=0,hasInput=false,waitTrigger=false,miniDown=false,seenName=null;
+ const cursor={x:160,y:90};
+ const visible=e=>!!e&&!e.hidden&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+ const dead=x=>Math.abs(x||0)<.20?0:Math.sign(x)*Math.min(1,(Math.abs(x)-.20)/.80);
+ const clearFocus=()=>{if(chosen)chosen.classList.remove('padFocus');chosen=null;navRoot=null};
+ function releaseAim(){
+  if(preview&&G?.aim?.drag===preview){G.aim.drag=null;G.aim.power=0;G.aim.cancel=false}
+  armed=false;charge=0;preview=null;
+ }
+ function stopMini(){
+  if(miniDown&&MINI_ON)Mini.pad('cancel',cursor);
+  miniDown=false;if(!$('padCursor').hidden)$('padCursor').hidden=true;
+ }
+ function reset(){padState.x=0;padState.down=false;releaseAim();stopMini();clearFocus();actor=null;heldDir='';waitTrigger=true}
+ function forget(){reset();hasInput=false;last=[];id=null}
+ addEventListener('blur',forget);document.addEventListener('visibilitychange',()=>{if(document.hidden)forget()});
+ addEventListener('gamepaddisconnected',e=>{if(e.gamepad.index===id)forget()});
+ addEventListener('pointerdown',()=>{reset();hasInput=false},true);
+ addEventListener('keydown',()=>{reset();hasInput=false},true);
+ function status(name){
+  if(seenName===name)return;seenName=name;
+  const e=$('padStatus');e.classList.toggle('linked',!!name);
+  I18N.text(e,()=>name?I18N.msg('pad.connected',I18N.literal(name)):I18N.msg('pad.wait'));
+ }
+ function focus(e){
+  if(chosen&&e!==chosen)chosen.classList.remove('padFocus');
+  chosen=e;if(!e)return;
+  e.classList.add('padFocus');e.focus({preventScroll:true});e.scrollIntoView({block:'nearest',inline:'nearest'});
+ }
+ function menuRoot(){
+  for(const name of ['pickPop','auraPicker','lwWelcome','prefs','help','opts','vnLog','vnCh','pfSel','mcard','stEnd','over','pause','wp','stats','stChars','musPick','minis','story']){
+   const node=$(name);if(node&&!node.hidden&&visible(node))return node;
+  }
+  if(MINI_ON||VN.on)return null;
+  if(!app.classList.contains('play'))return $('setup').classList.contains('cfgv')?$('cfg'):$('home');
+  return null;
+ }
+ function menu(root,dir,press){
+  if(!hasInput)return;
+  const key=root.id;
+  if(press(1)||key==='pause'&&press(9)){
+    if(key==='pickPop')Pick.close();else if(key==='auraPicker')AuraPicker.close();
+    else if(key==='wp')closePanel();
+    else if(key==='vnCh')return;
+    else {const x=({cfg:'homeB',prefs:'prefClose',help:'helpClose',opts:'optClose',pause:'pResume',stats:'statsClose',story:'storyClose',stChars:'stCharsX',musPick:'musClose',minis:'minisClose',over:'oMenu',lwWelcome:'lwWelcomeOK',mcard:'mQuit',vnLog:'vnLogX',pfSel:'pfX'})[key];if(x&&$(x))$(x).click()}
+    clearFocus();return;
+  }
+  if(root===navRoot&&chosen&&chosen.isConnected&&!dir&&!press(0)&&!press(9))return;
+  const options=[...root.querySelectorAll('button:not(:disabled),select:not(:disabled),input[type=range],a[href],[role=button][tabindex]')].filter(visible);
+  if(!options.length)return;
+  if(root!==navRoot||!options.includes(chosen)){
+   navRoot=root;
+   const def=({home:'quickB',cfg:'play',pause:'pResume',lwWelcome:'lwWelcomeOK',mcard:'mGo',over:'oAgain',pfSel:'pfGo',stEnd:'seNext'})[key];
+   focus(options.find(b=>b.id===def)||options.find(b=>b.getAttribute('aria-selected')==='true')||options.find(b=>b.classList.contains('big'))||options[0]);
+  }
+  if(dir){
+   const horiz=dir==='R'||dir==='L',sign=dir==='L'||dir==='U'?-1:1;
+   if(horiz&&(chosen.type==='range'||chosen.tagName==='SELECT')){
+    if(chosen.type==='range')chosen.value=+chosen.value+sign*(+chosen.step||1);
+    else chosen.selectedIndex=(chosen.selectedIndex+sign+chosen.options.length)%chosen.options.length;
+    for(const type of ['input','change'])chosen.dispatchEvent(new Event(type,{bubbles:true}));return;
+   }
+   const rect=chosen.getBoundingClientRect();let score=Infinity,best=null;
+   for(const b of options){
+    if(b===chosen)continue;const r=b.getBoundingClientRect(),dx=r.left-rect.left+(r.width-rect.width)/2,dy=r.top-rect.top+(r.height-rect.height)/2;
+    const f=sign*(horiz?dx:dy),side=Math.abs(horiz?dy:dx);if(f<4)continue;
+    const weight=f+side*2.2;if(weight<score){score=weight;best=b}
+   }
+   focus(best||options[(options.indexOf(chosen)+sign+options.length)%options.length]);
+  }
+  if(press(0)||press(9)){
+   const target=chosen;target.click();
+   if(!target.isConnected||!visible(target))clearFocus();
+  }
+ }
+ function tick(now,dt){
+  padState.x=0;padState.down=false;
+  if(!enabled||document.hidden||!document.hasFocus()){if(id!==null)forget();return}
+  let pads;try{pads=navigator.getGamepads?.()}catch(_){enabled=false;forget();return}
+  let pad=null;if(pads)for(const p of pads)if(p&&p.connected!==false&&p.buttons.length>=8&&(!pad||p.index===id))pad=p;
+  if(!pad){if(id!==null)forget();status('');return}
+  status(pad.id||'Gamepad');
+  const down=Array.from(pad.buttons,b=>!!b&&(b.pressed||b.value>.32)),axes=pad.axes;
+  if(id!==pad.index){reset();id=pad.index;last=$('intro').hidden?down:[];waitTrigger=!!down[7]}
+  const was=last;last=down;const press=i=>down[i]&&!was[i];
+  const x=dead(axes[0]),y=dead(axes[1]),mag=Math.hypot(axes[2]||0,axes[3]||0),aim=dead(mag),
+    rx=aim?(axes[2]||0)*aim/mag:0,ry=aim?(axes[3]||0)*aim/mag:0;
+  if(down.some((v,i)=>v&&!was[i])||Math.abs(x)+Math.abs(y)>.18||aim>.18)hasInput=true;
+  if(!hasInput)return;
+  if(BeerTransition.busy){releaseAim();return}
+  if(!$('intro').hidden){if(press(0)||press(9))$('intro').click();return}
+  if(!$('outro').hidden){if(press(9))$('outSkip').click();return}
+  if(G?.replay){if(press(0)||press(9))finishReplay();return}
+  const nav=down[12]?'U':down[13]?'D':down[14]?'L':down[15]?'R':Math.max(Math.abs(x),Math.abs(y))<.54?'':Math.abs(x)>Math.abs(y)?x<0?'L':'R':y<0?'U':'D';
+  let dir='';if(nav&&(!heldDir||nav!==heldDir||now>nextRepeat)){dir=nav;nextRepeat=now+(nav===heldDir?145:345)}
+  heldDir=nav;
+  const root=menuRoot();
+  if(root){if(root.id==='prefs'&&!$('padPane').hidden&&dir){$('prefs').querySelector('.helpc').scrollTop+=(dir==='U'?-1:1)*96;}stopMini();releaseAim();waitTrigger=!!down[7];menu(root,dir,press);return}
+  clearFocus();
+  if(!$('sumC').hidden&&(press(0)||press(1))){Story.hideSum();return}
+  if(VN.on){if(press(0)||press(7))VN.tap();else if(press(9))$('vnS').click();return}
+  if(MINI_ON){
+   if(press(1)){stopMini();Mini.close();return}
+   const stick=aim>.08?[rx,ry]:[x,y],speed=down[6]?85:320;
+   cursor.x=clamp(cursor.x+stick[0]*speed*dt,1,319);cursor.y=clamp(cursor.y+stick[1]*speed*dt,1,179);
+   const held=!!(down[0]||down[7]);
+   Mini.pad(held?(miniDown?'move':'down'):(miniDown?'up':'hover'),cursor);miniDown=held;return;
+  }
+  stopMini();
+  if(!G||G.demo||G.replay||G.state==='over'){releaseAim();return}
+  if(press(9)){if(G.panel)closePanel();releaseAim();setPause(!G.paused);return}
+  if(!canControl()){releaseAim();waitTrigger=!!down[7];return}
+  if(actor!==G.active||turn!==G.turnCount){releaseAim();actor=G.active;turn=G.turnCount;angle=G.aim.angle;waitTrigger=!!down[7]}
+  if(WheelW.open){
+   releaseAim();waitTrigger=!!down[7];
+   if(press(1)||press(2)){WheelW.close();return}
+   if(aim>.4)WheelW.point(rx,ry);
+   else if(dir)WheelW.cycle(dir==='L'||dir==='U'?-1:1);
+   if(press(0))WheelW.confirm();return;
+  }
+  if(G.panel||ptr.mode||G.aim.drag&&G.aim.drag!==preview)return;
+  if(press(1)){releaseAim();waitTrigger=true;if(G.rope||G.active.team.weapon==='decap')grappleBtn();else if(G.ccuOn)ccuToggle();return}
+  if(press(4)){releaseAim();grappleBtn();return}
+  if(G.rope)return;
+  if(press(2)){releaseAim();WheelW.openPad();return}
+  if(press(3)&&canShake()){releaseAim();startShake();return}
+  if(press(5))ccuToggle();
+  if(press(10))recenter();
+  if(press(11))$('bMap').click();
+  if(press(8)){releaseAim();if(G.tuto&&!$('tuto').hidden)tutoNext();else passTurn();return}
+  if((press(14)||press(15))&&G.pickable){
+   const list=G.active.team.chars.filter(o=>!o.dead&&!o.hidden&&o.hp>0);
+   if(list.length>1){releaseAim();switchActive(list[(list.indexOf(G.active)+(press(14)?-1:1)+list.length)%list.length]);return}
+  }
+  padState.x=x;padState.down=y>.6||!!down[13];
+  if(press(0))jump(G.active,x);
+  const trigger=!!down[7];
+  if(waitTrigger){if(trigger)return;waitTrigger=false}
+  if(aim>.08){
+   const target=Math.atan2(ry,rx),delta=target-angle;
+   angle=down[6]?angle+Math.atan2(Math.sin(delta),Math.cos(delta))*Math.min(1,dt*3.5):target;
+   G.active.facing=Math.cos(angle)<0?-1:1;
+   if(!preview)recenter();
+  }
+  if(press(7)){armed=true;charge=0;G.pickable=false;recenter()}
+  if(armed&&trigger)charge=clamp(charge+dt/1.25,0,1);
+  if(armed&&!trigger){
+   const power=Math.max(.08,charge);releaseAim();G.aim.angle=angle;G.aim.power=power;fire(angle,power);return;
+  }
+  if(aim>.08||armed||preview){
+    const power=armed?Math.max(.08,charge):.10,s=charScreen(G.active),len=cancelR()+power*(pullMax()-cancelR());
+    preview={x:s.x-Math.cos(angle)*len,y:s.y-Math.sin(angle)*len};
+    Object.assign(G.aim,{angle,power,cancel:false,drag:preview});
+  }
+ }
+ return {tick,reset};
+})();
 function loop(now){
   Troph.pump();
+  Pad.tick(now,Math.min(.06,Math.max(0,(now-last)/1000)));
   if(MINI_ON){last=now;requestAnimationFrame(loop);return;}
   const dt=Math.min(.1,(now-last)/1000);last=now;aiBudget=5;
   if(G&&!G.paused){const sm=G.slowT>0?.3:1;if(G.slowT>0)G.slowT-=dt;app.classList.toggle('slow',G.slowT>0);
@@ -11294,7 +11743,7 @@ const STORY_TUTO=[
   {g:'Déplacement',t:'Se déplacer',dId:"text.ton.verre.actif.est.celui.qui.a.le.cercle.pointi.3929b021",d:'Ton verre actif est celui qui a le cercle pointillé. Marche {0}.',ok:()=>G.tf.walk},
   {g:'Saut',t:'Sauter',dId:"text.le.bouton.saut.ou.arg1.fait.sauter.ton.verre.en.99355130",d:'Le bouton Saut (ou {1}) fait sauter ton verre, en diagonale {2}.',ok:()=>G.tf.jump},
   {g:'Choisir une canette',t:'Choisir une canette',dId:"text.touche.changer.sur.le.bouton.canette.en.bas.a.dr.d5b3eba6",d:'Touche « Changer » sur le bouton canette en bas à droite : la roue des canettes s’ouvre autour de ton verre. Touche une canette pour lire son effet, touche-la encore pour la choisir. Pour l’instant, tu n’as que la Swaf, illimitée.',ok:()=>G.tf.panel},
-  {g:'Secouer une canette',t:'Secouer une canette',dId:"text.le.bouton.secouer.ou.arg4.secoue.la.canette.choi.7ef87be6",d:'Le bouton « Secouer » (ou {4}) secoue la canette choisie, Swaf comprise : ton tour se termine et, au prochain tour de ton équipe, son rayon est doublé jusqu’à son prochain lancer. Impossible de la secouer à nouveau avant de l’avoir lancée. Touche « Suivant » pour continuer sans secouer.',ok:()=>G.tf.shake},
+  {g:'Secouer une canette',t:'Secouer une canette',dId:"text.le.bouton.secouer.ou.arg4.secoue.la.canette.choi.7ef87be6",d:'« Secouer » (ou {4}) termine ton tour. Dès le tour suivant, dégâts +40 % (+20 % pour La Maudite), arrondis au supérieur. Rayon doublé sauf avec le C.C.U. Une seule secousse par lancer. Touche « Suivant » pour continuer sans secouer.',ok:()=>G.tf.shake},
   {g:'Explorer la carte',t:'Explorer la carte',dId:"text.glisse.ailleurs.sur.la.carte.pour.l.explorer.pin.d4e44101",d:'Glisse ailleurs sur la carte pour l’explorer, pince ou écarte deux doigts pour zoomer. « Recentrer » ramène sur ton verre.',ok:()=>G.tf.cam},
   {g:'Premier tir',t:'Viser et tirer',dId:"text.attrape.ton.verre.tire.le.en.arriere.comme.un.la.1516b42b",d:'Attrape ton verre, tire-le en arrière comme un lance-pierre, puis relâche. Ramène le doigt au centre (croix rouge) pour annuler.',ok:()=>G.tf.fire},
   {t:'Ivresse',dId:"text.chaque.biere.recue.en.coup.direct.sauf.la.placeb.d60c202a",d:'Chaque bière reçue en coup direct (sauf la Placebo, sans alcool) et chaque passage au bar rendent ton verre plus ivre : sa visée vacille et ses tirs deviennent moins précis, jusqu’à la fin du combat. Désactivable dans « Options de partie ».',skip:()=>!ivreOn()},
@@ -11384,7 +11833,7 @@ const Story=(()=>{const KEY='gabswar-histoire';let D=null;
     '6o':{loc:'La brasserie, le soir',cfg:{relief:'taverne',brew:true,tod:'soir',size:'proletaire',hp:25,seed:20266},heroes:['bleu','dr','vlad','turbine'],foes:{n:0,kind:'zep',hp:25,type:'noob',name:'Mini-zeppelins'},kegs:0,unl:['bouteille'],spawn:'lr',acts:{},run:s=>pfOffer(s)},
     epi0:{loc:'La brasserie',cfg:{relief:'taverne',brew:true,tod:'jour',size:'proletaire',hp:25,seed:20261},heroes:['bleu','dr','vlad','turbine'],foes:{n:0,kind:'zep',hp:25,type:'noob',name:'Mini-zeppelins'},kegs:0,unl:['bouteille'],spawn:'lr',acts:{},run:s=>epiOpen(s)},
     epiv:{loc:'Le voyage',cfg:{relief:'vallonne',tod:'jour',size:'actionnaires',hp:25,seed:20334,noLake:true},heroes:['bleu','dr','vlad','turbine'],foes:{n:0,kind:'zep',hp:25,type:'noob',name:'Mini-zeppelins'},kegs:0,unl:['bouteille'],spawn:'lr',acts:{},run:s=>epiTravel(s)},
-    epi:{loc:'Les montagnes',cfg:{relief:'montagneux',tod:'soir',size:'actionnaires',wk:.7,hp:25,seed:20354,wind:true,noLake:true},mode:'boss',bossHp:500,giant:true,cluster:true,noCard:true,heroes:['bleu','dr','vlad','turbine'],foes:{n:0,kind:'golem',hp:25,type:'geek',name:'Golems'},kegs:2,
+    epi:{loc:'Les montagnes',cfg:{relief:'montagneux',tod:'soir',size:'actionnaires',wk:.7,hp:25,seed:20354,wind:true,noLake:true,woodKeg:true},mode:'boss',bossHp:500,giant:true,cluster:true,noCard:true,heroes:['bleu','dr','vlad','turbine'],foes:{n:0,kind:'golem',hp:25,type:'geek',name:'Golems'},kegs:2,
       unl:['bouteille','placebo','tenebreuse','houleuse','decap','pepite','delorean','chameau','tempete','ipanema','pichenette','craft','sousbock','fut'],start:{tenebreuse:2,houleuse:2,pepite:2,delorean:2,chameau:2,tempete:2,ipanema:2,craft:2},gifts:true,fox:true,zep:false,vest:true,spawn:'encircle',
       introSecs:['LA RENCONTRE AVEC LE VIEUX DE LA MONTAGNE'],
       bossLines:[{at:.8,sect:'DIALOGUES SELON LES PV DU TONNEAU',grp:'À 400 PV'},{at:.6,sect:'DIALOGUES SELON LES PV DU TONNEAU',grp:'À 300 PV'},{at:.4,sect:'DIALOGUES SELON LES PV DU TONNEAU',grp:'À 200 PV'},{at:.2,sect:'DIALOGUES SELON LES PV DU TONNEAU',grp:'À 100 PV'},{at:.05,sect:'DIALOGUES SELON LES PV DU TONNEAU',grp:'À 25 PV'}],
@@ -11448,7 +11897,7 @@ const Story=(()=>{const KEY='gabswar-histoire';let D=null;
           'Fondu au noir':()=>[CA.fade(1,1.2)]}},
       vicPre:s=>{const K=T.castle,top=K.spots.reduce((a,p)=>p.y<a.y?p:a,K.spots[0]),bo=s.baronOut,b=s.bp=cineProp('baron',bo&&Math.abs(bo.x-(K.x0+K.x1)/2)<200?bo.x:top.x,bo&&Math.abs(bo.x-(K.x0+K.x1)/2)<200?bo.y:top.y,{facing:-1});
         const sp=shuffle(K.spots.slice(),mulberry32(9)).slice(0,3);s.runz=sp.map(p=>cineProp('zep',p.x,p.y,{facing:1}));(G.cineProps=G.cineProps||[]).push(b,...s.runz);b.hidden=false;for(const z of s.runz)z.hidden=false;}},
-    10:{loc:'Les montagnes',cfg:{relief:'montagneux',tod:'jour',size:'actionnaires',hp:25,seed:20270,wind:true,woodKeg:true},mode:'boss',bossHp:160,baronAboard:true,cluster:true,count:'mini-zeppelin',heroes:['bleu','dr','vlad','turbine'],foes:{n:10,kind:'zep',hp:25,type:'bon',name:'Mini-zeppelins'},kegs:3,
+    10:{loc:'Les montagnes',cfg:{relief:'montagneux',tod:'jour',size:'actionnaires',hp:25,seed:20270,wind:true},mode:'boss',bossHp:160,baronAboard:true,cluster:true,count:'mini-zeppelin',heroes:['bleu','dr','vlad','turbine'],foes:{n:10,kind:'zep',hp:25,type:'bon',name:'Mini-zeppelins'},kegs:3,
       unl:['bouteille','placebo','tenebreuse','houleuse','decap','pepite','delorean','chameau','tempete','ipanema','pichenette','craft','sousbock','fut'],gifts:true,fox:true,zep:true,vest:true,zepGifts:true,spawn:'encircle',
       open:{sect:'PENDANT LE COMBAT FINAL',grp:'Au début'},bossLines:[{at:.5,sect:'PENDANT LE COMBAT FINAL',grp:'À mi-combat'},{at:.2,sect:'PENDANT LE COMBAT FINAL',grp:'Lorsque le boss est gravement endommagé'}],
       pre:s=>{for(const f of s.foes)f.hidden=true;},
@@ -11927,7 +12376,7 @@ $('stName').value=P.name||'';genUI();diffUI();
     return ch;
   }
   function setup(cfg){const ch=balancedChapter(cfg.story),R=mulberry32(cfg.seed+77);G.cid=0;
-    const s=G.story={n:cfg.story,ch,lost:false,flags:{},unl:new Set([...ch.unl,...(CCU_CH.has(String(cfg.story))?['ccu']:[])]),hc:{},foes:[],tour:0,played:new Set()};beginMus();setMus('sto_dlg');
+    const s=G.story={n:cfg.story,ch,level:diff(),lost:false,flags:{},unl:new Set([...ch.unl,...(CCU_CH.has(String(cfg.story))?['ccu']:[])]),hc:{},foes:[],tour:0,played:new Set()};beginMus();setMus('sto_dlg');
     const ammo=()=>{const a={};for(const w of WEAPONS)a[w.k]=s.unl.has(w.k)?((w.bottle||w.melee||w.grapple)?Infinity:((ch.start||{})[w.k]||0)):0;return a;};
     const ht={id:0,name:'Brasserie',col:'#2f6fd0',ui:'#6aa4ff',type:'human',ammo:ammo(),weapon:'bouteille',next:0,turns:0,chars:[],shake:null,side:null,def:TEAM_DEF[0],shape:'verre',spr:null};
     ht.weapon=defW(ht);
@@ -12203,7 +12652,7 @@ const counters=['gabswar-ban10','gabswar-parties','gabswar-tuto-v1','gabswar-hor
 const objects=['bataille-lavaux-cfg-v1','gabswar-prefs-v1','gabswar-histoire','gabswar-stats','gabswar-trophees','gabswar-mini-seen','gabswar-mini-alt'];
 const keys=[...strings,...counters,...objects], allowed=new Set(keys);
 // parties rapides des versions précédentes au même format (V33, V34)
-const oldBuilds=['wgvkpk','gil20q','yha04m','ov6w16','188q9he','9jl7u1','1x15g0f','nkio0l','lr4anx','3bomwl','16cvic7','1hg9dpu','bp0btx','yf9b7j','1175mpj','1l9950l','fu85mc','gvscoo','xmnfb1','9t3yr0','1mb6v4g','qw4ba9','1vkvt3i','1kz4z3c','1ae5gmu','1f6za6q','y1r961','10ov8cc','faeeqa','1hzaw94','qv8dhg','1bedho3','b7zi4j','1wxn0cn','1l3w9ma','1fy11mw','166o3vh','pmx6vn','1o1c9p5'];
+const oldBuilds=['wgvkpk','gil20q','yha04m','ov6w16','188q9he','9jl7u1','1x15g0f','nkio0l','lr4anx','3bomwl','16cvic7','1hg9dpu','bp0btx','yf9b7j','1175mpj','1l9950l','fu85mc','gvscoo','xmnfb1','9t3yr0','1mb6v4g','qw4ba9','1vkvt3i','1kz4z3c','1ae5gmu','1f6za6q','y1r961','10ov8cc','faeeqa','1hzaw94','qv8dhg','1bedho3','b7zi4j','1wxn0cn','1l3w9ma','1fy11mw','166o3vh','pmx6vn','1o1c9p5','15mjofd','1rtqm5t','ml0wjb','hem1fr','rap8ea','1nmhjgn'];
 const saveIds=['label','export','import','download','help','inGame','ready','invalid','unavailable','confirm','mismatch'];
 const tr=i=>I18N.msg('save.'+saveIds[i]);
 function localize(){[[by('lwSaveLabel'),0],[exp,1],[imp,2],[download,3],[by('lwSaveHelp'),4]].forEach(([el,i])=>{I18N.write(el,()=>tr(i));});exp.setAttribute('aria-label',tr(1)+' · '+tr(0));imp.setAttribute('aria-label',tr(2)+' · '+tr(0));}
