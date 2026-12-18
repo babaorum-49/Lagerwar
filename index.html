@@ -4843,6 +4843,13 @@ const I18N_CATALOG=[
  ["guide.centerHint","Appuie ici pour retrouver ton verre.","Press here to find your glass.","Drücke hier, um dein Glas wiederzufinden."],
  ["guide.map","Explorer la carte","Explore the map","Karte erkunden"],
  ["guide.mapHint","Appuie ici pour voir tout le terrain. Appuie à nouveau pour revenir.","Press here to see the whole map. Press again to return.","Drücke hier, um die ganze Karte zu sehen. Drücke erneut, um zurückzukehren."],
+ ["guide.ccu","C.C.U.","C.C.U.","C.C.U."],
+ ["guide.ccuUnlocked","C.C.U. débloqué","C.C.U. unlocked","C.C.U. freigeschaltet"],
+ ["guide.ccuShake","Secoue ta canette ou ta bouteille. À ton prochain tour, active le C.C.U. pour tirer en ligne droite.","Shake your can or bottle. On your next turn, activate the C.C.U. to fire in a straight line.","Schüttle deine Dose oder Flasche. Aktiviere im nächsten Zug den C.C.U. für einen geraden Schuss."],
+ ["guide.ccuPick","Choisis une canette ou une bouteille dans la roue. Secoue-la pour pouvoir utiliser le C.C.U.","Pick a can or bottle from the wheel. Shake it to use the C.C.U.","Wähle im Rad eine Dose oder Flasche. Schüttle sie, um den C.C.U. zu nutzen."],
+ ["guide.ccuHint","Active le C.C.U. pour tirer droit, sans vent ni gravité. Dégâts bonus, rayon normal.","Activate the C.C.U. to fire straight, ignoring wind and gravity. Extra damage, normal blast radius.","Aktiviere den C.C.U. für einen geraden Schuss ohne Wind und Schwerkraft. Mehr Schaden, normaler Radius."],
+ ["guide.ccuAim","Vise en tirant ton verre en arrière, puis relâche. Seule la direction compte.","Pull your glass back to aim, then release. Only the direction matters.","Zieh dein Glas zum Zielen zurück und lass los. Nur die Richtung zählt."],
+ ["guide.ccuPad","Vise au stick droit. Appuie sur la gâchette et relâche. La puissance est fixe.","Aim with the right stick. Press and release the trigger. Power is fixed.","Ziele mit dem rechten Stick. Drücke den Abzug und lass los. Die Schusskraft ist fest."],
  ["guide.grapple","Grappin","Grappling hook","Enterhaken"],
  ["guide.grappleUnlocked","Grappin débloqué","Grappling hook unlocked","Enterhaken freigeschaltet"],
  ["guide.grappleHint","Choisis le décapsuleur, vise un rebord et relâche pour te hisser. Tu peux encore tirer ensuite.","Choose the bottle opener, aim at a ledge and release to pull yourself up. You can still fire afterwards.","Wähle den Flaschenöffner, ziele auf eine Kante und lass los. Danach kannst du noch werfen."],
@@ -7424,7 +7431,10 @@ function ccuAI(c){return !!(c&&!G.story&&c.team.type!=='human'&&aiLv(c)!=='noob'
 function ccuWeapon(w){return !!w&&!w.melee&&!w.util&&!w.equip&&!w.grapple&&!w.fut;}
 function ccuShow(){if(!canControl()||G.replay||G.rope||G.panel||VN.on||!ccuOk())return false;const t=G.active.team,w=WK[t.weapon];return ccuWeapon(w)&&shakeLive(t,w.k);}
 function ccuActive(c){return !!(c&&G.ccuOn&&G.ccuOn===c.team.weapon&&(c.team.type==='human'||ccuAI(c))&&shakeLive(c.team,G.ccuOn));}
-function ccuToggle(){if(!ccuShow())return false;const t=G.active.team;G.ccuOn=G.ccuOn===t.weapon?null:t.weapon;SFX.ccuTog(!!G.ccuOn);hudPrev.ccu=null;return true;}
+function ccuToggle(){if(!ccuShow())return false;const t=G.active.team;G.ccuOn=G.ccuOn===t.weapon?null:t.weapon;SFX.ccuTog(!!G.ccuOn);hudPrev.ccu=null;
+  const guide=G.tuto;
+  if(G.ccuOn&&tutoTurn()&&guide.shown&&guide.steps[guide.i]==='ccu'&&guide.steps[guide.i+1]==='fire')tutoNext();
+  return true;}
 function ccuUnlock(){ccuSeenC=true;Troph.unlock('ccu');try{const P=JSON.parse(localStorage.getItem('gabswar-histoire')||'{}')||{};if(!P.ccu||P.ccuAssisted){P.ccu=P.ccu||Date.now();P.ccuAssisted=trophiesPaused();localStorage.setItem('gabswar-histoire',JSON.stringify(P));}}catch(_){}
   if(G&&G.story)G.story.ccuNew=true;else ccuAnnounce();}
 function ccuAnnounce(){showFlash('toast','C.C.U. débloqué !','Secoue une bière puis active le C.C.U. pour effectuer un tir rectiligne.',SPK_COL.turbine,4600);}
@@ -8186,6 +8196,11 @@ function updSay(){const el=$('say'),S=G&&G.say;if(Wheel.on||!S||performance.now(
 // L’ancien tutoriel enregistrait 1. Le stand de tir n’enseigne ni la marche ni le saut.
 const TUTO_KEY='gabswar-tuto-v1',TUTO_RANGE='gabswar-tuto-stand',GUIDE_REV='2';
 const HOOK_FREE='gabswar-tuto-grappin-libre',HOOK_STORY='gabswar-tuto-grappin-campagne';
+// V34.56 · Le C.C.U. se découvre séparément en partie libre et au chapitre VII.
+const CCU_FREE='gabswar-tuto-ccu-libre',CCU_STORY='gabswar-tuto-ccu-campagne';
+function tutoCcuKey(){return G.story?CCU_STORY:CCU_FREE;}
+function tutoHasCcu(){return ccuOk()&&(!G.story||String(G.story.n)==='7');}
+function tutoCcuDue(){return tutoHasCcu()&&tutoRead(tutoCcuKey())!==GUIDE_REV;}
 // Le grappin a sa propre progression. Seul le déblocage du chapitre compte en campagne.
 function tutoHasHook(){return G.mode!=='entrainement'&&(!G.story||G.story.unl.has('decap'));}
 function tutoHookKey(){return G.story?HOOK_STORY:HOOK_FREE;}
@@ -8204,14 +8219,18 @@ function tutoDone(){
   return tutoRead(TUTO_KEY)===GUIDE_REV||(G?.mode==='entrainement'&&tutoRead(TUTO_RANGE)===GUIDE_REV);
 }
 function tutoCheck(){
-  if(G.demo||G.replay||G.active.team.type!=='human'||G.tuto||G.tutoSeen)return;
+  if(G.demo||G.replay||G.active.team.type!=='human'||G.tuto)return;
+  if(G.story&&tutoCcuDue()){G.tutoSeen=true;tutoStart('ccu');return;}
+  if(G.tutoSeen)return;
   G.tutoSeen=true;
   if(!tutoDone())tutoStart();
+  else if(!G.story&&tutoCcuDue()&&ccuShow())tutoStart('ccu');
   else if(tutoHasHook()&&tutoRead(tutoHookKey())!==GUIDE_REV)tutoStart('grapple');
 }
 function tutoMark(t){
   if(t.extra||!t.shown||t.i!==t.steps.length-1)return;
   if(t.steps[t.i]==='grapple')tutoWrite(tutoHookKey(),GUIDE_REV);
+  if(t.steps[t.i]==='ccu')tutoWrite(tutoCcuKey(),GUIDE_REV);
   if(t.one)return;
   tutoWrite(G.mode==='entrainement'?TUTO_RANGE:TUTO_KEY,GUIDE_REV);
 }
@@ -8219,6 +8238,7 @@ function tutoResetGuide(){
   // Une relecture demandée dans les paramètres peut être quittée.
   if(tutoRead(TUTO_KEY)===GUIDE_REV)tutoWrite(TUTO_KEY,'0');
   tutoWrite(TUTO_RANGE,null);tutoWrite(HOOK_FREE,null);tutoWrite(HOOK_STORY,null);
+  tutoWrite(CCU_FREE,null);tutoWrite(CCU_STORY,null);
 }
 const tutoMsg=(id,...args)=>I18N.msg('guide.'+id,...args);
 const tutoVoices={walk:'Déplacement',jump:'Saut',ammo:'Choisir une canette',shake:'Secouer une canette',fire:'Premier tir',zoom:'Explorer la carte',map:'Explorer la carte',keg:'Premier fût récupéré'};
@@ -8231,6 +8251,7 @@ function tutoBusy(){
 }
 function tutoStart(single=null){
   const steps=single?[single]:G.mode==='entrainement'?['zoom','ammo','shake','fire']:['walk','jump','zoom','ammo','shake','fire'];
+  if(!single&&!G.story&&tutoHasCcu())steps.splice(steps.indexOf('fire'),0,'ccu');
   if(!single&&tutoHasHook())steps.push('grapple');
   G.tuto={steps,i:0,owner:G.active.team.id,extra:false,one:!!single,required:!single&&tutoRead(TUTO_KEY)!=='0'};
   tutoHide();
@@ -8245,8 +8266,9 @@ function tutoEnd(skip=false){
 function tutoNext(delta=1){
   const t=G?.tuto;if(!t)return;
   if(t.i+delta>=t.steps.length){tutoEnd();return;}
+  if(delta>0&&t.shown&&t.steps[t.i]==='ccu')tutoWrite(tutoCcuKey(),GUIDE_REV);
   // Un tir termine le tour. Si la partie s'arrête là, seul le grappin restera à voir.
-  if(delta>0&&t.shown&&t.steps[t.i]==='fire'&&t.steps[t.i+1]==='grapple')tutoWrite(TUTO_KEY,GUIDE_REV);
+  if(delta>0&&t.shown&&t.steps[t.i+delta-1]==='fire'&&t.steps[t.i+delta]==='grapple')tutoWrite(TUTO_KEY,GUIDE_REV);
   t.i=Math.max(0,t.i+delta);t.hit=false;t.startX=null;t.shown=false;t.zoom=null;tutoHide();
 }
 function tutoMore(){
@@ -8261,7 +8283,13 @@ function tutoMore(){
 }
 function tutoAction(key,c){
   if(!tutoTurn()||G.state!=='aim'||G.active!==c)return;
-  const t=G.tuto;if(!t.shown||t.steps[t.i]!==key)return;
+  const t=G.tuto;if(!t.shown)return;
+  // Un tir effectué depuis la fiche C.C.U. valide aussi le geste de tir.
+  if(key==='fire'&&t.steps[t.i]==='ccu'){
+    tutoNext(t.steps[t.i+1]==='fire'?2:1);
+    return;
+  }
+  if(t.steps[t.i]!==key)return;
   if(key==='walk'&&(t.startX==null||Math.abs(c.x-t.startX)<8))return;
   t.hit=true;
   if(key==='fire'||key==='shake')tutoNext();
@@ -8337,7 +8365,23 @@ function tutoTarget(key){
       else if(shakeLive(team,team.weapon)){id='wbtn';desc='charged';}
       else{id='wbtn';desc='beerFirst';}
       break;
-    case 'fire':actor();desc=pad?'pullPad':'pull';args=['RT / R2'];break;
+    case 'ccu':
+      if(ccuActive(c)){
+        actor();desc=pad?'ccuPad':'ccuAim';keys=pad?'RT / R2':'';
+      }else if(ccuShow()){
+        id='bCCU';keys=pad?'RB / R1':COARSE||keyAction('v')?'':'V';
+      }else{
+        if(G.story)title='ccuUnlocked';
+        if(ccuWeapon(WK[team.weapon])&&canShake()){
+          id='bShake';desc='ccuShake';keys=pad?'Y / △':COARSE?'':tutoKey('shake');
+        }else{id='wbtn';desc='ccuPick';keys=pad?'X / □':COARSE?'':tutoKey('weapons','Tab');}
+      }
+      break;
+    case 'fire':
+      actor();
+      if(ccuActive(c)){desc=pad?'ccuPad':'ccuAim';keys=pad?'RT / R2':'';}
+      else{desc=pad?'pullPad':'pull';args=['RT / R2'];}
+      break;
     case 'keg':{
       const k=G.kegs.find(k=>Math.abs(k.x-c.x)<110&&Math.abs(k.y-c.y)<45);
       if(!k||team.ammo.fut>0){id='wbtn';desc='kegReady';}
@@ -8373,7 +8417,7 @@ function tutoTarget(key){
 }
 function tutoCopy(t,key,o){
   const last=t.i===t.steps.length-1,more=last&&!t.extra&&!t.one;
-  $('tIndex').parentElement.hidden=t.one&&key==='grapple';
+  $('tIndex').parentElement.hidden=t.one&&(key==='grapple'||key==='ccu');
   $('tIndex').textContent=t.one?'':(t.i+1)+' / '+t.steps.length;
   $('tDots').innerHTML=t.one?'':t.steps.map((k,i)=>'<i class="'+(i===t.i?'on':i<t.i?'done':'')+'"></i>').join('');
   $('tT').textContent=tutoMsg(o.title);$('tD').textContent=tutoMsg(o.desc,...o.args);
@@ -9468,9 +9512,12 @@ function updHud(){
   setTxt('wname',wName(w));{const cnt=w.grapple?(endlessHook(G.active)?'∞':'×'+hooksLeft(G.active)):w.melee&&!flickReady(t)?'Recharge':n===Infinity?'∞':'×'+n;setTxt('wcnt',cnt);const lab=I18N.msg((live?"text.canette.en.main.arg0.arg1.secouee.2.changer.de.c.4caaa0f9":"text.canette.en.main.arg0.arg1.changer.de.canette.a5d8c2e2"),wName(w),cnt,live?shakeLabel(w):"");if(hudPrev.wlab!==lab){hudPrev.wlab=lab;I18N.attribute($('wbtn'),"aria-label",()=>(lab));$('wbtn').classList.toggle('shk',!!live);}}
   {const ik=w.k+(w.bottle&&crafty()?'c':'');if(hudPrev.wimg!==ik){hudPrev.wimg=ik;$('wimg').src=wheelIcon(w);$('wbtn').classList.toggle('beer',!w.melee&&!w.grapple&&!w.util&&!w.equip);}}
   // V34.24 : bouton C.C.U. (seulement avec une bière secouée, une fois débloqué)
-  if(G.story&&G.story.ccuNew&&G.state==='aim'&&!VN.on&&!$('app').classList.contains('cine')&&($('sumC').hidden||G.time-(G.story.ccuT=G.story.ccuT||G.time)>5)){G.story.ccuNew=false;ccuAnnounce();}
+  if(G.story&&G.story.ccuNew&&G.state==='aim'&&!VN.on&&!$('app').classList.contains('cine')&&($('sumC').hidden||G.time-(G.story.ccuT=G.story.ccuT||G.time)>5)){G.story.ccuNew=false;if(!tutoCcuDue())ccuAnnounce();}
   {const sv=ccuShow(),on2=sv&&G.ccuOn===t.weapon,ck=sv+'|'+on2,b=$('bCCU');if(hudPrev.ccu!==ck){hudPrev.ccu=ck;b.hidden=!sv;b.classList.toggle('on',on2);b.setAttribute('aria-pressed',String(on2));if(sv){ccuPlace();hudPrev.ccuT=performance.now();
-      try{if(!localStorage.getItem('gabswar-ccutip')){localStorage.setItem('gabswar-ccutip','1');(G.tipSeen=G.tipSeen||{}).bCCU=1;setTimeout(()=>{if(!b.hidden)btnTip(b,'Transforme une bière secouée en tir rectiligne.');},260);}}catch(_){}}}
+      // Les anciennes sauvegardes peuvent avoir terminé le guide avant l’ajout du C.C.U.
+      if(!G.story&&!G.tuto&&tutoCcuDue())tutoStart('ccu');
+      if(tutoTurn()||tutoHasCcu())(G.tipSeen=G.tipSeen||{}).bCCU=1;
+      else try{if(!localStorage.getItem('gabswar-ccutip')){localStorage.setItem('gabswar-ccutip','1');(G.tipSeen=G.tipSeen||{}).bCCU=1;setTimeout(()=>{if(!b.hidden&&!tutoTurn())btnTip(b,'Transforme une bière secouée en tir rectiligne.');},260);}}catch(_){}}}
     else if(sv&&performance.now()-(hudPrev.ccuT||0)>300){hudPrev.ccuT=performance.now();ccuPlace();}}
   const on=canControl();$('bPass').disabled=!canPassTurn();const cc=on?'':'off';if(hudPrev.ctrl!==cc){hudPrev.ctrl=cc;$('ctrl').className=cc;}
   const sh=!canShake(),charged=live||!!shakeSlots(t)[w.k],shKey=sh+'|'+charged;if(hudPrev.sh!==shKey){hudPrev.sh=shKey;$('bShake').disabled=sh;I18N.text($('bShake').querySelector('small'),()=>(charged?'Secouée':'Secouer'));I18N.attribute($('bShake'),"title",()=>(charged?'Déjà secouée : lance cette bière avant de la secouer à nouveau.':'Secouer termine le tour. Dégâts +40 % (+20 % pour La Maudite). Rayon ×2 hors C.C.U.'));I18N.attribute($('bShake'),"aria-label",()=>($('bShake').title));}
@@ -9715,7 +9762,7 @@ $('bJ').addEventListener('pointerdown',e=>{e.preventDefault();if(canControl())ju
 $('bShake').addEventListener('click',()=>{if(canShake())startShake();});
 $('bCCU').addEventListener('pointerdown',e=>{e.stopPropagation();});try{$('ccuImg').src=iconURL(SPR.ccu);}catch(_){}
 for(const at of['title','aria-label'])I18N.attribute($('bCCU'),at,()=>('Transforme une bière secouée en tir rectiligne.'));
-$('bCCU').addEventListener('click',e=>{e.stopPropagation();if(!ccuToggle())return;const S=G.tipSeen=G.tipSeen||{};if(!S.bCCU){S.bCCU=1;btnTip($('bCCU'),'Transforme une bière secouée en tir rectiligne.');}});
+$('bCCU').addEventListener('click',e=>{e.stopPropagation();if(!ccuToggle()||tutoTurn())return;const S=G.tipSeen=G.tipSeen||{};if(!S.bCCU){S.bCCU=1;btnTip($('bCCU'),'Transforme une bière secouée en tir rectiligne.');}});
 $('bPass').addEventListener('click',passTurn);
 function grappleBtn(){if(!canControl()||G.mode==='entrainement'||(G.story&&!G.story.unl.has('decap')&&!endlessHook(G.active)))return;const c=G.active,t=c.team;
   if(G.rope){cancelRope();SFX.select();return;}
@@ -10298,7 +10345,7 @@ $('cfg').addEventListener('submit',playCfg);$('play').addEventListener('click',p
 // ---------- sauvegarde de la partie en cours (IndexedDB, sur l'appareil)
 // version du jeu calculée automatiquement à partir du code : une sauvegarde n'est reprise que si le jeu n'a pas changé depuis
 const GAME_VER=(()=>{let h=0x811c9dc5;for(const sc of document.querySelectorAll('script')){const t=sc.textContent;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}}return h.toString(36);})();
-const QUICK_COMPAT=['wgvkpk','gil20q','yha04m','ov6w16','188q9he','9jl7u1','1x15g0f','nkio0l','lr4anx','3bomwl','16cvic7','1hg9dpu','bp0btx','yf9b7j','1175mpj','1l9950l','fu85mc','gvscoo','xmnfb1','9t3yr0','1mb6v4g','qw4ba9','1vkvt3i','1kz4z3c','1ae5gmu','1f6za6q','y1r961','10ov8cc','faeeqa','1hzaw94','qv8dhg','1bedho3','b7zi4j','1wxn0cn','udaddb','1l3w9ma','1fy11mw','166o3vh','pmx6vn','1o1c9p5','15mjofd','1rtqm5t','ml0wjb','hem1fr','rap8ea','1nmhjgn','6mk23t','1qtdfgz','6mzxi7','1drl88p','1ozvuw0','1iic8kd','go2h7o','125z7pq'];/* empreintes V33 à V34.54 et plein écran mobile (dont les versions ChatGPT et la V34.11 de Claude) : même format de partie rapide */const quickVersionOK=v=>v===GAME_VER||QUICK_COMPAT.includes(v);
+const QUICK_COMPAT=['wgvkpk','gil20q','yha04m','ov6w16','188q9he','9jl7u1','1x15g0f','nkio0l','lr4anx','3bomwl','16cvic7','1hg9dpu','bp0btx','yf9b7j','1175mpj','1l9950l','fu85mc','gvscoo','xmnfb1','9t3yr0','1mb6v4g','qw4ba9','1vkvt3i','1kz4z3c','1ae5gmu','1f6za6q','y1r961','10ov8cc','faeeqa','1hzaw94','qv8dhg','1bedho3','b7zi4j','1wxn0cn','udaddb','1l3w9ma','1fy11mw','166o3vh','pmx6vn','1o1c9p5','15mjofd','1rtqm5t','ml0wjb','hem1fr','rap8ea','1nmhjgn','6mk23t','1qtdfgz','6mzxi7','1drl88p','1ozvuw0','1iic8kd','go2h7o','125z7pq','1grunud'];/* empreintes V33 à V34.55 et plein écran mobile (dont les versions ChatGPT et la V34.11 de Claude) : même format de partie rapide */const quickVersionOK=v=>v===GAME_VER||QUICK_COMPAT.includes(v);
 const SaveDB=(()=>{let db=null;const open=()=>new Promise((res,rej)=>{if(db)return res(db);if(!window.indexedDB)return rej(new Error('idb'));const r=indexedDB.open('gabswar',1);r.onupgradeneeded=()=>{r.result.createObjectStore('s');};r.onsuccess=()=>{db=r.result;res(db);};r.onerror=()=>rej(r.error);});
   const tx=(mode,fn)=>open().then(d=>new Promise((res,rej)=>{const t=d.transaction('s',mode),q=fn(t.objectStore('s'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);}));
   return{put:(k,v)=>tx('readwrite',st=>st.put(v,k)),get:k=>tx('readonly',st=>st.get(k)),del:k=>tx('readwrite',st=>st.delete(k))};})();
@@ -13630,11 +13677,11 @@ window.__gabsOK=true;
 'use strict';
 const by=id=>document.getElementById(id), exp=by('lwExport'), imp=by('lwImport'), picker=by('lwSaveFile'), status=by('lwSaveStatus'), download=by('lwSaveDownload');
 const strings=['gabswar-language-v1','gabswar-last','gabswar-concert-last'];
-const counters=['gabswar-ban10','gabswar-parties','gabswar-tuto-v1','gabswar-tuto-stand','gabswar-tuto-grappin-libre','gabswar-tuto-grappin-campagne','gabswar-horde-best-tours','gabswar-mini-concert','gabswar-mini-ninja','gabswar-mini-pinte','gabswar-mini-pong'];
+const counters=['gabswar-ban10','gabswar-parties','gabswar-tuto-v1','gabswar-tuto-stand','gabswar-tuto-grappin-libre','gabswar-tuto-grappin-campagne','gabswar-tuto-ccu-libre','gabswar-tuto-ccu-campagne','gabswar-horde-best-tours','gabswar-mini-concert','gabswar-mini-ninja','gabswar-mini-pinte','gabswar-mini-pong'];
 const objects=['bataille-lavaux-cfg-v1','gabswar-prefs-v1','gabswar-histoire','gabswar-stats','gabswar-trophees','gabswar-mini-seen','gabswar-mini-alt'];
 const keys=[...strings,...counters,...objects], allowed=new Set(keys);
 // parties rapides des versions précédentes au même format (V33, V34)
-const oldBuilds=['wgvkpk','gil20q','yha04m','ov6w16','188q9he','9jl7u1','1x15g0f','nkio0l','lr4anx','3bomwl','16cvic7','1hg9dpu','bp0btx','yf9b7j','1175mpj','1l9950l','fu85mc','gvscoo','xmnfb1','9t3yr0','1mb6v4g','qw4ba9','1vkvt3i','1kz4z3c','1ae5gmu','1f6za6q','y1r961','10ov8cc','faeeqa','1hzaw94','qv8dhg','1bedho3','b7zi4j','1wxn0cn','1l3w9ma','1fy11mw','166o3vh','pmx6vn','1o1c9p5','15mjofd','1rtqm5t','ml0wjb','hem1fr','rap8ea','1nmhjgn','6mk23t','1qtdfgz','6mzxi7','1drl88p','1ozvuw0','1iic8kd','go2h7o','125z7pq'];
+const oldBuilds=['wgvkpk','gil20q','yha04m','ov6w16','188q9he','9jl7u1','1x15g0f','nkio0l','lr4anx','3bomwl','16cvic7','1hg9dpu','bp0btx','yf9b7j','1175mpj','1l9950l','fu85mc','gvscoo','xmnfb1','9t3yr0','1mb6v4g','qw4ba9','1vkvt3i','1kz4z3c','1ae5gmu','1f6za6q','y1r961','10ov8cc','faeeqa','1hzaw94','qv8dhg','1bedho3','b7zi4j','1wxn0cn','1l3w9ma','1fy11mw','166o3vh','pmx6vn','1o1c9p5','15mjofd','1rtqm5t','ml0wjb','hem1fr','rap8ea','1nmhjgn','6mk23t','1qtdfgz','6mzxi7','1drl88p','1ozvuw0','1iic8kd','go2h7o','125z7pq','1grunud'];
 const saveIds=['label','export','import','download','help','inGame','ready','invalid','unavailable','confirm','mismatch'];
 const tr=i=>I18N.msg('save.'+saveIds[i]);
 function localize(){[[by('lwSaveLabel'),0],[exp,1],[imp,2],[download,3],[by('lwSaveHelp'),4]].forEach(([el,i])=>{I18N.write(el,()=>tr(i));});exp.setAttribute('aria-label',tr(1)+' · '+tr(0));imp.setAttribute('aria-label',tr(2)+' · '+tr(0));}
